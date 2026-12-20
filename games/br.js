@@ -1,0 +1,267 @@
+// Bataille royale « Devine le perso ».
+// Règle centrale : une fois la partie lancée, TOUT message d'un joueur vivant est une tentative de réponse.
+import { judge } from '../core/text.js';
+
+export const BR_DEFAULTS = {
+  lobbyMs: 75_000,
+  startDelayMs: 6_000,
+  minPlayers: 3,
+  maxPlayers: 30,
+  lives: 3,
+  maxLives: 5,
+  hintMs: 15_000,
+  hintMsFinal: 10_000, // quand il ne reste que 2 joueurs
+  betweenMs: 5_000,
+  maxRounds: 15,
+  attemptGapMs: 2_000, // anti-spam : une tentative toutes les 2 s par joueur
+  maxAnswerLen: 50, // au-delà, le message n'est pas pris pour une réponse
+  pointsPerHint: [5, 4, 3, 2, 1],
+  heartEvery: 5, // un cœur bonus tous les 5 points de partie
+  xpPlace: [30, 20, 10],
+  xpCorrect: 2,
+  xpParticipation: 3,
+};
+
+const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
+const hearts = (n) => '❤️'.repeat(Math.max(0, n));
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+function shuffle(arr, rand) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export class BattleRoyale {
+  constructor({ groupId, send, xp, persos, label = '', cfg = {}, now = Date.now, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
+    this.groupId = groupId;
+    this._send = send;
+    this.xp = xp;
+    this.label = label;
+    this.cfg = { ...BR_DEFAULTS, ...cfg };
+    this.now = now;
+    this.timers = timers;
+    this.log = log;
+    this.onEnd = onEnd;
+    this.deck = shuffle([...persos], rand);
+    this.maxRounds = Math.min(this.cfg.maxRounds, this.deck.length);
+    this.phase = 'lobby'; // lobby | running | ended
+    this.players = new Map();
+    this.round = 0;
+    this.outSeq = 0;
+    this.current = null;
+    this.timer = null;
+    this.host = null;
+  }
+
+  send(text, jids = []) {
+    try {
+      const r = this._send(text, jids);
+      if (r?.catch) r.catch((e) => this.log.error?.('[br] envoi échoué :', e?.message));
+    } catch (e) {
+      this.log.error?.('[br] envoi échoué :', e?.message);
+    }
+  }
+
+  after(ms, fn) {
+    if (this.timer) this.timers.clearTimeout(this.timer);
+    this.timer = this.timers.setTimeout(() => {
+      this.timer = null;
+      if (this.phase === 'ended') return;
+      try {
+        fn();
+      } catch (e) {
+        this.log.error?.('[br] erreur de minuterie :', e);
+      }
+    }, ms);
+    this.timer?.unref?.();
+  }
+
+  alive() {
+    return [...this.players.values()].filter((p) => !p.out);
+  }
+
+  /** Vrai si ce message doit être traité comme une tentative de réponse. */
+  handles(jid) {
+    const p = this.players.get(jid);
+    return this.phase === 'running' && !!p && !p.out;
+  }
+
+  // ───────────── Inscriptions ─────────────
+  open(hostJid, hostName) {
+    this.host = hostJid;
+    this.addPlayer(hostJid, hostName);
+    const c = this.cfg;
+    this.send(
+      `⚔️ *BATAILLE ROYALE — Devine le perso*${this.label ? ` · ${this.label}` : ''}\n\n` +
+        `Tape *.join* pour participer (${Math.round(c.lobbyMs / 1000)} s, minimum ${c.minPlayers} joueurs).\n\n` +
+        `❤️ Tout le monde démarre avec ${c.lives} cœurs.\n` +
+        `💡 5 indices par personnage : plus tu trouves tôt, plus tu gagnes de points.\n` +
+        `🎁 Tous les ${c.heartEvery} points = 1 cœur bonus (max ${c.maxLives}).\n\n` +
+        `⚠️ *RÈGLE : une fois la partie lancée, TOUT message d'un joueur inscrit est une tentative de réponse. Mauvaise réponse = -1 ❤️.* Ne discutez pas dans le groupe pendant la partie !`,
+      [hostJid],
+    );
+    this.after(c.lobbyMs, () => this.begin());
+  }
+
+  addPlayer(jid, name) {
+    if (this.phase !== 'lobby' || this.players.has(jid)) return false;
+    if (this.players.size >= this.cfg.maxPlayers) {
+      this.send('🚫 La partie est complète.');
+      return false;
+    }
+    this.players.set(jid, { jid, name: name || tag(jid), lives: this.cfg.lives, points: 0, heartsGranted: 0, correct: 0, out: false, outAt: 0, lastAttempt: 0 });
+    return true;
+  }
+
+  join(jid, name) {
+    if (this.phase !== 'lobby') return;
+    if (this.addPlayer(jid, name)) this.send(`✅ ${tag(jid)} est inscrit (${this.players.size} joueur${this.players.size > 1 ? 's' : ''}).`, [jid]);
+  }
+
+  forceStart() {
+    if (this.phase !== 'lobby') return false;
+    this.begin();
+    return true;
+  }
+
+  stop() {
+    if (this.phase === 'ended') return;
+    this.phase = 'ended';
+    if (this.timer) this.timers.clearTimeout(this.timer);
+    this.send('🛑 Partie annulée. Aucun XP n’est accordé.');
+    this.onEnd();
+  }
+
+  // ───────────── Déroulement ─────────────
+  begin() {
+    if (this.phase !== 'lobby') return;
+    if (this.players.size < this.cfg.minPlayers) {
+      this.phase = 'ended';
+      this.send(`😕 Pas assez de joueurs (${this.players.size}/${this.cfg.minPlayers}). Partie annulée.`);
+      this.onEnd();
+      return;
+    }
+    this.phase = 'running';
+    const list = [...this.players.keys()];
+    this.send(
+      `🔥 *C'est parti !* ${list.length} joueurs, ${this.maxRounds} manches maximum.\n\n` +
+        `⚠️ *Rappel : TOUT message d'un joueur est une réponse. Mauvaise réponse = -1 ❤️.*\n` +
+        `Première manche dans ${Math.round(this.cfg.startDelayMs / 1000)} s…`,
+      list,
+    );
+    this.after(this.cfg.startDelayMs, () => this.nextRound());
+  }
+
+  nextRound() {
+    const alive = this.alive();
+    if (alive.length <= 1 || this.round >= this.maxRounds || !this.deck.length) return void this.finish();
+    this.round++;
+    const perso = this.deck.pop();
+    this.current = { perso, hint: 0 };
+    const where = [perso.categorie, perso.univers].filter(Boolean).join(' · ');
+    this.send(`🎯 *Manche ${this.round}/${this.maxRounds}* — ${alive.length} joueurs en vie${where ? `\n📂 ${where}` : ''}`);
+    this.showHint();
+  }
+
+  showHint() {
+    const c = this.current;
+    if (!c) return;
+    c.hint++;
+    const total = c.perso.indices.length;
+    const pts = this.cfg.pointsPerHint[Math.min(c.hint - 1, this.cfg.pointsPerHint.length - 1)];
+    this.send(`💡 *Indice ${c.hint}/${total}* (vaut ${pts} pt${pts > 1 ? 's' : ''})\n${c.perso.indices[c.hint - 1]}`);
+    const wait = this.alive().length <= 2 ? this.cfg.hintMsFinal : this.cfg.hintMs;
+    this.after(wait, () => (c.hint < total ? this.showHint() : this.timeout()));
+  }
+
+  timeout() {
+    const c = this.current;
+    if (!c) return;
+    this.current = null;
+    this.send(`⏰ Personne n'a trouvé ! C'était *${c.perso.nom}*. Aucun cœur perdu.`);
+    this.after(this.cfg.betweenMs, () => this.nextRound());
+  }
+
+  onMessage(jid, text) {
+    if (!this.handles(jid) || !this.current) return;
+    const p = this.players.get(jid);
+    const t = String(text || '').trim();
+    if (!t || t.length > this.cfg.maxAnswerLen) return;
+    const ts = this.now();
+    if (ts - p.lastAttempt < this.cfg.attemptGapMs) return;
+    p.lastAttempt = ts;
+
+    const verdict = judge(t, this.current.perso);
+    if (verdict === 'exact') return this.solve(p);
+    if (verdict === 'close') return void this.send(`🤏 Presque, ${tag(jid)} ! Vérifie l'orthographe (aucun cœur perdu).`, [jid]);
+
+    p.lives--;
+    if (p.lives > 0) return void this.send(`❌ ${tag(jid)} : mauvaise réponse (-1 ❤️). Il te reste ${hearts(p.lives)}`, [jid]);
+
+    p.out = true;
+    p.outAt = ++this.outSeq;
+    this.send(`💀 ${tag(jid)} est *éliminé* !`, [jid]);
+    if (this.alive().length <= 1) {
+      const c = this.current;
+      this.current = null;
+      this.send(`La réponse était *${c.perso.nom}*.`);
+      this.after(2_000, () => void this.finish());
+    }
+  }
+
+  solve(p) {
+    const c = this.current;
+    this.current = null;
+    const pts = this.cfg.pointsPerHint[Math.min(c.hint - 1, this.cfg.pointsPerHint.length - 1)];
+    p.points += pts;
+    p.correct++;
+    let extra = '';
+    const earned = Math.floor(p.points / this.cfg.heartEvery) - p.heartsGranted;
+    if (earned > 0) {
+      p.heartsGranted += earned;
+      const gain = Math.min(earned, this.cfg.maxLives - p.lives);
+      if (gain > 0) {
+        p.lives += gain;
+        extra = `\n🎁 Cœur bonus ! ${hearts(p.lives)}`;
+      }
+    }
+    this.send(`🎉 ${tag(p.jid)} a trouvé *${c.perso.nom}* à l'indice ${c.hint} : +${pts} pt${pts > 1 ? 's' : ''} (total ${p.points}).${extra}`, [p.jid]);
+    this.after(this.cfg.betweenMs, () => this.nextRound());
+  }
+
+  // ───────────── Fin de partie ─────────────
+  ranking() {
+    const alive = this.alive().sort((a, b) => b.lives - a.lives || b.points - a.points || b.correct - a.correct);
+    const out = [...this.players.values()].filter((p) => p.out).sort((a, b) => b.outAt - a.outAt);
+    return [...alive, ...out];
+  }
+
+  async finish() {
+    if (this.phase === 'ended') return;
+    this.phase = 'ended';
+    if (this.timer) this.timers.clearTimeout(this.timer);
+    this.current = null;
+    const rank = this.ranking();
+    const lines = [];
+    for (let i = 0; i < rank.length; i++) {
+      const p = rank[i];
+      let gained = 0;
+      try {
+        gained += this.xp.award(this.groupId, p.jid, this.cfg.xpPlace[i] || 0);
+        gained += this.xp.award(this.groupId, p.jid, p.correct * this.cfg.xpCorrect);
+        gained += this.xp.award(this.groupId, p.jid, this.cfg.xpParticipation);
+        const r = await this.xp.recordParticipation(this.groupId, p.jid, p.name, { won: i === 0 });
+        gained += r.bonus;
+      } catch (e) {
+        this.log.error?.('[br] enregistrement XP échoué :', e?.message);
+      }
+      if (i < 10) lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${p.points} pt${p.points > 1 ? 's' : ''}, ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''} · +${gained} XP`);
+    }
+    const winner = rank[0];
+    this.send(`🏆 *FIN DE LA BATAILLE ROYALE*\n\nBravo ${tag(winner.jid)}, survivant de la partie !\n\n${lines.join('\n')}`, rank.slice(0, 10).map((p) => p.jid));
+    this.onEnd();
+  }
+}
