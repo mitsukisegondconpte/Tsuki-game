@@ -21,6 +21,14 @@ function fakeSock(id) {
     });
     await new Promise((r) => setImmediate(r));
   };
+  // Message envoyé depuis le numéro jumelé lui-même (le propriétaire du bot).
+  sock.sayAsOwner = async (text) => {
+    sock.ev.emit('messages.upsert', {
+      type: 'notify',
+      messages: [{ key: { remoteJid: G, fromMe: true }, message: { conversation: text } }],
+    });
+    await new Promise((r) => setImmediate(r));
+  };
   return sock;
 }
 
@@ -53,9 +61,49 @@ test('commandes : .jeux, .br + .join, partie déjà en cours, .brstop (admin seu
   assert.equal(_runtime.games.has(G), false);
 });
 
+test('.xp : désactivé par défaut, activation réservée aux admins, propriétaire du bot autorisé', async () => {
+  const sock = fakeSock('A');
+  register(sock, { log: silent });
+  assert.equal(_runtime.engine.isEnabled(G), false);
+
+  await sock.say(U2, '.xp');
+  assert.match(sock.sent.at(-1).text, /pas activé/);
+  await sock.say(U2, '.rank');
+  assert.match(sock.sent.at(-1).text, /pas activé/);
+  await sock.say(U2, '.top');
+  assert.match(sock.sent.at(-1).text, /pas activé/);
+
+  await sock.say(U2, '.xp on'); // U2 n'est pas admin
+  assert.match(sock.sent.at(-1).text, /Seuls les admins/);
+  assert.equal(_runtime.engine.isEnabled(G), false);
+  await sock.say(U3, '.xp on'); // U3 non plus
+  assert.equal(_runtime.engine.isEnabled(G), false);
+
+  await sock.say(U1, '.xp on'); // U1 est admin
+  assert.match(sock.sent.at(-1).text, /XP activé/);
+  assert.equal(_runtime.engine.isEnabled(G), true);
+  assert.deepEqual(await _runtime.store.getEnabledGroups(), [G]); // enregistré dans le stockage
+  await sock.say(U1, '.xp on');
+  assert.match(sock.sent.at(-1).text, /déjà activé/);
+  await sock.say(U2, '.xp');
+  assert.match(sock.sent.at(-1).text, /activé/);
+
+  const n = sock.sent.length;
+  await sock.sayAsOwner('bonjour tout le monde'); // message libre du propriétaire : ignoré
+  assert.equal(sock.sent.length, n);
+  await sock.sayAsOwner('.xp off'); // commande du propriétaire : acceptée sans être admin du groupe
+  assert.match(sock.sent.at(-1).text, /XP désactivé/);
+  assert.equal(_runtime.engine.isEnabled(G), false);
+  await sock.sayAsOwner('.xp on');
+  assert.equal(_runtime.engine.isEnabled(G), true);
+  await sock.say(U2, '.xp truc');
+  assert.match(sock.sent.at(-1).text, /Utilise/);
+});
+
 test('.rank et .top lisent l’XP accumulé', async () => {
   const sock = fakeSock('A');
   register(sock, { log: silent });
+  assert.equal(_runtime.engine.isEnabled(G), true); // activé par le test précédent
   _runtime.engine.award(G, U2, 40);
   await _runtime.engine.flush();
   await sock.say(U2, '.rank');
@@ -86,7 +134,8 @@ test('SupabaseStore : URL, en-têtes et lecture du compteur', async () => {
   const calls = [];
   const fakeFetch = async (url, opts) => {
     calls.push({ url, opts });
-    const body = url.includes('count') || opts.headers.Prefer === 'count=exact' ? [] : [{ user_id: 'x@s.whatsapp.net', xp: '12.5' }];
+    let body = url.includes('count') || opts.headers.Prefer === 'count=exact' ? [] : [{ user_id: 'x@s.whatsapp.net', xp: '12.5' }];
+    if (url.includes('/group_settings')) body = [{ group_id: 'a@g.us' }, { group_id: 'b@g.us' }];
     return { ok: true, status: 200, headers: { get: () => '0-0/7' }, json: async () => body, text: async () => '' };
   };
   const st = new SupabaseStore({ url: 'https://abc.supabase.co/', key: 'K', fetchFn: fakeFetch });
@@ -103,6 +152,15 @@ test('SupabaseStore : URL, en-têtes et lecture du compteur', async () => {
 
   await st.getUserXp('g', 'u', ['all', 'd:2026-12-20']);
   assert.match(calls.at(-1).url, /period=in\.\(%22all%22%2C%22d%3A2026-12-20%22\)/);
+
+  assert.deepEqual(await st.getEnabledGroups(), ['a@g.us', 'b@g.us']);
+  assert.match(calls.at(-1).url, /group_settings\?xp_enabled=eq\.true/);
+  await st.setGroupXp('a@g.us', true);
+  const last = calls.at(-1);
+  assert.match(last.url, /group_settings\?on_conflict=group_id/);
+  assert.equal(last.opts.method, 'POST');
+  assert.equal(JSON.parse(last.opts.body).xp_enabled, true);
+  assert.equal(JSON.parse(last.opts.body).group_id, 'a@g.us');
 
   assert.throws(() => new SupabaseStore({ url: '', key: '' }), /requis/);
 

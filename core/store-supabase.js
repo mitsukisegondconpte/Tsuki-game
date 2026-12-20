@@ -58,6 +58,19 @@ export class SupabaseStore {
     });
   }
 
+  async getEnabledGroups() {
+    const r = await this.req('/group_settings?xp_enabled=eq.true&select=group_id&limit=5000');
+    return (await r.json()).map((x) => x.group_id);
+  }
+
+  async setGroupXp(group, on) {
+    await this.req('/group_settings?on_conflict=group_id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: { group_id: group, xp_enabled: !!on, updated_at: new Date().toISOString() },
+    });
+  }
+
   async getPersonnages() {
     const r = await this.req('/personnages?select=id,nom,alias,categorie,univers,difficulte,indices&limit=5000');
     return r.json();

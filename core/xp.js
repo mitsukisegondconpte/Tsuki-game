@@ -26,7 +26,23 @@ export class XpEngine {
     this.buffer = new Map(); // "group|user|period" -> xp
     this.msgState = new Map();
     this.gameState = new Map();
+    this.enabled = new Set(); // groupes où l'XP est activé (désactivé par défaut)
     this.timer = null;
+  }
+
+  isEnabled(group) {
+    return this.enabled.has(group);
+  }
+
+  async load() {
+    this.enabled = new Set(await this.store.getEnabledGroups());
+  }
+
+  /** Activation manuelle par groupe : la base est mise à jour d'abord, la mémoire ensuite. */
+  async setEnabled(group, on) {
+    await this.store.setGroupXp(group, on);
+    if (on) this.enabled.add(group);
+    else this.enabled.delete(group);
   }
 
   start() {
@@ -41,6 +57,7 @@ export class XpEngine {
   }
 
   add(group, user, amount, ts = this.now()) {
+    if (!this.isEnabled(group)) return;
     for (const period of Object.values(periodKeys(ts))) {
       const k = `${group}|${user}|${period}`;
       this.buffer.set(k, (this.buffer.get(k) || 0) + amount);
@@ -49,6 +66,7 @@ export class XpEngine {
 
   /** XP de jeu, soumis au plafond quotidien. Retourne l'XP réellement accordé. */
   award(group, user, amount) {
+    if (!this.isEnabled(group)) return 0;
     const ts = this.now();
     const day = dayKey(ts);
     const key = `${group}|${user}`;
@@ -67,6 +85,7 @@ export class XpEngine {
     const ts = this.now();
     const key = `${group}|${user}`;
     const out = { granted: 0, warn: null, muted: false };
+    if (!this.isEnabled(group)) return out; // XP non activé dans ce groupe : rien n'est compté
     const spam = this.antispam.record(key, ts);
     if (spam.warn) out.warn = 'burst';
     if (spam.justMuted) out.muted = true;
@@ -114,6 +133,7 @@ export class XpEngine {
 
   /** Fin de partie : compteurs de parties/victoires, bonus du jour et série. */
   async recordParticipation(group, user, name, { won = false } = {}) {
+    if (!this.isEnabled(group)) return { bonus: 0, streak: 0 };
     const ts = this.now();
     const today = dayKey(ts);
     const p = (await this.store.getPlayer(group, user)) || {

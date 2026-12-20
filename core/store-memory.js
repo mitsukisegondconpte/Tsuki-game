@@ -4,7 +4,17 @@ export class MemoryStore {
     this.xp = new Map();
     this.players = new Map();
     this.persos = null;
+    this.groups = new Set();
     this.persistent = false;
+  }
+
+  async getEnabledGroups() {
+    return [...this.groups];
+  }
+
+  async setGroupXp(group, on) {
+    if (on) this.groups.add(group);
+    else this.groups.delete(group);
   }
 
   async addXp(rows) {

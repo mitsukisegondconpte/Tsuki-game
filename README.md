@@ -20,20 +20,25 @@ Pas encore faits : quiz (en attente de `quiz.json`), mot mélangé, chiffre myst
 | `.join` | s'inscrire |
 | `.brstart` | démarrer sans attendre (hôte ou admin) |
 | `.brstop` | annuler (hôte ou admin), aucun XP accordé |
-| `.rank` | fiche d'un joueur (répondre à ou mentionner quelqu'un pour voir la sienne) |
+| `.xp` | état de l'XP dans ce groupe |
+| `.xp on` / `.xp off` | activer ou désactiver l'XP (admins du groupe, ou propriétaire du numéro jumelé) |
+| `.rank` | fiche d'un joueur (mentionner quelqu'un pour voir la sienne) |
 | `.top` `[jour\|semaine\|mois]` | classement |
+
+**L'XP est désactivé par défaut dans chaque groupe** : tant qu'un admin n'a pas tapé `.xp on`, rien n'est compté (ni messages, ni jeux, ni bonus), `.rank` et `.top` répondent que l'XP n'est pas activé. Les jeux restent jouables sans XP. Le réglage est enregistré dans Supabase (table `group_settings`) et survit aux redémarrages.
 
 Pendant une partie, **tout message d'un joueur vivant de 50 caractères ou moins est une réponse**. Un message plus long n'est pas compté comme une tentative.
 
 ## Mise en route
 
-1. **Supabase** : crée un projet *séparé* de l'app web, puis exécute `sql/schema.sql` dans l'éditeur SQL.
+1. **Supabase** : crée un projet *séparé* de l'app web, puis exécute `sql/schema.sql` dans l'éditeur SQL. Le fichier peut être relancé sans risque sur une base existante (il ajoute seulement ce qui manque, par exemple `group_settings`).
 2. **Personnages** : `node scripts/merge-perso.js perso1.json perso2.json perso3.json perso4.json --out data/perso.json`
    Le script vérifie les 5 indices, rejette un indice qui contient le nom ou un alias, retire les doublons et les alias ambigus, puis affiche un rapport.
    Option `--upload` pour envoyer directement dans la table `personnages` (voir variables ci-dessous).
 3. **Variables d'environnement** (dans le `.env` du bot, jamais dans le dépôt) :
    - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (clé *service role*, côté serveur uniquement)
-   - `GAMES_REPO`, `GAMES_REF`, `GH_TOKEN` (voir `games-loader.mjs`)
+   - `GAMES_REPO`, `GAMES_REF`, `GH_TOKEN` (voir `games-loader.mjs` ; `GH_TOKEN` est inutile si le dépôt est public)
+   - `GAMES_TEST=1` (facultatif, pour tester seul) : parties à 1 joueur, 2 vies, inscriptions de 15 s. **À retirer en production** (minimum 3 joueurs et 3 vies).
 4. **Dans le bot**, une fois par session créée :
    ```js
    import { loadGames } from './games-loader.mjs';
@@ -47,7 +52,8 @@ Pendant une partie, **tout message d'un joueur vivant de 50 caractères ou moins
 ## Règles de fonctionnement à connaître
 
 - **Un seul compte répond par groupe** : si plusieurs sessions du bot sont dans le même groupe, la première qui traite un message le réserve (libéré après 10 min sans activité).
-- Les messages envoyés **depuis le compte jumelé lui-même** sont ignorés : le propriétaire du numéro ne peut pas jouer avec ce compte.
+- Depuis le **compte jumelé lui-même**, seules les commandes (messages qui commencent par `.`) sont prises en compte, avec les droits d'admin. Ses autres messages sont ignorés (sinon les réponses du bot seraient lues comme des réponses de joueur) : le propriétaire du numéro ne peut donc pas répondre aux manches avec ce compte.
+- Au chargement, les personnages sont revalidés (5 indices, aucun nom dans un indice, alias descriptifs retirés s'ils sont dans un indice) : un indice qui donne la réponse ne peut pas arriver en jeu.
 - L'XP est regroupé en mémoire et envoyé par lots toutes les 45 s. Le plafond quotidien des messages simples repart de zéro si le bot redémarre.
 - Les personnages sont lus dans Supabase (table `personnages`), sinon dans `data/perso.json`, sinon dans `data/perso.exemple.json` (3 exemples).
 

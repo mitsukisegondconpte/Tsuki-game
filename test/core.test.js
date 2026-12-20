@@ -87,6 +87,7 @@ function setup() {
   const clock = new FakeClock();
   const store = new MemoryStore();
   const engine = new XpEngine({ store, now: clock.now, log: silent });
+  engine.enabled.add('g'); // l'XP est désactivé par défaut : on l'active pour ce groupe de test
   const msg = (text, extra = {}) => engine.onMessage({ group: 'g', user: 'u', text, ...extra });
   return { clock, store, engine, msg };
 }
@@ -156,6 +157,45 @@ test('XP jeu : plafond quotidien et bonus du jour / série', async () => {
   const p = await store.getPlayer('g', 'u');
   assert.equal(p.wins, 1);
   assert.equal(p.games, 4);
+});
+
+test('XP désactivé par défaut : aucun message, jeu ni bonus n’est compté', async () => {
+  const clock = new FakeClock();
+  const store = new MemoryStore();
+  const engine = new XpEngine({ store, now: clock.now, log: silent });
+  const r = engine.onMessage({ group: 'off', user: 'u', text: 'un message tout à fait normal' });
+  assert.equal(r.granted, 0);
+  assert.equal(engine.award('off', 'u', 50), 0);
+  assert.deepEqual(await engine.recordParticipation('off', 'u', 'T', { won: true }), { bonus: 0, streak: 0 });
+  await engine.flush();
+  assert.equal((await store.top('off', 'all')).length, 0);
+  assert.equal(await store.getPlayer('off', 'u'), null);
+});
+
+test('activation par groupe : persistée en base, rechargée au démarrage, indépendante entre groupes', async () => {
+  const clock = new FakeClock();
+  const store = new MemoryStore();
+  const e1 = new XpEngine({ store, now: clock.now, log: silent });
+  await e1.setEnabled('g1', true);
+  await e1.setEnabled('g2', true);
+  await e1.setEnabled('g2', false);
+  assert.equal(e1.award('g1', 'u', 10), 10);
+  assert.equal(e1.award('g2', 'u', 10), 0);
+
+  const e2 = new XpEngine({ store, now: clock.now, log: silent }); // « redémarrage »
+  await e2.load();
+  assert.equal(e2.isEnabled('g1'), true);
+  assert.equal(e2.isEnabled('g2'), false);
+});
+
+test('activation : si la base échoue, le groupe n’est pas activé en mémoire', async () => {
+  const store = new MemoryStore();
+  store.setGroupXp = async () => {
+    throw new Error('réseau');
+  };
+  const engine = new XpEngine({ store, log: silent });
+  await assert.rejects(() => engine.setEnabled('g', true), /réseau/);
+  assert.equal(engine.isEnabled('g'), false);
 });
 
 test('flush : en cas d’échec, rien n’est perdu', async () => {

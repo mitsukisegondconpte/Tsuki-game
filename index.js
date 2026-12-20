@@ -6,6 +6,7 @@ import { BattleRoyale } from './games/br.js';
 import { XpEngine } from './core/xp.js';
 import { MemoryStore } from './core/store-memory.js';
 import { SupabaseStore } from './core/store-supabase.js';
+import { validatePersos } from './core/persos.js';
 import { periodKeys } from './core/time.js';
 import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
@@ -15,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { engine: null, store: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
 function ensureRuntime(ctx) {
   if (rt.engine) return;
@@ -25,10 +26,11 @@ function ensureRuntime(ctx) {
   if (url && key) rt.store = new SupabaseStore({ url, key });
   else {
     rt.store = new MemoryStore();
-    rt.log.warn?.('[games] Supabase non configuré : les scores seront perdus au redémarrage.');
+    rt.log.warn?.('[games] Supabase non configuré : les scores et l’activation de l’XP seront perdus au redémarrage.');
   }
   rt.engine = new XpEngine({ store: rt.store, log: rt.log });
   rt.engine.start();
+  rt.ready = rt.engine.load().catch((e) => rt.log.error?.('[games] lecture des groupes XP impossible :', e.message));
 }
 
 async function loadPersos() {
@@ -49,7 +51,9 @@ async function loadPersos() {
       }
     }
   }
-  rt.persos = (list || []).filter((p) => p?.nom && Array.isArray(p.indices) && p.indices.length >= 1);
+  const { kept, problems } = validatePersos(list || []);
+  if (problems.length && !rt.persos) rt.log.warn?.(`[games] personnages à vérifier :\n${problems.join('\n')}`);
+  rt.persos = kept;
   rt.persosAt = Date.now();
   return rt.persos;
 }
@@ -74,7 +78,7 @@ function textOf(x) {
   return x.conversation || x.extendedTextMessage?.text || x.imageMessage?.caption || x.videoMessage?.caption || '';
 }
 
-async function isAdmin(sock, group, jid) {
+async function isGroupAdmin(sock, group, jid) {
   try {
     const meta = await sock.groupMetadata(group);
     return meta.participants.some((p) => p.admin && [p.id, p.lid, p.phoneNumber].filter(Boolean).includes(jid));
@@ -85,7 +89,9 @@ async function isAdmin(sock, group, jid) {
 
 const fmtXp = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
+const ownJid = (sock) => (sock.user?.id || '').replace(/:\d+@/, '@');
 const PERIODS = { jour: 'day', semaine: 'week', mois: 'month', general: 'all', général: 'all', '': 'all' };
+const XP_OFF = '📴 L’XP n’est pas activé dans ce groupe. Un admin peut l’activer avec *.xp on*.';
 
 const HELP =
   `🎮 *Jeux du groupe*\n\n` +
@@ -93,30 +99,39 @@ const HELP =
   `   ↳ *.br anime* ou *.br death note* pour choisir un univers\n` +
   `   ↳ *.join* pour s'inscrire · *.brstart* démarrer · *.brstop* annuler\n\n` +
   `🏅 *.rank* — ta fiche (niveau, XP, classement)\n` +
-  `🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*\n\n` +
-  `💬 Chaque message utile rapporte un peu d'XP : reste actif !`;
+  `🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*\n` +
+  `📊 *.xp* — état de l'XP · *.xp on* / *.xp off* (admins)\n\n` +
+  `💬 Quand l'XP est activé, chaque message utile rapporte un peu d'XP.`;
 
 export function register(sock, ctx = {}) {
   if (sock.__tsukiGames) return;
   sock.__tsukiGames = true;
   ensureRuntime(ctx);
   const sessionId = ctx.sessionId || sock.user?.id?.split(':')[0] || 'default';
+  // GAMES_TEST=1 : parties à 1 joueur possibles, lobby court, 2 vies (pour tester seul).
+  const testMode = ctx.testMode ?? process.env.GAMES_TEST === '1';
+  const brCfg = testMode ? { minPlayers: 1, lives: 2, lobbyMs: 15_000 } : {};
 
   const say = (group, text, mentions = []) => sock.sendMessage(group, { text, mentions });
 
   async function handle(m) {
     const group = m.key?.remoteJid;
-    if (!group?.endsWith('@g.us') || m.key.fromMe) return;
-    const sender = m.key.participant || m.participant;
-    if (!sender) return;
+    if (!group?.endsWith('@g.us')) return;
+    const fromMe = !!m.key.fromMe;
     const x = unwrap(m);
     const text = textOf(x).trim();
     if (!text) return;
+    // Le propriétaire du numéro jumelé peut utiliser les commandes ; ses autres messages (et les réponses du bot) sont ignorés.
+    if (fromMe && !text.startsWith(PREFIX)) return;
+    const sender = fromMe ? ownJid(sock) : m.key.participant || m.participant;
+    if (!sender) return;
     if (!claim(group, sessionId)) return;
+    await rt.ready;
 
     const name = m.pushName || '';
     const isCommand = text.startsWith(PREFIX);
     const game = rt.games.get(group);
+    const admin = async () => fromMe || (await isGroupAdmin(sock, group, sender));
 
     // Pendant une bataille royale, un message d'un joueur vivant est une tentative, pas un message simple.
     if (game?.handles(sender) && !isCommand) return game.onMessage(sender, text);
@@ -143,6 +158,34 @@ export function register(sock, ctx = {}) {
       case 'games':
         return void (await say(group, HELP));
 
+      case 'xp': {
+        const sub = norm(arg);
+        if (!sub) {
+          return void (await say(
+            group,
+            rt.engine.isEnabled(group)
+              ? '📊 XP *activé* dans ce groupe : les messages utiles et les jeux rapportent de l’XP. (Admins : *.xp off* pour désactiver)'
+              : XP_OFF,
+          ));
+        }
+        if (sub !== 'on' && sub !== 'off') return void (await say(group, 'Utilise : *.xp*, *.xp on* ou *.xp off*'));
+        if (!(await admin())) return void (await say(group, '🔒 Seuls les admins du groupe peuvent activer ou désactiver l’XP.'));
+        const on = sub === 'on';
+        if (on === rt.engine.isEnabled(group)) return void (await say(group, `L’XP est déjà ${on ? 'activé' : 'désactivé'} dans ce groupe.`));
+        try {
+          await rt.engine.setEnabled(group, on);
+        } catch (e) {
+          rt.log.error?.('[games] .xp :', e.message);
+          return void (await say(group, '⚠️ Impossible d’enregistrer ce réglage pour le moment, réessaie dans un instant.'));
+        }
+        return void (await say(
+          group,
+          on
+            ? '✅ *XP activé* dans ce groupe : chaque message utile rapporte de l’XP et les jeux comptent pour le classement. Tape *.jeux* pour voir les commandes.'
+            : '⏸️ *XP désactivé* dans ce groupe. Les scores déjà gagnés sont conservés.',
+        ));
+      }
+
       case 'br': {
         if (game) return void (await say(group, '⚔️ Une partie est déjà en cours dans ce groupe.'));
         const all = await loadPersos();
@@ -156,6 +199,7 @@ export function register(sock, ctx = {}) {
           xp: rt.engine,
           persos: pool,
           label: arg,
+          cfg: brCfg,
           log: rt.log,
           send: (t, mentions) => say(group, t, mentions),
           onEnd: () => rt.games.delete(group),
@@ -171,16 +215,17 @@ export function register(sock, ctx = {}) {
         return;
 
       case 'brstart':
-        if (game && (sender === game.host || (await isAdmin(sock, group, sender)))) {
+        if (game && (sender === game.host || (await admin()))) {
           if (!game.forceStart()) await say(group, 'La partie a déjà commencé.');
         }
         return;
 
       case 'brstop':
-        if (game && (sender === game.host || (await isAdmin(sock, group, sender)))) game.stop();
+        if (game && (sender === game.host || (await admin()))) game.stop();
         return;
 
       case 'rank': {
+        if (!rt.engine.isEnabled(group)) return void (await say(group, XP_OFF));
         const target = x.extendedTextMessage?.contextInfo?.mentionedJid?.[0] || sender;
         const keys = periodKeys();
         const xp = await rt.store.getUserXp(group, target, Object.values(keys));
@@ -201,6 +246,7 @@ export function register(sock, ctx = {}) {
       }
 
       case 'top': {
+        if (!rt.engine.isEnabled(group)) return void (await say(group, XP_OFF));
         const label = norm(arg);
         if (!(label in PERIODS)) return void (await say(group, 'Utilise : *.top*, *.top jour*, *.top semaine* ou *.top mois*'));
         const period = periodKeys()[PERIODS[label]];

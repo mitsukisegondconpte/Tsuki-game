@@ -15,6 +15,8 @@ function setup(cfg = {}) {
   const clock = new FakeClock();
   const store = new MemoryStore();
   const xp = new XpEngine({ store, now: clock.now, log: silent });
+  if (!cfg.__xpOff) xp.enabled.add('g@g.us');
+  delete cfg.__xpOff;
   const sent = [];
   let ended = false;
   const game = new BattleRoyale({
@@ -137,6 +139,50 @@ test('partie complète : élimination, podium et XP (30/20/10 + 2 par bonne rép
   assert.equal(byUser[C], 28);
   assert.equal(byUser[B], 18);
   assert.equal((await s.store.getPlayer('g@g.us', A)).wins, 1);
+});
+
+test('groupe sans XP : la partie se joue mais aucun XP n’est accordé, avec un message clair', async () => {
+  const s = setup({ __xpOff: true });
+  await lobby(s);
+  for (let i = 0; i < 3; i++) {
+    s.game.onMessage(B, wrongFor(s.game));
+    s.clock.t += 2_100;
+  }
+  for (let i = 0; i < 3; i++) {
+    s.game.onMessage(C, wrongFor(s.game));
+    s.clock.t += 2_100;
+  }
+  await s.clock.advance(2_100);
+  assert.equal(s.game.phase, 'ended');
+  assert.match(s.sent.at(-1), /XP désactivé dans ce groupe/);
+  assert.doesNotMatch(s.sent.at(-1), /\+\d+ XP/);
+  await s.xp.flush();
+  assert.equal((await s.store.top('g@g.us', 'all')).length, 0);
+});
+
+test('partie solo (mode test) : ne se termine pas avant la première manche, finit à la mort du joueur', async () => {
+  const s = setup({ minPlayers: 1, lives: 1 });
+  s.game.open(A, 'A');
+  await s.clock.advance(75_000);
+  await s.clock.advance(6_000);
+  assert.equal(s.game.phase, 'running');
+  assert.equal(s.game.round, 1);
+  s.game.onMessage(A, wrongFor(s.game));
+  assert.equal(s.game.players.get(A).out, true);
+  await s.clock.advance(2_100);
+  assert.equal(s.game.phase, 'ended');
+  assert.match(s.sent.at(-1), /Plus personne en vie/);
+  assert.doesNotMatch(s.sent.at(-1), /survivant/);
+});
+
+test('partie solo : une bonne réponse enchaîne sur la manche suivante', async () => {
+  const s = setup({ minPlayers: 1, lives: 1 });
+  s.game.open(A, 'A');
+  await s.clock.advance(81_000);
+  s.game.onMessage(A, s.game.current.perso.nom);
+  await s.clock.advance(5_000);
+  assert.equal(s.game.round, 2);
+  assert.equal(s.game.phase, 'running');
 });
 
 test('.brstop : aucun XP, partie nettoyée', async () => {

@@ -5,9 +5,9 @@ import { judge } from '../core/text.js';
 export const BR_DEFAULTS = {
   lobbyMs: 75_000,
   startDelayMs: 6_000,
-  minPlayers: 1,
+  minPlayers: 3,
   maxPlayers: 30,
-  lives: 1,
+  lives: 3,
   maxLives: 5,
   hintMs: 15_000,
   hintMsFinal: 10_000, // quand il ne reste que 2 joueurs
@@ -81,6 +81,11 @@ export class BattleRoyale {
 
   alive() {
     return [...this.players.values()].filter((p) => !p.out);
+  }
+
+  /** Nombre de joueurs en vie à partir duquel la partie s'arrête (0 en partie solo de test). */
+  get stopAt() {
+    return this.players.size > 1 ? 1 : 0;
   }
 
   /** Vrai si ce message doit être traité comme une tentative de réponse. */
@@ -157,7 +162,7 @@ export class BattleRoyale {
 
   nextRound() {
     const alive = this.alive();
-    if (alive.length <= 1 || this.round >= this.maxRounds || !this.deck.length) return void this.finish();
+    if (alive.length <= this.stopAt || this.round >= this.maxRounds || !this.deck.length) return void this.finish();
     this.round++;
     const perso = this.deck.pop();
     this.current = { perso, hint: 0 };
@@ -204,7 +209,7 @@ export class BattleRoyale {
     p.out = true;
     p.outAt = ++this.outSeq;
     this.send(`💀 ${tag(jid)} est *éliminé* !`, [jid]);
-    if (this.alive().length <= 1) {
+    if (this.alive().length <= this.stopAt) {
       const c = this.current;
       this.current = null;
       this.send(`La réponse était *${c.perso.nom}*.`);
@@ -245,23 +250,31 @@ export class BattleRoyale {
     if (this.timer) this.timers.clearTimeout(this.timer);
     this.current = null;
     const rank = this.ranking();
+    const withXp = this.xp.isEnabled(this.groupId);
     const lines = [];
     for (let i = 0; i < rank.length; i++) {
       const p = rank[i];
       let gained = 0;
-      try {
-        gained += this.xp.award(this.groupId, p.jid, this.cfg.xpPlace[i] || 0);
-        gained += this.xp.award(this.groupId, p.jid, p.correct * this.cfg.xpCorrect);
-        gained += this.xp.award(this.groupId, p.jid, this.cfg.xpParticipation);
-        const r = await this.xp.recordParticipation(this.groupId, p.jid, p.name, { won: i === 0 });
-        gained += r.bonus;
-      } catch (e) {
-        this.log.error?.('[br] enregistrement XP échoué :', e?.message);
+      if (withXp) {
+        try {
+          gained += this.xp.award(this.groupId, p.jid, this.cfg.xpPlace[i] || 0);
+          gained += this.xp.award(this.groupId, p.jid, p.correct * this.cfg.xpCorrect);
+          gained += this.xp.award(this.groupId, p.jid, this.cfg.xpParticipation);
+          const r = await this.xp.recordParticipation(this.groupId, p.jid, p.name, { won: i === 0 && !p.out });
+          gained += r.bonus;
+        } catch (e) {
+          this.log.error?.('[br] enregistrement XP échoué :', e?.message);
+        }
       }
-      if (i < 10) lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${p.points} pt${p.points > 1 ? 's' : ''}, ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''} · +${gained} XP`);
+      if (i < 10) {
+        const score = `${p.points} pt${p.points > 1 ? 's' : ''}, ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''}`;
+        lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${score}${withXp ? ` · +${gained} XP` : ''}`);
+      }
     }
-    const winner = rank[0];
-    this.send(`🏆 *FIN DE LA BATAILLE ROYALE*\n\nBravo ${tag(winner.jid)}, survivant de la partie !\n\n${lines.join('\n')}`, rank.slice(0, 10).map((p) => p.jid));
+    const top = rank[0];
+    const headline = top.out ? `Plus personne en vie. Meilleur classement : ${tag(top.jid)}` : `Bravo ${tag(top.jid)}, survivant de la partie !`;
+    const note = withXp ? '' : '\n\nℹ️ XP désactivé dans ce groupe : un admin peut l’activer avec *.xp on*.';
+    this.send(`🏆 *FIN DE LA BATAILLE ROYALE*\n\n${headline}\n\n${lines.join('\n')}${note}`, rank.slice(0, 10).map((p) => p.jid));
     this.onEnd();
   }
 }

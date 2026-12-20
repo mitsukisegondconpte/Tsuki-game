@@ -35,6 +35,13 @@ create table if not exists public.personnages (
   indices    jsonb not null
 );
 
+-- Activation manuelle de l'XP par groupe (désactivée par défaut) : commande .xp on / .xp off.
+create table if not exists public.group_settings (
+  group_id   text primary key,
+  xp_enabled boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
 -- Ajout groupé d'XP : le bot envoie ses compteurs par lots (jamais une écriture par message).
 create or replace function public.add_xp(rows jsonb)
 returns void
@@ -50,5 +57,6 @@ $$;
 alter table public.players     enable row level security;
 alter table public.player_xp   enable row level security;
 alter table public.personnages enable row level security;
+alter table public.group_settings enable row level security;
 
 revoke all on function public.add_xp(jsonb) from public, anon, authenticated;
