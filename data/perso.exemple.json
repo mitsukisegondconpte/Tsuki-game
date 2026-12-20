@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "nom": "Goku",
+    "alias": ["son goku", "kakarot"],
+    "categorie": "anime",
+    "univers": "Dragon Ball",
+    "difficulte": "facile",
+    "indices": [
+      "Je viens d'une planète détruite.",
+      "Je suis un guerrier qui adore manger.",
+      "Mon fils s'appelle Gohan.",
+      "Je me transforme en Super Saiyan.",
+      "Dans Dragon Ball, je lance des Kamehameha."
+    ]
+  },
+  {
+    "id": 2,
+    "nom": "Light Yagami",
+    "alias": ["light", "yagami", "kira"],
+    "categorie": "anime",
+    "univers": "Death Note",
+    "difficulte": "moyen",
+    "indices": [
+      "Je suis lycéen et très intelligent.",
+      "Je trouve un objet tombé du monde des dieux de la mort.",
+      "Un shinigami nommé Ryuk me suit partout.",
+      "J'écris des noms dans un cahier pour tuer.",
+      "Dans Death Note, je suis l'ennemi juré du détective L."
+    ]
+  },
+  {
+    "id": 3,
+    "nom": "Naruto Uzumaki",
+    "alias": ["naruto", "uzumaki"],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Je suis orphelin dans mon village.",
+      "J'ai un renard à neuf queues scellé en moi.",
+      "Mon rêve est de devenir Hokage.",
+      "Mon maître est Jiraiya.",
+      "Je dis souvent « Dattebayo » à Konoha."
+    ]
+  }
+]
