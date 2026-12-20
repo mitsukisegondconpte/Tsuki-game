@@ -1,0 +1,153 @@
+// Moteur d'XP : compteurs en mémoire, envoyés à la base par lots (jamais une écriture par message).
+import { dayKey, prevDayKey, periodKeys } from './time.js';
+import { isNonsense } from './nonsense.js';
+import { AntiSpam } from './antispam.js';
+
+export const XP_CONFIG = {
+  message: 0.5, // XP par message simple valide
+  messageIntervalMs: 30_000, // au plus un message payant toutes les 30 s
+  messageDailyCap: 30, // plafond quotidien via les messages simples
+  minChars: 3,
+  nonsenseStrikeAfter: 3, // messages sans sens d'affilée avant un strike
+  gameDailyCap: 300, // plafond quotidien d'XP de jeu (à ajuster)
+  dailyBonus: 5, // première partie du jour
+  streakPerDay: 2, // série : +2 XP par jour de série (dès 2 jours)
+  streakCap: 20,
+  flushMs: 45_000,
+};
+
+export class XpEngine {
+  constructor({ store, cfg = {}, now = () => Date.now(), antispam = new AntiSpam(), log = console } = {}) {
+    this.store = store;
+    this.cfg = { ...XP_CONFIG, ...cfg };
+    this.now = now;
+    this.antispam = antispam;
+    this.log = log;
+    this.buffer = new Map(); // "group|user|period" -> xp
+    this.msgState = new Map();
+    this.gameState = new Map();
+    this.timer = null;
+  }
+
+  start() {
+    if (this.timer) return;
+    this.timer = setInterval(() => this.flush(), this.cfg.flushMs);
+    this.timer.unref?.();
+  }
+
+  stop() {
+    clearInterval(this.timer);
+    this.timer = null;
+  }
+
+  add(group, user, amount, ts = this.now()) {
+    for (const period of Object.values(periodKeys(ts))) {
+      const k = `${group}|${user}|${period}`;
+      this.buffer.set(k, (this.buffer.get(k) || 0) + amount);
+    }
+  }
+
+  /** XP de jeu, soumis au plafond quotidien. Retourne l'XP réellement accordé. */
+  award(group, user, amount) {
+    const ts = this.now();
+    const day = dayKey(ts);
+    const key = `${group}|${user}`;
+    let st = this.gameState.get(key);
+    if (!st || st.day !== day) this.gameState.set(key, (st = { day, xp: 0 }));
+    const granted = Math.max(0, Math.min(amount, this.cfg.gameDailyCap - st.xp));
+    if (granted > 0) {
+      st.xp += granted;
+      this.add(group, user, granted, ts);
+    }
+    return granted;
+  }
+
+  /** Message simple (+0,5 XP) avec toutes les protections. */
+  onMessage({ group, user, text, isCommand = false, hasLink = false, forwarded = false }) {
+    const ts = this.now();
+    const key = `${group}|${user}`;
+    const out = { granted: 0, warn: null, muted: false };
+    const spam = this.antispam.record(key, ts);
+    if (spam.warn) out.warn = 'burst';
+    if (spam.justMuted) out.muted = true;
+    if (spam.burst || spam.muted) return out;
+    if (isCommand || hasLink || forwarded) return out;
+
+    const t = String(text || '').trim();
+    if (t.length < this.cfg.minChars || !/\p{L}/u.test(t)) return out;
+
+    let st = this.msgState.get(key);
+    if (!st) this.msgState.set(key, (st = { lastAt: 0, day: '', xp: 0, lastText: '', nonsense: 0 }));
+
+    if (isNonsense(t)) {
+      st.nonsense++;
+      if (st.nonsense >= this.cfg.nonsenseStrikeAfter) {
+        st.nonsense = 0;
+        const s = this.antispam.strike(key, ts);
+        out.warn = 'nonsense';
+        if (s.justMuted) out.muted = true;
+      }
+      return out;
+    }
+    st.nonsense = 0;
+
+    const lower = t.toLowerCase();
+    const same = lower === st.lastText;
+    st.lastText = lower;
+    if (same) return out;
+
+    const day = dayKey(ts);
+    if (st.day !== day) {
+      st.day = day;
+      st.xp = 0;
+    }
+    if (ts - st.lastAt < this.cfg.messageIntervalMs) return out;
+    if (st.xp >= this.cfg.messageDailyCap) return out;
+
+    const amount = Math.min(this.cfg.message, this.cfg.messageDailyCap - st.xp);
+    st.lastAt = ts;
+    st.xp += amount;
+    this.add(group, user, amount, ts);
+    out.granted = amount;
+    return out;
+  }
+
+  /** Fin de partie : compteurs de parties/victoires, bonus du jour et série. */
+  async recordParticipation(group, user, name, { won = false } = {}) {
+    const ts = this.now();
+    const today = dayKey(ts);
+    const p = (await this.store.getPlayer(group, user)) || {
+      group_id: group, user_id: user, name: null, wins: 0, games: 0, streak: 0, last_day: null, badges: [],
+    };
+    if (name) p.name = name;
+    let bonus = 0;
+    if (p.last_day !== today) {
+      p.streak = p.last_day === prevDayKey(today) ? (p.streak || 0) + 1 : 1;
+      p.last_day = today;
+      bonus = this.cfg.dailyBonus;
+      if (p.streak >= 2) bonus += Math.min(this.cfg.streakCap, this.cfg.streakPerDay * p.streak);
+      this.add(group, user, bonus, ts);
+    }
+    p.games = (p.games || 0) + 1;
+    if (won) p.wins = (p.wins || 0) + 1;
+    await this.store.savePlayer(p);
+    return { bonus, streak: p.streak };
+  }
+
+  async flush() {
+    this.antispam.prune(this.now());
+    if (!this.buffer.size) return;
+    const snapshot = this.buffer;
+    this.buffer = new Map();
+    const rows = [...snapshot].map(([k, xp]) => {
+      const [group_id, user_id, period] = k.split('|');
+      return { group_id, user_id, period, xp };
+    });
+    try {
+      await this.store.addXp(rows);
+    } catch (e) {
+      this.log.error?.('[games] flush XP échoué, nouvel essai au prochain cycle :', e.message);
+      for (const [k, xp] of snapshot) this.buffer.set(k, (this.buffer.get(k) || 0) + xp);
+    }
+  }
+}
