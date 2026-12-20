@@ -1,0 +1,13 @@
+{
+  "name": "tsuki-games",
+  "version": "1.0.0",
+  "description": "Jeux et animation de groupe pour T-tsuki_BOT (XP, rank, bataille royale)",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "merge-perso": "node scripts/merge-perso.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
