@@ -5,7 +5,7 @@ import { judge } from '../core/text.js';
 export const BR_DEFAULTS = {
   lobbyMs: 75_000,
   startDelayMs: 6_000,
-  minPlayers: 3,
+  minPlayers: 1,
   maxPlayers: 30,
   lives: 1,
   maxLives: 5,
