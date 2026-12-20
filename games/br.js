@@ -7,7 +7,7 @@ export const BR_DEFAULTS = {
   startDelayMs: 6_000,
   minPlayers: 3,
   maxPlayers: 30,
-  lives: 3,
+  lives: 1,
   maxLives: 5,
   hintMs: 15_000,
   hintMsFinal: 10_000, // quand il ne reste que 2 joueurs
