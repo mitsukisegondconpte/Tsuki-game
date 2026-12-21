@@ -105,7 +105,7 @@ export class BattleRoyale {
         `❤️ Tout le monde démarre avec ${c.lives} cœurs.\n` +
         `💡 5 indices par personnage : plus tu trouves tôt, plus tu gagnes de points.\n` +
         `🎁 Tous les ${c.heartEvery} points = 1 cœur bonus (max ${c.maxLives}).\n\n` +
-        `⚠️ *RÈGLE : une fois la partie lancée, TOUT message d'un joueur inscrit est une tentative de réponse. Mauvaise réponse = -1 ❤️.* Ne discutez pas dans le groupe pendant la partie !`,
+        `> ⚠️ *RÈGLE : une fois la partie lancée, TOUT message d'un joueur inscrit est une tentative de réponse. Mauvaise réponse = -1 ❤️.* (Les participants..!)Ne discutez pas dans le groupe pendant la partie !`,
       [hostJid],
     );
     this.after(c.lobbyMs, () => this.begin());
