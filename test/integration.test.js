@@ -217,3 +217,16 @@ test('passage de niveau annoncé dans le groupe avec mention', async () => {
   assert.ok(msg, 'annonce attendue');
   assert.deepEqual(msg.mentions, [U3]);
 });
+
+test('SupabaseStore.claimSend : insertion ignorée si la clé existe', async () => {
+  const calls = [];
+  const answers = [[{ key: 'k' }], []];
+  const store = new SupabaseStore({
+    url: 'https://x.supabase.co',
+    key: 'k',
+    fetchFn: async (url, opt) => (calls.push({ url, opt }), { ok: true, json: async () => answers.shift() }),
+  });
+  assert.equal(await store.claimSend('k'), true);
+  assert.equal(await store.claimSend('k'), false);
+  assert.match(calls[0].opt.headers.Prefer, /ignore-duplicates/);
+});

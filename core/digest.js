@@ -63,11 +63,18 @@ export class DigestScheduler {
       for (const group of [...this.engine.enabled]) {
         const key = `${day}|${group}`;
         if (this.done.has(key)) continue;
+        const logKey = `digest:${day}:${group}`;
+        let claimed = false;
         try {
           const d = await buildDigest(this.store, group, ts);
-          if (d) await this.send(group, d.text, d.mentions);
+          if (d) {
+            // Réservation persistante avant l'envoi : aucun doublon, même après redémarrage ou avec plusieurs instances.
+            claimed = await this.store.claimSend(logKey);
+            if (claimed) await this.send(group, d.text, d.mentions);
+          }
           this.done.add(key);
         } catch (e) {
+          if (claimed) await Promise.resolve(this.store.releaseSend(logKey)).catch(() => {}); // envoi raté : on pourra réessayer
           this.log.warn?.(`[digest] ${group} : ${e?.message}`);
         }
       }

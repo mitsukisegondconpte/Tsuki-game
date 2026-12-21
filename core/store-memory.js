@@ -17,6 +17,18 @@ export class MemoryStore {
     else this.groups.delete(group);
   }
 
+  /** Réserve une clé d'envoi : true la première fois, false ensuite. */
+  async claimSend(key) {
+    this.sent ??= new Set();
+    if (this.sent.has(key)) return false;
+    this.sent.add(key);
+    return true;
+  }
+
+  async releaseSend(key) {
+    this.sent?.delete(key);
+  }
+
   async addXp(rows) {
     for (const r of rows) {
       const k = `${r.group_id}|${r.user_id}|${r.period}`;

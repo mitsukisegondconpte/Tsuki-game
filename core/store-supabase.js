@@ -20,6 +20,20 @@ export class SupabaseStore {
     return res;
   }
 
+  /** Réserve une clé d'envoi (insertion atomique) : true la première fois, false si déjà réservée. */
+  async claimSend(key) {
+    const r = await this.req('/sent_log?on_conflict=key', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
+      body: { key },
+    });
+    return (await r.json()).length > 0;
+  }
+
+  async releaseSend(key) {
+    await this.req(`/sent_log?key=eq.${enc(key)}`, { method: 'DELETE' });
+  }
+
   async addXp(rows) {
     await this.req('/rpc/add_xp', { method: 'POST', body: { rows } });
   }

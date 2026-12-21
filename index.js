@@ -35,12 +35,21 @@ function announceLevel(e) {
   if (q.timer) return;
   q.timer = setTimeout(async () => {
     rt.levelQueue.delete(e.group);
-    const sock = rt.socks.get(e.group);
-    if (!sock) return;
+    // Une annonce de niveau n'est faite qu'une fois par joueur et par niveau, même après un redémarrage.
+    const items = [];
+    for (const i of q.items) {
+      try {
+        if (await rt.store.claimSend(`level:${i.group}:${i.user}:${i.to}`)) items.push(i);
+      } catch {
+        items.push(i); // base injoignable : mieux vaut annoncer que se taire
+      }
+    }
+    if (!items.length) return;
     try {
-      await sock.sendMessage(e.group, { text: q.items.map(levelMsg).join('\n'), mentions: [...new Set(q.items.map((i) => i.user))] });
+      await sendToGroup(e.group, items.map(levelMsg).join('\n'), [...new Set(items.map((i) => i.user))]);
     } catch (err) {
       rt.log.error?.('[games] annonce de niveau échouée :', err?.message);
+      for (const i of items) await Promise.resolve(rt.store.releaseSend(`level:${i.group}:${i.user}:${i.to}`)).catch(() => {});
     }
   }, 2000);
   q.timer.unref?.();

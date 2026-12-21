@@ -95,3 +95,6 @@ Les annonces sont groupées (2 s) pour ne pas noyer le groupe après une partie.
 Chaque soir à **19 h (heure d'Haïti)**, dans les groupes où l'XP est activé : classement du jour (top 5).
 Le **dimanche** s'y ajoute le classement de la semaine, et le **dernier jour du mois** celui du mois (top 10).
 Pas d'activité = pas de message. Un envoi raté est réessayé pendant 10 minutes. Si le bot est éteint de 19 h à 19 h 10, l'annonce du jour est sautée.
+
+### Anti-doublon (v1.3.1)
+Table `sent_log` : chaque message automatique (classement du soir, annonce de niveau) réserve une clé unique **avant** l'envoi (`digest:<jour>:<groupe>`, `level:<groupe>:<user>:<niveau>`). Redémarrage ou plusieurs instances : un seul envoi. Envoi raté : la clé est libérée et on réessaie.

@@ -90,3 +90,25 @@ test('XP encore en mémoire inclus ; groupe sans XP ignoré ; échec réessayé'
   await x.s.tick();
   assert.equal(x.sent.length, 1);
 });
+
+test('doublon évité même après redémarrage (clé persistante partagée)', async () => {
+  const store = new MemoryStore();
+  await seed(store, MON, [[A, 12]]);
+  const sent = [];
+  const mk = () => {
+    const engine = new XpEngine({ store, now: () => MON, log: silent });
+    engine.enabled.add(G);
+    return new DigestScheduler({ engine, store, now: () => MON, log: silent, send: async (g, t) => sent.push(t) });
+  };
+  await mk().tick();
+  await mk().tick(); // « nouveau processus » : mémoire vide, même base
+  assert.equal(sent.length, 1);
+});
+
+test('claimSend / releaseSend', async () => {
+  const store = new MemoryStore();
+  assert.equal(await store.claimSend('k'), true);
+  assert.equal(await store.claimSend('k'), false);
+  await store.releaseSend('k');
+  assert.equal(await store.claimSend('k'), true);
+});

@@ -42,6 +42,13 @@ create table if not exists public.group_settings (
   updated_at timestamptz not null default now()
 );
 
+-- Journal des messages automatiques déjà envoyés : une clé ne peut être « réservée » qu'une seule fois,
+-- ce qui évite les doublons (redémarrage du bot, plusieurs sessions ou plusieurs instances).
+create table if not exists public.sent_log (
+  key     text primary key,
+  sent_at timestamptz not null default now()
+);
+
 -- Ajout groupé d'XP : le bot envoie ses compteurs par lots (jamais une écriture par message).
 create or replace function public.add_xp(rows jsonb)
 returns void
@@ -58,5 +65,6 @@ alter table public.players     enable row level security;
 alter table public.player_xp   enable row level security;
 alter table public.personnages enable row level security;
 alter table public.group_settings enable row level security;
+alter table public.sent_log enable row level security;
 
 revoke all on function public.add_xp(jsonb) from public, anon, authenticated;
