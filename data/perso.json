@@ -1,42 +1,2902 @@
 [
-  {"id":1,"nom":"Itachi Uchiha","alias":["itachi","uchiha","itachi uchiha"],"categorie":"anime","univers":"Naruto Shippuden","difficulte":"moyen","indices":["Il est considéré comme un génie précoce de son village.","Il a rejoint une organisation de criminels au manteau à nuages rouges.","Il utilise des corbeaux et une illusion nommée Tsukuyomi.","Il a secrètement protégé son village en passant pour un traître.","Il a massacré son clan, sauf son petit frère Sasuke."]},
-  {"id":2,"nom":"Kakashi Hatake","alias":["kakashi","hatake","kakashi hatake","kakashi sensei"],"categorie":"anime","univers":"Naruto Shippuden","difficulte":"facile","indices":["Il enseigne à de jeunes ninjas répartis en équipes de trois.","Il porte toujours un masque couvrant le bas de son visage.","Il a reçu un œil de son défunt coéquipier Obito.","Il est connu pour avoir copié plus de mille techniques.","Sensei de Naruto, Sasuke et Sakura, il lit des romans Icha Icha."]},
-  {"id":3,"nom":"Light Yagami","alias":["light","yagami","kira","light yagami"],"categorie":"anime","univers":"Death Note","difficulte":"facile","indices":["Il est un lycéen brillant, premier de sa classe.","Il trouve un objet surnaturel tombé du monde des dieux de la mort.","Son père dirige la police et enquête sans savoir qui il est.","Il affronte un détective excentrique qui mange beaucoup de sucreries.","Il écrit des noms dans un carnet pour tuer des criminels."]},
-  {"id":4,"nom":"L","alias":["l","l lawliet","lawliet","ryuzaki","ryūzaki"],"categorie":"anime","univers":"Death Note","difficulte":"moyen","indices":["Il est considéré comme le plus grand détective du monde.","Il s'assoit de manière étrange, accroupi sur ses chaises.","Il cache son identité et communique par ordinateur interposé.","Il adore les sucreries et a toujours de gros cernes.","Il traque Kira et soupçonne Light Yagami."]},
-  {"id":5,"nom":"Eren Jäger","alias":["eren","jäger","jaeger","yeager","eren jäger","eren jaeger","eren yeager"],"categorie":"anime","univers":"Attack on Titan","difficulte":"facile","indices":["Il perd sa mère sous ses yeux quand un mur est brisé.","Il s'engage dans l'armée avec ses amis d'enfance Mikasa et Armin.","Il peut se transformer en géant grâce à un pouvoir héréditaire.","Il possède le Titan Assaillant.","Héros de L'Attaque des Titans, il jure d'anéantir tous les titans."]},
-  {"id":6,"nom":"Levi Ackerman","alias":["levi","ackerman","livaï","rivaille","caporal levi","levi ackerman"],"categorie":"anime","univers":"Attack on Titan","difficulte":"facile","indices":["Il est obsédé par la propreté et le ménage.","Il est de petite taille mais très respecté de tous.","Il commande une escouade d'élite du Bataillon d'exploration.","Il est surnommé le soldat le plus fort de l'humanité.","Caporal-chef maniant deux lames avec un équipement tridimensionnel."]},
-  {"id":7,"nom":"Tanjiro Kamado","alias":["tanjiro","kamado","tanjirou","tanjiro kamado"],"categorie":"anime","univers":"Demon Slayer","difficulte":"facile","indices":["Il perd presque toute sa famille un soir d'hiver.","Il porte des boucles d'oreilles à motif de hanafuda.","Il possède un odorat exceptionnel pour repérer les démons.","Il utilise la Respiration de l'eau et la Danse du dieu du feu.","Il porte une boîte en bois contenant sa sœur Nezuko."]},
-  {"id":8,"nom":"Zenitsu Agatsuma","alias":["zenitsu","agatsuma","zenitsu agatsuma"],"categorie":"anime","univers":"Demon Slayer","difficulte":"moyen","indices":["Il est souvent terrifié et pleure avant chaque combat.","Il porte un haori jaune à motif de triangles.","Il s'endort pour libérer son véritable potentiel.","Il ne maîtrise qu'une seule technique de la Respiration de la foudre.","Compagnon de Tanjiro et Inosuke, il a des cheveux jaunes."]},
-  {"id":9,"nom":"Satoru Gojo","alias":["gojo","satoru","satoru gojo","gojo sensei","goujou"],"categorie":"anime","univers":"Jujutsu Kaisen","difficulte":"facile","indices":["Il est professeur dans un établissement spécialisé.","Il porte souvent un bandeau ou un masque sur les yeux.","Il est issu d'un clan prestigieux et possède les Six Yeux.","Il maîtrise l'Infini grâce à sa technique héréditaire.","Sorcier le plus fort aux cheveux blancs, sensei d'Itadori."]},
-  {"id":10,"nom":"Yuji Itadori","alias":["yuji","itadori","yuji itadori","yuuji"],"categorie":"anime","univers":"Jujutsu Kaisen","difficulte":"facile","indices":["Il est lycéen et excellent en athlétisme.","Il rejoint le club d'occultisme par simple amusement.","Il avale un objet maudit pour sauver ses amis.","Il est condamné à mort, mais son exécution est repoussée.","Cheveux roses, hôte de Sukuna, élève de Gojo."]},
-  {"id":11,"nom":"Ken Kaneki","alias":["kaneki","ken","ken kaneki","centipede","dévoreur d'yeux"],"categorie":"anime","univers":"Tokyo Ghoul","difficulte":"facile","indices":["Il est un étudiant timide passionné de littérature.","Il subit une transplantation d'organes après un accident.","Il travaille dans un café nommé Anteiku.","Il porte un masque avec une fermeture éclair sur la bouche.","Ses cheveux blanchissent après sa torture, devenu à moitié ghoul."]},
-  {"id":12,"nom":"Touka Kirishima","alias":["touka","kirishima","toka","touka kirishima"],"categorie":"anime","univers":"Tokyo Ghoul","difficulte":"moyen","indices":["Elle est lycéenne tout en travaillant dans un café.","Elle cache sa vraie nature à ses camarades.","Son kagune de type ukaku lui donne une grande vitesse.","Elle est la grande sœur d'Ayato.","Ghoul aux cheveux sombres, collègue de Kaneki au café."]},
-  {"id":13,"nom":"Gon Freecss","alias":["gon","freecss","gon freecss"],"categorie":"anime","univers":"Hunter x Hunter","difficulte":"facile","indices":["Il a grandi sur une île, élevé par sa tante.","Il rêve de retrouver son père absent.","Il passe un examen pour devenir Hunter.","Il utilise une canne à pêche et le Nen de renforcement.","Garçon aux cheveux verts en pics, meilleur ami de Killua."]},
-  {"id":14,"nom":"Killua Zoldyck","alias":["killua","zoldyck","killua zoldyck"],"categorie":"anime","univers":"Hunter x Hunter","difficulte":"facile","indices":["Il a fui sa famille de tueurs à gages.","Il adore les chocolats et les bonbons.","Il transforme son Nen en électricité.","Il utilise un yo-yo comme arme.","Garçon aux cheveux blancs, meilleur ami de Gon."]},
-  {"id":15,"nom":"Monkey D. Luffy","alias":["luffy","monkey d luffy","monkey d. luffy","luffy chapeau de paille","rufy"],"categorie":"anime","univers":"One Piece","difficulte":"facile","indices":["Il a mangé un fruit qui l'empêche de nager.","Il porte un chapeau de paille offert par un pirate.","Son corps est fait de caoutchouc.","Il est capitaine d'un équipage de pirates.","Il veut devenir le Roi des pirates."]},
-  {"id":16,"nom":"Roronoa Zoro","alias":["zoro","roronoa","roronoa zoro","zorro"],"categorie":"anime","univers":"One Piece","difficulte":"facile","indices":["Il se perd toujours, même sur un chemin droit.","Il a une cicatrice sur l'œil gauche.","Il boit beaucoup d'alcool et dort n'importe où.","Il a les cheveux verts et se bat avec trois sabres.","Épéiste de l'équipage au chapeau de paille, rêvant d'être le meilleur."]},
-  {"id":17,"nom":"Ichigo Kurosaki","alias":["ichigo","kurosaki","ichigo kurosaki"],"categorie":"anime","univers":"Bleach","difficulte":"facile","indices":["Il vit avec son père médecin et ses deux sœurs.","Il hérite de pouvoirs surnaturels après une rencontre inattendue.","Il manie une énorme épée appelée Zangetsu.","Un hollow intérieur menace de prendre le contrôle de son corps.","Shinigami remplaçant aux cheveux orange."]},
-  {"id":18,"nom":"Rukia Kuchiki","alias":["rukia","kuchiki","rukia kuchiki"],"categorie":"anime","univers":"Bleach","difficulte":"moyen","indices":["Elle a été adoptée par une famille noble.","Elle dessine des lapins avec un style discutable.","Son zanpakutō est de type glace.","Elle est petite, aux cheveux noirs, de la treizième division.","Shinigami qui transmet ses pouvoirs à Ichigo."]},
-  {"id":19,"nom":"Asta","alias":["asta"],"categorie":"anime","univers":"Black Clover","difficulte":"facile","indices":["Il a été abandonné bébé devant une église.","Il est né sans la moindre magie.","Il possède un grimoire à cinq feuilles.","Il manie des épées qui annulent la magie.","Il crie qu'il deviendra empereur-mage, rival de Yuno."]},
-  {"id":20,"nom":"Yuno","alias":["yuno"],"categorie":"anime","univers":"Black Clover","difficulte":"moyen","indices":["Il a été trouvé abandonné avec son compagnon d'enfance.","Il possède un talent magique exceptionnel.","Il maîtrise la magie du vent.","Il détient un grimoire à quatre feuilles.","Rival d'Asta, membre de l'Aube dorée."]},
-  {"id":21,"nom":"Denji","alias":["denji","chainsaw man","l'homme tronçonneuse"],"categorie":"anime","univers":"Chainsaw Man","difficulte":"facile","indices":["Il vit dans la pauvreté, endetté à cause de son père.","Il rêve d'une vie simple avec du pain et de la confiture.","Il devient chasseur de démons pour la sécurité publique.","Il se transforme avec des tronçonneuses sortant de son corps.","Il a fusionné avec le démon tronçonneuse Pochita."]},
-  {"id":22,"nom":"Power","alias":["power","pawā","démon du sang"],"categorie":"anime","univers":"Chainsaw Man","difficulte":"moyen","indices":["Elle prétend être plus forte que tout le monde.","Elle ment sans cesse et est très égoïste.","Elle a deux petites cornes et des cheveux blonds.","Elle adore son chat nommé Nyako.","Démon du sang, coéquipière de Denji au sein de la sécurité."]},
-  {"id":23,"nom":"Lelouch vi Britannia","alias":["lelouch","lelouch lamperouge","lamperouge","zero","lelouch vi britannia"],"categorie":"anime","univers":"Code Geass","difficulte":"moyen","indices":["Il est un prince déchu, exilé loin de chez lui.","Il est un génie du jeu d'échecs.","Il se bat contre l'empire qui a conquis le Japon.","Il peut forcer n'importe qui à lui obéir d'un regard.","Il dirige les Chevaliers noirs en portant un masque noir."]},
-  {"id":24,"nom":"Suzaku Kururugi","alias":["suzaku","kururugi","suzaku kururugi"],"categorie":"anime","univers":"Code Geass","difficulte":"moyen","indices":["Il est le fils de l'ancien Premier ministre du Japon.","Il est d'origine japonaise mais sert l'empire.","Il devient Chevalier de la Ronde, le septième.","Il pilote le Knightmare Lancelot.","Ami d'enfance de Lelouch, il combat pour l'empire."]},
-  {"id":25,"nom":"Edward Elric","alias":["edward","ed","elric","edward elric","fullmetal","alchimiste d'acier"],"categorie":"anime","univers":"Fullmetal Alchemist: Brotherhood","difficulte":"facile","indices":["Il a perdu des membres lors d'une tentative interdite.","Il est très susceptible quand on évoque sa taille.","Il porte un manteau rouge et une longue tresse blonde.","Il est alchimiste d'État malgré son jeune âge.","Il cherche la pierre philosophale avec son frère Alphonse."]},
-  {"id":26,"nom":"Roy Mustang","alias":["roy","mustang","roy mustang","colonel mustang","alchimiste de flamme"],"categorie":"anime","univers":"Fullmetal Alchemist: Brotherhood","difficulte":"moyen","indices":["Il ambitionne le plus haut poste de son pays.","Il porte des gants spéciaux en tissu.","Il est colonel dans l'armée d'Amestris.","Il manipule le feu en claquant des doigts.","Colonel alchimiste d'État, dirigeant l'équipe de Riza Hawkeye."]},
-  {"id":27,"nom":"Kenzo Tenma","alias":["tenma","kenzo","kenzo tenma","docteur tenma","dr tenma"],"categorie":"anime","univers":"Monster","difficulte":"moyen","indices":["Il est un chirurgien japonais travaillant en Allemagne.","Il sacrifie sa carrière pour sauver un enfant.","Il opère un jeune garçon blessé à la tête.","Il traque le garçon sauvé, devenu tueur en série.","Neurochirurgien qui poursuit Johan Liebert."]},
-  {"id":28,"nom":"Johan Liebert","alias":["johan","liebert","johan liebert","le monstre"],"categorie":"anime","univers":"Monster","difficulte":"moyen","indices":["Il a survécu enfant à une tentative d'assassinat.","Il a une sœur jumelle prénommée Nina.","Il manipule les gens pour les pousser à s'entretuer.","Tueur en série froid et charismatique, au visage angélique.","Antagoniste principal, sauvé enfant par le docteur Tenma."]},
-  {"id":29,"nom":"Rintaro Okabe","alias":["okabe","rintaro","rintarou","rintaro okabe","okarin","hououin kyouma","kyouma"],"categorie":"anime","univers":"Steins;Gate","difficulte":"moyen","indices":["Il se prétend scientifique fou.","Il porte une blouse blanche, même en plein été.","Il dirige un laboratoire dans un immeuble d'Akihabara.","Il voyage dans le temps via un micro-ondes modifié.","Fondateur du laboratoire des gadgets du futur, il lance El Psy Kongroo."]},
-  {"id":30,"nom":"Kurisu Makise","alias":["kurisu","makise","kurisu makise","christina","assistante"],"categorie":"anime","univers":"Steins;Gate","difficulte":"moyen","indices":["Elle est une prodige de la neurologie.","Elle publie un article scientifique à dix-sept ans.","Elle adore les forums en ligne sous un pseudonyme.","Elle est membre du laboratoire des gadgets du futur.","Brillante chercheuse rousse, souvent taquinée par Okabe."]},
-  {"id":31,"nom":"Shinichi Izumi","alias":["shinichi","izumi","shinichi izumi"],"categorie":"anime","univers":"Parasyte","difficulte":"moyen","indices":["Il est un lycéen ordinaire vivant avec ses parents.","Une créature extraterrestre tente de pénétrer son cerveau.","Elle échoue et s'installe dans sa main droite.","Sa main droite est un extraterrestre doué de parole.","Il cohabite avec Migi."]},
-  {"id":32,"nom":"Migi","alias":["migi","main droite"],"categorie":"anime","univers":"Parasyte","difficulte":"moyen","indices":["Il est apparu d'ailleurs, sans origine connue.","Il est fasciné par les mathématiques et les ordinateurs.","Il peut transformer sa forme en lame.","Il occupe la main droite d'un lycéen.","Parasite parlant, compagnon de Shinichi."]},
-  {"id":33,"nom":"Thorfinn","alias":["thorfinn","torfinn","thorfinn karlsefni"],"categorie":"anime","univers":"Vinland Saga","difficulte":"moyen","indices":["Il est fils d'un guerrier légendaire.","Il naît sur une île d'Islande.","Il rejoint une troupe de mercenaires pour se venger.","Il finit par rejeter la violence.","Il rêve d'un pays sans guerre et veut tuer Askeladd."]},
-  {"id":34,"nom":"Askeladd","alias":["askeladd","lucius artorius castus"],"categorie":"anime","univers":"Vinland Saga","difficulte":"difficile","indices":["Il est chef d'une bande de vikings mercenaires.","Il descend d'une lignée romano-bretonne.","Il est rusé, calme et manipule des princes.","Il a tué le père d'un jeune garçon.","Il est le mentor et l'ennemi de Thorfinn."]},
-  {"id":35,"nom":"Shinya Kogami","alias":["kogami","shinya","shinya kogami","shinya kōgami"],"categorie":"anime","univers":"Psycho-Pass","difficulte":"moyen","indices":["Il est un ancien inspecteur devenu exécuteur.","Il est obsédé par un criminel de son passé.","Il fume et a une apparence négligée.","Il utilise une arme appelée Dominator.","Exécuteur du Bureau de sécurité publique, ennemi de Makishima."]},
-  {"id":36,"nom":"Akane Tsunemori","alias":["akane","tsunemori","akane tsunemori"],"categorie":"anime","univers":"Psycho-Pass","difficulte":"moyen","indices":["Elle est une jeune diplômée excellente aux tests.","Elle devient inspectrice dès son premier jour.","Elle reste lucide face à des scènes horribles.","Son psycho-pass reste clair malgré les crimes qu'elle affronte.","Inspectrice qui commande des exécuteurs comme Kogami."]},
-  {"id":37,"nom":"Satoru Fujinuma","alias":["satoru","fujinuma","satoru fujinuma"],"categorie":"anime","univers":"Erased","difficulte":"moyen","indices":["Il est mangaka raté travaillant comme livreur.","Il revient dans son enfance après un meurtre.","Il possède un pouvoir de retour dans le temps appelé Résurgence.","Il tente de sauver des camarades de classe disparus.","Il revient dix-huit ans en arrière pour sauver Kayo."]},
-  {"id":38,"nom":"Kayo Hinazuki","alias":["kayo","hinazuki","kayo hinazuki"],"categorie":"anime","univers":"Erased","difficulte":"difficile","indices":["Elle est une élève maltraitée par sa mère.","Elle est solitaire et évite les autres.","Elle est la cible d'un tueur en série.","Elle vit dans une maison isolée avec sa mère.","Camarade de Satoru qu'il veut sauver du meurtre."]},
-  {"id":39,"nom":"Kiyotaka Ayanokouji","alias":["ayanokouji","kiyotaka","ayanokoji","kiyotaka ayanokouji","ayanokôji"],"categorie":"anime","univers":"Classroom of the Elite","difficulte":"moyen","indices":["Il est un élève discret au potentiel caché.","Il prétend être ordinaire et passe inaperçu.","Il a été formé dans une salle blanche.","Il résout les problèmes de sa classe en coulisses.","Élève de la classe D, il manipule discrètement ses camarades."]},
-  {"id":40,"nom":"Suzune Horikita","alias":["horikita","suzune","suzune horikita"],"categorie":"anime","univers":"Classroom of the Elite","difficulte":"moyen","indices":["Elle est une élève brillante au caractère froid.","Elle admire son frère aîné, président du conseil des élèves.","Elle est dans la classe D, très ambitieuse.","Elle vise la classe A.","Elle collabore avec Ayanokouji, longs cheveux noirs."]}
+  {
+    "id": 1,
+    "nom": "Itachi Uchiha",
+    "alias": [
+      "itachi",
+      "uchiha",
+      "itachi uchiha"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto Shippuden",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est considéré comme un génie précoce de son village.",
+      "Il a rejoint une organisation de criminels au manteau à nuages rouges.",
+      "Il utilise des corbeaux et une illusion nommée Tsukuyomi.",
+      "Il a secrètement protégé son village en passant pour un traître.",
+      "Il a massacré son clan, sauf son petit frère Sasuke."
+    ]
+  },
+  {
+    "id": 2,
+    "nom": "Kakashi Hatake",
+    "alias": [
+      "kakashi",
+      "hatake",
+      "kakashi hatake",
+      "kakashi sensei"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto Shippuden",
+    "difficulte": "facile",
+    "indices": [
+      "Il enseigne à de jeunes ninjas répartis en équipes de trois.",
+      "Il porte toujours un masque couvrant le bas de son visage.",
+      "Il a reçu un œil de son défunt coéquipier Obito.",
+      "Il est connu pour avoir copié plus de mille techniques.",
+      "Sensei de Naruto, Sasuke et Sakura, il lit des romans Icha Icha."
+    ]
+  },
+  {
+    "id": 3,
+    "nom": "Light Yagami",
+    "alias": [
+      "light",
+      "yagami",
+      "kira",
+      "light yagami"
+    ],
+    "categorie": "anime",
+    "univers": "Death Note",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un lycéen brillant, premier de sa classe.",
+      "Il trouve un objet surnaturel tombé du monde des dieux de la mort.",
+      "Son père dirige la police et enquête sans savoir qui il est.",
+      "Il affronte un détective excentrique qui mange beaucoup de sucreries.",
+      "Il écrit des noms dans un carnet pour tuer des criminels."
+    ]
+  },
+  {
+    "id": 4,
+    "nom": "L",
+    "alias": [
+      "l",
+      "l lawliet",
+      "lawliet",
+      "ryuzaki",
+      "ryūzaki"
+    ],
+    "categorie": "anime",
+    "univers": "Death Note",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est considéré comme le plus grand détective du monde.",
+      "Il s'assoit de manière étrange, accroupi sur ses chaises.",
+      "Il cache son identité et communique par ordinateur interposé.",
+      "Il adore les sucreries et a toujours de gros cernes.",
+      "Il traque Kira et soupçonne Light Yagami."
+    ]
+  },
+  {
+    "id": 5,
+    "nom": "Eren Jäger",
+    "alias": [
+      "eren",
+      "jäger",
+      "jaeger",
+      "yeager",
+      "eren jäger",
+      "eren jaeger",
+      "eren yeager"
+    ],
+    "categorie": "anime",
+    "univers": "Attack on Titan",
+    "difficulte": "facile",
+    "indices": [
+      "Il perd sa mère sous ses yeux quand un mur est brisé.",
+      "Il s'engage dans l'armée avec ses amis d'enfance Mikasa et Armin.",
+      "Il peut se transformer en géant grâce à un pouvoir héréditaire.",
+      "Il possède le Titan Assaillant.",
+      "Héros de L'Attaque des Titans, il jure d'anéantir tous les titans."
+    ]
+  },
+  {
+    "id": 6,
+    "nom": "Levi Ackerman",
+    "alias": [
+      "levi",
+      "ackerman",
+      "livaï",
+      "rivaille",
+      "caporal levi",
+      "levi ackerman"
+    ],
+    "categorie": "anime",
+    "univers": "Attack on Titan",
+    "difficulte": "facile",
+    "indices": [
+      "Il est obsédé par la propreté et le ménage.",
+      "Il est de petite taille mais très respecté de tous.",
+      "Il commande une escouade d'élite du Bataillon d'exploration.",
+      "Il est surnommé le soldat le plus fort de l'humanité.",
+      "Caporal-chef maniant deux lames avec un équipement tridimensionnel."
+    ]
+  },
+  {
+    "id": 7,
+    "nom": "Tanjiro Kamado",
+    "alias": [
+      "tanjiro",
+      "kamado",
+      "tanjirou",
+      "tanjiro kamado"
+    ],
+    "categorie": "anime",
+    "univers": "Demon Slayer",
+    "difficulte": "facile",
+    "indices": [
+      "Il perd presque toute sa famille un soir d'hiver.",
+      "Il porte des boucles d'oreilles à motif de hanafuda.",
+      "Il possède un odorat exceptionnel pour repérer les démons.",
+      "Il utilise la Respiration de l'eau et la Danse du dieu du feu.",
+      "Il porte une boîte en bois contenant sa sœur Nezuko."
+    ]
+  },
+  {
+    "id": 8,
+    "nom": "Zenitsu Agatsuma",
+    "alias": [
+      "zenitsu",
+      "agatsuma",
+      "zenitsu agatsuma"
+    ],
+    "categorie": "anime",
+    "univers": "Demon Slayer",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est souvent terrifié et pleure avant chaque combat.",
+      "Il porte un haori jaune à motif de triangles.",
+      "Il s'endort pour libérer son véritable potentiel.",
+      "Il ne maîtrise qu'une seule technique de la Respiration de la foudre.",
+      "Compagnon de Tanjiro et Inosuke, il a des cheveux jaunes."
+    ]
+  },
+  {
+    "id": 9,
+    "nom": "Satoru Gojo",
+    "alias": [
+      "gojo",
+      "satoru gojo",
+      "gojo sensei",
+      "goujou"
+    ],
+    "categorie": "anime",
+    "univers": "Jujutsu Kaisen",
+    "difficulte": "facile",
+    "indices": [
+      "Il est professeur dans un établissement spécialisé.",
+      "Il porte souvent un bandeau ou un masque sur les yeux.",
+      "Il est issu d'un clan prestigieux et possède les Six Yeux.",
+      "Il maîtrise l'Infini grâce à sa technique héréditaire.",
+      "Sorcier le plus fort aux cheveux blancs, sensei d'Itadori."
+    ]
+  },
+  {
+    "id": 10,
+    "nom": "Yuji Itadori",
+    "alias": [
+      "yuji",
+      "itadori",
+      "yuji itadori",
+      "yuuji"
+    ],
+    "categorie": "anime",
+    "univers": "Jujutsu Kaisen",
+    "difficulte": "facile",
+    "indices": [
+      "Il est lycéen et excellent en athlétisme.",
+      "Il rejoint le club d'occultisme par simple amusement.",
+      "Il avale un objet maudit pour sauver ses amis.",
+      "Il est condamné à mort, mais son exécution est repoussée.",
+      "Cheveux roses, hôte de Sukuna, élève de Gojo."
+    ]
+  },
+  {
+    "id": 11,
+    "nom": "Ken Kaneki",
+    "alias": [
+      "kaneki",
+      "ken",
+      "ken kaneki",
+      "centipede",
+      "dévoreur d'yeux"
+    ],
+    "categorie": "anime",
+    "univers": "Tokyo Ghoul",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un étudiant timide passionné de littérature.",
+      "Il subit une transplantation d'organes après un accident.",
+      "Il travaille dans un café nommé Anteiku.",
+      "Il porte un masque avec une fermeture éclair sur la bouche.",
+      "Ses cheveux blanchissent après sa torture, devenu à moitié ghoul."
+    ]
+  },
+  {
+    "id": 12,
+    "nom": "Touka Kirishima",
+    "alias": [
+      "touka",
+      "kirishima",
+      "toka",
+      "touka kirishima"
+    ],
+    "categorie": "anime",
+    "univers": "Tokyo Ghoul",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est lycéenne tout en travaillant dans un café.",
+      "Elle cache sa vraie nature à ses camarades.",
+      "Son kagune de type ukaku lui donne une grande vitesse.",
+      "Elle est la grande sœur d'Ayato.",
+      "Ghoul aux cheveux sombres, collègue de Kaneki au café."
+    ]
+  },
+  {
+    "id": 13,
+    "nom": "Gon Freecss",
+    "alias": [
+      "gon",
+      "freecss",
+      "gon freecss"
+    ],
+    "categorie": "anime",
+    "univers": "Hunter x Hunter",
+    "difficulte": "facile",
+    "indices": [
+      "Il a grandi sur une île, élevé par sa tante.",
+      "Il rêve de retrouver son père absent.",
+      "Il passe un examen pour devenir Hunter.",
+      "Il utilise une canne à pêche et le Nen de renforcement.",
+      "Garçon aux cheveux verts en pics, meilleur ami de Killua."
+    ]
+  },
+  {
+    "id": 14,
+    "nom": "Killua Zoldyck",
+    "alias": [
+      "killua",
+      "zoldyck",
+      "killua zoldyck"
+    ],
+    "categorie": "anime",
+    "univers": "Hunter x Hunter",
+    "difficulte": "facile",
+    "indices": [
+      "Il a fui sa famille de tueurs à gages.",
+      "Il adore les chocolats et les bonbons.",
+      "Il transforme son Nen en électricité.",
+      "Il utilise un yo-yo comme arme.",
+      "Garçon aux cheveux blancs, meilleur ami de Gon."
+    ]
+  },
+  {
+    "id": 15,
+    "nom": "Monkey D. Luffy",
+    "alias": [
+      "luffy",
+      "monkey d luffy",
+      "monkey d. luffy",
+      "luffy chapeau de paille",
+      "rufy"
+    ],
+    "categorie": "anime",
+    "univers": "One Piece",
+    "difficulte": "facile",
+    "indices": [
+      "Il a mangé un fruit qui l'empêche de nager.",
+      "Il porte un chapeau de paille offert par un pirate.",
+      "Son corps est fait de caoutchouc.",
+      "Il est capitaine d'un équipage de pirates.",
+      "Il veut devenir le Roi des pirates."
+    ]
+  },
+  {
+    "id": 16,
+    "nom": "Roronoa Zoro",
+    "alias": [
+      "zoro",
+      "roronoa",
+      "roronoa zoro",
+      "zorro"
+    ],
+    "categorie": "anime",
+    "univers": "One Piece",
+    "difficulte": "facile",
+    "indices": [
+      "Il se perd toujours, même sur un chemin droit.",
+      "Il a une cicatrice sur l'œil gauche.",
+      "Il boit beaucoup d'alcool et dort n'importe où.",
+      "Il a les cheveux verts et se bat avec trois sabres.",
+      "Épéiste de l'équipage au chapeau de paille, rêvant d'être le meilleur."
+    ]
+  },
+  {
+    "id": 17,
+    "nom": "Ichigo Kurosaki",
+    "alias": [
+      "ichigo",
+      "kurosaki",
+      "ichigo kurosaki"
+    ],
+    "categorie": "anime",
+    "univers": "Bleach",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit avec son père médecin et ses deux sœurs.",
+      "Il hérite de pouvoirs surnaturels après une rencontre inattendue.",
+      "Il manie une énorme épée appelée Zangetsu.",
+      "Un hollow intérieur menace de prendre le contrôle de son corps.",
+      "Shinigami remplaçant aux cheveux orange."
+    ]
+  },
+  {
+    "id": 18,
+    "nom": "Rukia Kuchiki",
+    "alias": [
+      "rukia",
+      "kuchiki",
+      "rukia kuchiki"
+    ],
+    "categorie": "anime",
+    "univers": "Bleach",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle a été adoptée par une famille noble.",
+      "Elle dessine des lapins avec un style discutable.",
+      "Son zanpakutō est de type glace.",
+      "Elle est petite, aux cheveux noirs, de la treizième division.",
+      "Shinigami qui transmet ses pouvoirs à Ichigo."
+    ]
+  },
+  {
+    "id": 19,
+    "nom": "Asta",
+    "alias": [
+      "asta"
+    ],
+    "categorie": "anime",
+    "univers": "Black Clover",
+    "difficulte": "facile",
+    "indices": [
+      "Il a été abandonné bébé devant une église.",
+      "Il est né sans la moindre magie.",
+      "Il possède un grimoire à cinq feuilles.",
+      "Il manie des épées qui annulent la magie.",
+      "Il crie qu'il deviendra empereur-mage, rival de Yuno."
+    ]
+  },
+  {
+    "id": 20,
+    "nom": "Yuno",
+    "alias": [
+      "yuno"
+    ],
+    "categorie": "anime",
+    "univers": "Black Clover",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a été trouvé abandonné avec son compagnon d'enfance.",
+      "Il possède un talent magique exceptionnel.",
+      "Il maîtrise la magie du vent.",
+      "Il détient un grimoire à quatre feuilles.",
+      "Rival d'Asta, membre de l'Aube dorée."
+    ]
+  },
+  {
+    "id": 21,
+    "nom": "Denji",
+    "alias": [
+      "denji",
+      "chainsaw man",
+      "l'homme tronçonneuse"
+    ],
+    "categorie": "anime",
+    "univers": "Chainsaw Man",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit dans la pauvreté, endetté à cause de son père.",
+      "Il rêve d'une vie simple avec du pain et de la confiture.",
+      "Il devient chasseur de démons pour la sécurité publique.",
+      "Il se transforme avec des tronçonneuses sortant de son corps.",
+      "Il a fusionné avec le démon tronçonneuse Pochita."
+    ]
+  },
+  {
+    "id": 22,
+    "nom": "Power",
+    "alias": [
+      "power",
+      "pawā"
+    ],
+    "categorie": "anime",
+    "univers": "Chainsaw Man",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle prétend être plus forte que tout le monde.",
+      "Elle ment sans cesse et est très égoïste.",
+      "Elle a deux petites cornes et des cheveux blonds.",
+      "Elle adore son chat nommé Nyako.",
+      "Démon du sang, coéquipière de Denji au sein de la sécurité."
+    ]
+  },
+  {
+    "id": 23,
+    "nom": "Lelouch vi Britannia",
+    "alias": [
+      "lelouch",
+      "lelouch lamperouge",
+      "lamperouge",
+      "zero",
+      "lelouch vi britannia"
+    ],
+    "categorie": "anime",
+    "univers": "Code Geass",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un prince déchu, exilé loin de chez lui.",
+      "Il est un génie du jeu d'échecs.",
+      "Il se bat contre l'empire qui a conquis le Japon.",
+      "Il peut forcer n'importe qui à lui obéir d'un regard.",
+      "Il dirige les Chevaliers noirs en portant un masque noir."
+    ]
+  },
+  {
+    "id": 24,
+    "nom": "Suzaku Kururugi",
+    "alias": [
+      "suzaku",
+      "kururugi",
+      "suzaku kururugi"
+    ],
+    "categorie": "anime",
+    "univers": "Code Geass",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est le fils de l'ancien Premier ministre du Japon.",
+      "Il est d'origine japonaise mais sert l'empire.",
+      "Il devient Chevalier de la Ronde, le septième.",
+      "Il pilote le Knightmare Lancelot.",
+      "Ami d'enfance de Lelouch, il combat pour l'empire."
+    ]
+  },
+  {
+    "id": 25,
+    "nom": "Edward Elric",
+    "alias": [
+      "edward",
+      "ed",
+      "elric",
+      "edward elric",
+      "fullmetal",
+      "alchimiste d'acier"
+    ],
+    "categorie": "anime",
+    "univers": "Fullmetal Alchemist: Brotherhood",
+    "difficulte": "facile",
+    "indices": [
+      "Il a perdu des membres lors d'une tentative interdite.",
+      "Il est très susceptible quand on évoque sa taille.",
+      "Il porte un manteau rouge et une longue tresse blonde.",
+      "Il est alchimiste d'État malgré son jeune âge.",
+      "Il cherche la pierre philosophale avec son frère Alphonse."
+    ]
+  },
+  {
+    "id": 26,
+    "nom": "Roy Mustang",
+    "alias": [
+      "roy",
+      "mustang",
+      "roy mustang",
+      "colonel mustang",
+      "alchimiste de flamme"
+    ],
+    "categorie": "anime",
+    "univers": "Fullmetal Alchemist: Brotherhood",
+    "difficulte": "moyen",
+    "indices": [
+      "Il ambitionne le plus haut poste de son pays.",
+      "Il porte des gants spéciaux en tissu.",
+      "Il est colonel dans l'armée d'Amestris.",
+      "Il manipule le feu en claquant des doigts.",
+      "Colonel alchimiste d'État, dirigeant l'équipe de Riza Hawkeye."
+    ]
+  },
+  {
+    "id": 27,
+    "nom": "Kenzo Tenma",
+    "alias": [
+      "tenma",
+      "kenzo",
+      "kenzo tenma",
+      "docteur tenma",
+      "dr tenma"
+    ],
+    "categorie": "anime",
+    "univers": "Monster",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un chirurgien japonais travaillant en Allemagne.",
+      "Il sacrifie sa carrière pour sauver un enfant.",
+      "Il opère un jeune garçon blessé à la tête.",
+      "Il traque le garçon sauvé, devenu tueur en série.",
+      "Neurochirurgien qui poursuit Johan Liebert."
+    ]
+  },
+  {
+    "id": 28,
+    "nom": "Johan Liebert",
+    "alias": [
+      "johan",
+      "liebert",
+      "johan liebert",
+      "le monstre"
+    ],
+    "categorie": "anime",
+    "univers": "Monster",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a survécu enfant à une tentative d'assassinat.",
+      "Il a une sœur jumelle prénommée Nina.",
+      "Il manipule les gens pour les pousser à s'entretuer.",
+      "Tueur en série froid et charismatique, au visage angélique.",
+      "Antagoniste principal, sauvé enfant par le docteur Tenma."
+    ]
+  },
+  {
+    "id": 29,
+    "nom": "Rintaro Okabe",
+    "alias": [
+      "okabe",
+      "rintaro",
+      "rintarou",
+      "rintaro okabe",
+      "okarin",
+      "hououin kyouma",
+      "kyouma"
+    ],
+    "categorie": "anime",
+    "univers": "Steins;Gate",
+    "difficulte": "moyen",
+    "indices": [
+      "Il se prétend scientifique fou.",
+      "Il porte une blouse blanche, même en plein été.",
+      "Il dirige un laboratoire dans un immeuble d'Akihabara.",
+      "Il voyage dans le temps via un micro-ondes modifié.",
+      "Fondateur du laboratoire des gadgets du futur, il lance El Psy Kongroo."
+    ]
+  },
+  {
+    "id": 30,
+    "nom": "Kurisu Makise",
+    "alias": [
+      "kurisu",
+      "makise",
+      "kurisu makise",
+      "christina",
+      "assistante"
+    ],
+    "categorie": "anime",
+    "univers": "Steins;Gate",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est une prodige de la neurologie.",
+      "Elle publie un article scientifique à dix-sept ans.",
+      "Elle adore les forums en ligne sous un pseudonyme.",
+      "Elle est membre du laboratoire des gadgets du futur.",
+      "Brillante chercheuse rousse, souvent taquinée par Okabe."
+    ]
+  },
+  {
+    "id": 31,
+    "nom": "Shinichi Izumi",
+    "alias": [
+      "shinichi",
+      "izumi",
+      "shinichi izumi"
+    ],
+    "categorie": "anime",
+    "univers": "Parasyte",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un lycéen ordinaire vivant avec ses parents.",
+      "Une créature extraterrestre tente de pénétrer son cerveau.",
+      "Elle échoue et s'installe dans sa main droite.",
+      "Sa main droite est un extraterrestre doué de parole.",
+      "Il cohabite avec Migi."
+    ]
+  },
+  {
+    "id": 32,
+    "nom": "Migi",
+    "alias": [
+      "migi"
+    ],
+    "categorie": "anime",
+    "univers": "Parasyte",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est apparu d'ailleurs, sans origine connue.",
+      "Il est fasciné par les mathématiques et les ordinateurs.",
+      "Il peut transformer sa forme en lame.",
+      "Il occupe la main droite d'un lycéen.",
+      "Parasite parlant, compagnon de Shinichi."
+    ]
+  },
+  {
+    "id": 33,
+    "nom": "Thorfinn",
+    "alias": [
+      "thorfinn",
+      "torfinn",
+      "thorfinn karlsefni"
+    ],
+    "categorie": "anime",
+    "univers": "Vinland Saga",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est fils d'un guerrier légendaire.",
+      "Il naît sur une île d'Islande.",
+      "Il rejoint une troupe de mercenaires pour se venger.",
+      "Il finit par rejeter la violence.",
+      "Il rêve d'un pays sans guerre et veut tuer Askeladd."
+    ]
+  },
+  {
+    "id": 34,
+    "nom": "Askeladd",
+    "alias": [
+      "askeladd",
+      "lucius artorius castus"
+    ],
+    "categorie": "anime",
+    "univers": "Vinland Saga",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est chef d'une bande de vikings mercenaires.",
+      "Il descend d'une lignée romano-bretonne.",
+      "Il est rusé, calme et manipule des princes.",
+      "Il a tué le père d'un jeune garçon.",
+      "Il est le mentor et l'ennemi de Thorfinn."
+    ]
+  },
+  {
+    "id": 35,
+    "nom": "Shinya Kogami",
+    "alias": [
+      "kogami",
+      "shinya",
+      "shinya kogami",
+      "shinya kōgami"
+    ],
+    "categorie": "anime",
+    "univers": "Psycho-Pass",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un ancien inspecteur devenu exécuteur.",
+      "Il est obsédé par un criminel de son passé.",
+      "Il fume et a une apparence négligée.",
+      "Il utilise une arme appelée Dominator.",
+      "Exécuteur du Bureau de sécurité publique, ennemi de Makishima."
+    ]
+  },
+  {
+    "id": 36,
+    "nom": "Akane Tsunemori",
+    "alias": [
+      "akane",
+      "tsunemori",
+      "akane tsunemori"
+    ],
+    "categorie": "anime",
+    "univers": "Psycho-Pass",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est une jeune diplômée excellente aux tests.",
+      "Elle devient inspectrice dès son premier jour.",
+      "Elle reste lucide face à des scènes horribles.",
+      "Son psycho-pass reste clair malgré les crimes qu'elle affronte.",
+      "Inspectrice qui commande des exécuteurs comme Kogami."
+    ]
+  },
+  {
+    "id": 37,
+    "nom": "Satoru Fujinuma",
+    "alias": [
+      "fujinuma",
+      "satoru fujinuma"
+    ],
+    "categorie": "anime",
+    "univers": "Erased",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est mangaka raté travaillant comme livreur.",
+      "Il revient dans son enfance après un meurtre.",
+      "Il possède un pouvoir de retour dans le temps appelé Résurgence.",
+      "Il tente de sauver des camarades de classe disparus.",
+      "Il revient dix-huit ans en arrière pour sauver Kayo."
+    ]
+  },
+  {
+    "id": 38,
+    "nom": "Kayo Hinazuki",
+    "alias": [
+      "kayo",
+      "hinazuki",
+      "kayo hinazuki"
+    ],
+    "categorie": "anime",
+    "univers": "Erased",
+    "difficulte": "difficile",
+    "indices": [
+      "Elle est une élève maltraitée par sa mère.",
+      "Elle est solitaire et évite les autres.",
+      "Elle est la cible d'un tueur en série.",
+      "Elle vit dans une maison isolée avec sa mère.",
+      "Camarade de Satoru qu'il veut sauver du meurtre."
+    ]
+  },
+  {
+    "id": 39,
+    "nom": "Kiyotaka Ayanokouji",
+    "alias": [
+      "ayanokouji",
+      "kiyotaka",
+      "ayanokoji",
+      "kiyotaka ayanokouji",
+      "ayanokôji"
+    ],
+    "categorie": "anime",
+    "univers": "Classroom of the Elite",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un élève discret au potentiel caché.",
+      "Il prétend être ordinaire et passe inaperçu.",
+      "Il a été formé dans une salle blanche.",
+      "Il résout les problèmes de sa classe en coulisses.",
+      "Élève de la classe D, il manipule discrètement ses camarades."
+    ]
+  },
+  {
+    "id": 40,
+    "nom": "Suzune Horikita",
+    "alias": [
+      "horikita",
+      "suzune",
+      "suzune horikita"
+    ],
+    "categorie": "anime",
+    "univers": "Classroom of the Elite",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est une élève brillante au caractère froid.",
+      "Elle admire son frère aîné, président du conseil des élèves.",
+      "Elle est dans la classe D, très ambitieuse.",
+      "Elle vise la classe A.",
+      "Elle collabore avec Ayanokouji, longs cheveux noirs."
+    ]
+  },
+  {
+    "id": 41,
+    "nom": "Guts",
+    "alias": [
+      "guts",
+      "gatsu",
+      "gatsu le guerrier",
+      "l'épéiste noir"
+    ],
+    "categorie": "anime",
+    "univers": "Berserk",
+    "difficulte": "facile",
+    "indices": [
+      "Il a grandi parmi des mercenaires, après une naissance tragique.",
+      "Il porte une prothèse métallique cachant un canon.",
+      "Il manie une épée gigantesque, plus grande qu'un homme.",
+      "Il est marqué d'une marque de sacrifice qui attire les démons.",
+      "Épéiste en armure noire qui cherche à se venger de son ancien ami."
+    ]
+  },
+  {
+    "id": 42,
+    "nom": "Griffith",
+    "alias": [
+      "griffith",
+      "femto"
+    ],
+    "categorie": "anime",
+    "univers": "Berserk",
+    "difficulte": "moyen",
+    "indices": [
+      "Il vient d'un milieu modeste mais rêve d'avoir un royaume.",
+      "Il dirige une bande de mercenaires à l'emblème d'oiseau.",
+      "Il est torturé pendant un an avant d'être secouru.",
+      "Il sacrifie ses compagnons lors d'un rituel appelé l'Éclipse.",
+      "Il se transforme en démon et trahit son meilleur ami Guts."
+    ]
+  },
+  {
+    "id": 43,
+    "nom": "Yoichi Isagi",
+    "alias": [
+      "isagi",
+      "yoichi",
+      "yoichi isagi"
+    ],
+    "categorie": "anime",
+    "univers": "Blue Lock",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est attaquant dans un lycée japonais.",
+      "Il est enfermé dans un centre d'entraînement futuriste.",
+      "Il possède une vision exceptionnelle du terrain.",
+      "Il vise à devenir le meilleur buteur du pays.",
+      "Protagoniste avide de buts dans un programme de football égoïste."
+    ]
+  },
+  {
+    "id": 44,
+    "nom": "Seishiro Nagi",
+    "alias": [
+      "nagi",
+      "seishiro",
+      "seishirou",
+      "nagi seishiro",
+      "seishiro nagi"
+    ],
+    "categorie": "anime",
+    "univers": "Blue Lock",
+    "difficulte": "moyen",
+    "indices": [
+      "Il manque de motivation et préfère se reposer.",
+      "Il a les cheveux clairs et un air nonchalant.",
+      "Un camarade le recrute après l'avoir vu jouer par hasard.",
+      "Il contrôle le ballon avec une aisance naturelle impressionnante.",
+      "Attaquant paresseux au grand talent, associé à son ami Reo."
+    ]
+  },
+  {
+    "id": 45,
+    "nom": "Shoyo Hinata",
+    "alias": [
+      "hinata",
+      "shoyo",
+      "shouyou",
+      "hinata shoyo",
+      "shoyo hinata"
+    ],
+    "categorie": "anime",
+    "univers": "Haikyuu!!",
+    "difficulte": "facile",
+    "indices": [
+      "Il est petit mais rêve de dominer les terrains.",
+      "Il admire un joueur surnommé le Petit Géant.",
+      "Il saute extrêmement haut malgré sa petite taille.",
+      "Il joue au lycée Karasuno, au volley.",
+      "Rouquin du volley, il forme un duo avec son passeur."
+    ]
+  },
+  {
+    "id": 46,
+    "nom": "Tobio Kageyama",
+    "alias": [
+      "kageyama",
+      "tobio",
+      "kageyama tobio"
+    ],
+    "categorie": "anime",
+    "univers": "Haikyuu!!",
+    "difficulte": "moyen",
+    "indices": [
+      "Il était réputé pour son attitude autoritaire au collège.",
+      "Il est passeur de génie, au regard intimidant.",
+      "Il joue au lycée Karasuno.",
+      "Il forme une attaque rapide avec un coéquipier roux.",
+      "Passeur de volley aux cheveux noirs, partenaire de Hinata."
+    ]
+  },
+  {
+    "id": 47,
+    "nom": "Senku Ishigami",
+    "alias": [
+      "senku",
+      "ishigami",
+      "senku ishigami"
+    ],
+    "categorie": "anime",
+    "univers": "Dr. Stone",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un lycéen passionné de sciences.",
+      "Il est pétrifié pendant des milliers d'années.",
+      "Il reconstruit un monde à partir de zéro.",
+      "Il dit souvent « dix milliards de pour cent ».",
+      "Génie scientifique aux cheveux verts, il rebâtit la civilisation."
+    ]
+  },
+  {
+    "id": 48,
+    "nom": "Tsukasa Shishio",
+    "alias": [
+      "tsukasa",
+      "shishio",
+      "tsukasa shishio"
+    ],
+    "categorie": "anime",
+    "univers": "Dr. Stone",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un jeune combattant à la force exceptionnelle.",
+      "Il se réveille avant tous les autres après la pétrification.",
+      "Il veut une nouvelle société sans adultes corrompus.",
+      "Il crée un royaume basé sur la force et rejette la science.",
+      "Rival de Senku, aux longs cheveux et à la force surhumaine."
+    ]
+  },
+  {
+    "id": 49,
+    "nom": "Shinra Kusakabe",
+    "alias": [
+      "shinra",
+      "kusakabe",
+      "shinra kusakabe"
+    ],
+    "categorie": "anime",
+    "univers": "Fire Force",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un jeune recrue dans une brigade spéciale.",
+      "Il sourit de manière inquiétante quand il est nerveux.",
+      "Il a perdu sa famille dans un incendie.",
+      "Il court avec des flammes sous les pieds.",
+      "Pompier aux pieds enflammés, il veut devenir un héros."
+    ]
+  },
+  {
+    "id": 50,
+    "nom": "Mob",
+    "alias": [
+      "mob",
+      "shigeo",
+      "shigeo kageyama"
+    ],
+    "categorie": "anime",
+    "univers": "Mob Psycho 100",
+    "difficulte": "facile",
+    "indices": [
+      "Il est collégien discret, souvent oublié de ses camarades.",
+      "Un pourcentage monte lorsqu'il ressent des émotions fortes.",
+      "Il est l'élève d'un faux médium.",
+      "Il possède des pouvoirs psychiques énormes et cache ses émotions.",
+      "Garçon aux cheveux noirs en bol, élève de Reigen."
+    ]
+  },
+  {
+    "id": 51,
+    "nom": "Arataka Reigen",
+    "alias": [
+      "reigen",
+      "arataka",
+      "arataka reigen",
+      "maître reigen"
+    ],
+    "categorie": "anime",
+    "univers": "Mob Psycho 100",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un adulte qui se fait passer pour un expert.",
+      "Il dirige une petite agence de consultation spirituelle.",
+      "Il n'a aucun pouvoir mais manipule avec aplomb.",
+      "Il emploie un collégien aux pouvoirs immenses.",
+      "Faux exorciste et mentor de Mob, médium autoproclamé."
+    ]
+  },
+  {
+    "id": 52,
+    "nom": "Emma",
+    "alias": [
+      "emma"
+    ],
+    "categorie": "anime",
+    "univers": "The Promised Neverland",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est une orpheline de onze ans, très optimiste.",
+      "Elle vit dans une maison avec des dizaines d'enfants.",
+      "Elle découvre le terrible secret de son orphelinat.",
+      "Elle a de superbes capacités physiques pour s'évader.",
+      "Rousse déterminée, elle veut sauver tous les enfants."
+    ]
+  },
+  {
+    "id": 53,
+    "nom": "Norman",
+    "alias": [
+      "norman"
+    ],
+    "categorie": "anime",
+    "univers": "The Promised Neverland",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est le plus brillant de son orphelinat.",
+      "Il a les cheveux clairs et un air calme.",
+      "Il obtient des notes parfaites aux tests.",
+      "Il est envoyé loin avant ses camarades dans un piège.",
+      "Stratège de l'orphelinat, ami d'enfance d'Emma et Ray."
+    ]
+  },
+  {
+    "id": 54,
+    "nom": "Alucard",
+    "alias": [
+      "alucard"
+    ],
+    "categorie": "anime",
+    "univers": "Hellsing Ultimate",
+    "difficulte": "facile",
+    "indices": [
+      "Il porte un manteau rouge et un chapeau à large bord.",
+      "Il est le plus puissant serviteur d'une organisation anglaise.",
+      "Il a des yeux rouges et vit depuis des siècles.",
+      "Il se bat avec deux pistolets gigantesques.",
+      "Ancien prince de Valachie devenu vampire au service d'Integra."
+    ]
+  },
+  {
+    "id": 55,
+    "nom": "Seras Victoria",
+    "alias": [
+      "seras",
+      "victoria",
+      "seras victoria",
+      "la fille de la police"
+    ],
+    "categorie": "anime",
+    "univers": "Hellsing Ultimate",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle a été policière avant sa transformation.",
+      "Elle a les cheveux blonds courts.",
+      "Elle porte un uniforme jaune et une grosse arme.",
+      "Elle manie un canon antichar nommé Harkonnen.",
+      "Ex-policière devenue vampire, assistante d'Alucard."
+    ]
+  },
+  {
+    "id": 56,
+    "nom": "Hyakkimaru",
+    "alias": [
+      "hyakkimaru"
+    ],
+    "categorie": "anime",
+    "univers": "Dororo",
+    "difficulte": "moyen",
+    "indices": [
+      "Il naît incomplet, privé de plusieurs parties de son corps.",
+      "Il a été abandonné dans une rivière par son père.",
+      "Il récupère ses membres en tuant des démons.",
+      "Il porte des lames cachées dans ses bras de bois.",
+      "Jeune samouraï en quête de ses organes, ami de Dororo."
+    ]
+  },
+  {
+    "id": 57,
+    "nom": "Gabimaru",
+    "alias": [
+      "gabimaru",
+      "gabimaru le vide"
+    ],
+    "categorie": "anime",
+    "univers": "Hell's Paradise",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un ancien ninja du village d'Iwagakure.",
+      "Il est condamné à mort mais ne parvient pas à mourir.",
+      "Il veut retrouver sa femme en obtenant sa liberté.",
+      "Il se rend sur une île mystérieuse pour trouver un élixir.",
+      "Ninja condamné accompagné de l'exécutrice Sagiri."
+    ]
+  },
+  {
+    "id": 58,
+    "nom": "Ainz Ooal Gown",
+    "alias": [
+      "ainz",
+      "momonga",
+      "ainz ooal gown",
+      "ainz oal gown"
+    ],
+    "categorie": "anime",
+    "univers": "Overlord",
+    "difficulte": "moyen",
+    "indices": [
+      "Il fut un employé de bureau dans le monde réel.",
+      "Il est piégé dans un jeu vidéo devenu réalité.",
+      "Il dirige des gardiens loyaux d'un grand tombeau.",
+      "Il est un squelette avec une robe sombre et un bâton.",
+      "Magicien squelettique, il règne sur sa guilde avec Albedo."
+    ]
+  },
+  {
+    "id": 59,
+    "nom": "Kirito",
+    "alias": [
+      "kirito",
+      "kazuto",
+      "kazuto kirigaya",
+      "kirigaya"
+    ],
+    "categorie": "anime",
+    "univers": "Sword Art Online",
+    "difficulte": "facile",
+    "indices": [
+      "Il passe pour un joueur solitaire en ligne.",
+      "Il est piégé dans un jeu en réalité virtuelle.",
+      "Il porte un manteau noir et des épées.",
+      "Il utilise deux épées, une technique rare.",
+      "Épéiste noir aux deux lames, amoureux d'Asuna."
+    ]
+  },
+  {
+    "id": 60,
+    "nom": "Asuna Yuuki",
+    "alias": [
+      "asuna",
+      "yuuki",
+      "asuna yuuki",
+      "yuki asuna"
+    ],
+    "categorie": "anime",
+    "univers": "Sword Art Online",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est vice-commandante d'une guilde de chevaliers.",
+      "Elle est très douée pour la cuisine virtuelle.",
+      "Elle excelle à l'escrime à l'épée fine.",
+      "Elle est rapide comme l'éclair au combat.",
+      "Épéiste à l'épée fine, elle forme un couple avec Kirito."
+    ]
+  },
+  {
+    "id": 61,
+    "nom": "Subaru Natsuki",
+    "alias": [
+      "subaru",
+      "natsuki",
+      "subaru natsuki"
+    ],
+    "categorie": "anime",
+    "univers": "Re:Zero",
+    "difficulte": "facile",
+    "indices": [
+      "Il était un jeune homme enfermé chez lui avant l'aventure.",
+      "Il est transporté dans un autre monde.",
+      "Il n'est pas fort mais très têtu.",
+      "Il revient à un point précis lorsqu'il meurt.",
+      "Héros qui revit après chaque mort, amoureux d'Emilia."
+    ]
+  },
+  {
+    "id": 62,
+    "nom": "Emilia",
+    "alias": [
+      "emilia"
+    ],
+    "categorie": "anime",
+    "univers": "Re:Zero",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est une demi-elfe à la longue chevelure argentée.",
+      "Elle est candidate pour devenir reine.",
+      "Elle est accompagnée d'un petit chat spirituel nommé Puck.",
+      "Elle est magicienne des esprits de glace.",
+      "Elle est la première personne que Subaru rencontre et aide."
+    ]
+  },
+  {
+    "id": 63,
+    "nom": "Naofumi Iwatani",
+    "alias": [
+      "naofumi",
+      "iwatani",
+      "naofumi iwatani"
+    ],
+    "categorie": "anime",
+    "univers": "The Rising of the Shield Hero",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est étudiant ordinaire avant d'être invoqué.",
+      "Il est accusé à tort d'un crime grave.",
+      "Il ne peut utiliser aucune arme offensive.",
+      "Il est lié à une esclave demi-humaine nommée Raphtalia.",
+      "Héros isolé armé d'un bouclier, rejeté par les royaumes."
+    ]
+  },
+  {
+    "id": 64,
+    "nom": "Akame",
+    "alias": [
+      "akame"
+    ],
+    "categorie": "anime",
+    "univers": "Akame ga Kill!",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est assassin dès son plus jeune âge.",
+      "Elle porte un sabre empoisonné.",
+      "Elle a de longs cheveux noirs et des yeux rouges.",
+      "Elle aime manger en grande quantité.",
+      "Tueuse de Night Raid avec l'épée maudite Murasame."
+    ]
+  },
+  {
+    "id": 65,
+    "nom": "Tatsumi",
+    "alias": [
+      "tatsumi"
+    ],
+    "categorie": "anime",
+    "univers": "Akame ga Kill!",
+    "difficulte": "moyen",
+    "indices": [
+      "Il quitte son village pour aider les siens à survivre.",
+      "Il arrive dans la capitale avec de grands espoirs.",
+      "Il a les cheveux bruns et vient de la campagne.",
+      "Il porte une armure démoniaque nommée Incursio.",
+      "Jeune villageois devenu assassin au sein de Night Raid."
+    ]
+  },
+  {
+    "id": 66,
+    "nom": "Yato",
+    "alias": [
+      "yato",
+      "yatogami"
+    ],
+    "categorie": "anime",
+    "univers": "Noragami",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un petit dieu sans sanctuaire.",
+      "Il demande peu de pièces pour exaucer des vœux.",
+      "Il porte un survêtement noir et une écharpe rouge.",
+      "Il utilise un shinki comme arme.",
+      "Dieu errant aux cheveux noirs, partenaire de Hiyori et Yukine."
+    ]
+  },
+  {
+    "id": 67,
+    "nom": "Allen Walker",
+    "alias": [
+      "allen",
+      "walker",
+      "allen walker"
+    ],
+    "categorie": "anime",
+    "univers": "D.Gray-man",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est exorciste d'un ordre religieux.",
+      "Il a une cicatrice en forme de pentacle sur l'œil.",
+      "Son bras gauche est une arme anti-akuma.",
+      "Il porte un manteau noir de l'Ordre noir.",
+      "Jeune exorciste aux cheveux blancs et au bras gauche rouge."
+    ]
+  },
+  {
+    "id": 68,
+    "nom": "Maka Albarn",
+    "alias": [
+      "maka",
+      "albarn",
+      "maka albarn"
+    ],
+    "categorie": "anime",
+    "univers": "Soul Eater",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle étudie dans une académie de faucheurs.",
+      "Elle est une meister, maniant une arme-partenaire.",
+      "Elle a de petites couettes blondes et un style soigné.",
+      "Elle collabore avec une faux vivante.",
+      "Meister blonde et partenaire de Soul."
+    ]
+  },
+  {
+    "id": 69,
+    "nom": "Death the Kid",
+    "alias": [
+      "kid",
+      "death the kid",
+      "shinigami kid",
+      "le kid"
+    ],
+    "categorie": "anime",
+    "univers": "Soul Eater",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est obsédé par l'ordre et l'équilibre.",
+      "Il est le fils d'une figure divine.",
+      "Il manie deux pistolets nommés Liz et Patty.",
+      "Il a trois lignes blanches dans les cheveux.",
+      "Jeune shinigami fils de la Mort, obsédé par la symétrie."
+    ]
+  },
+  {
+    "id": 70,
+    "nom": "Aladdin",
+    "alias": [
+      "aladdin",
+      "aladin"
+    ],
+    "categorie": "anime",
+    "univers": "Magi: The Labyrinth of Magic",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un jeune garçon aux cheveux bleus.",
+      "Il vit avec un djinn lié à une flûte.",
+      "Il utilise la magie en voyageant à travers le monde.",
+      "Il porte un turban et une flûte autour du cou.",
+      "Magi aux cheveux bleus, ami d'Alibaba."
+    ]
+  },
+  {
+    "id": 71,
+    "nom": "Osamu Dazai",
+    "alias": [
+      "dazai",
+      "osamu",
+      "osamu dazai"
+    ],
+    "categorie": "anime",
+    "univers": "Bungo Stray Dogs",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un homme aux bandages sur les bras.",
+      "Il a autrefois appartenu à une mafia portuaire.",
+      "Il porte un long manteau beige.",
+      "Il annule toute capacité par simple contact.",
+      "Détective bandé de l'Agence, ancien mafieux et mentor d'Atsushi."
+    ]
+  },
+  {
+    "id": 72,
+    "nom": "Atsushi Nakajima",
+    "alias": [
+      "atsushi",
+      "nakajima",
+      "atsushi nakajima"
+    ],
+    "categorie": "anime",
+    "univers": "Bungo Stray Dogs",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est orphelin, chassé de son foyer.",
+      "Il erre dans la ville, affamé.",
+      "Il rejoint une agence de détectives.",
+      "Il se transforme en tigre blanc.",
+      "Jeune homme qui devient tigre, protégé de Dazai."
+    ]
+  },
+  {
+    "id": 73,
+    "nom": "Tetsuya Kuroko",
+    "alias": [
+      "kuroko",
+      "tetsuya",
+      "kuroko tetsuya",
+      "tetsuya kuroko"
+    ],
+    "categorie": "anime",
+    "univers": "Kuroko's Basketball",
+    "difficulte": "facile",
+    "indices": [
+      "Il est discret, au point d'être presque invisible.",
+      "Il est membre du club de basket de Seirin.",
+      "Il est passeur, avec des passes déroutantes.",
+      "Il fait partie de la Génération des Miracles.",
+      "Joueur fantôme aux cheveux bleu clair, partenaire de Kagami."
+    ]
+  },
+  {
+    "id": 74,
+    "nom": "Taiga Kagami",
+    "alias": [
+      "kagami",
+      "taiga",
+      "taiga kagami",
+      "kagami taiga"
+    ],
+    "categorie": "anime",
+    "univers": "Kuroko's Basketball",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est grand et très physique.",
+      "Il a vécu aux États-Unis avant de revenir.",
+      "Il a les cheveux rouges et des sourcils bifurqués.",
+      "Il saute très haut et joue en attaque.",
+      "Joueur de Seirin, partenaire de Kuroko."
+    ]
+  },
+  {
+    "id": 75,
+    "nom": "Meliodas",
+    "alias": [
+      "meliodas",
+      "méliodas"
+    ],
+    "categorie": "anime",
+    "univers": "The Seven Deadly Sins",
+    "difficulte": "facile",
+    "indices": [
+      "Il est capitaine d'un groupe de chevaliers.",
+      "Il tient une taverne ambulante.",
+      "Il est accompagné d'un cochon parlant.",
+      "Il est le capitaine du péché de la Colère.",
+      "Chevalier blond amoureux d'Elizabeth, capitaine de la taverne du Sanglier."
+    ]
+  },
+  {
+    "id": 76,
+    "nom": "Ban",
+    "alias": [
+      "ban",
+      "ban le renard"
+    ],
+    "categorie": "anime",
+    "univers": "The Seven Deadly Sins",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est immortel après avoir bu à une fontaine sacrée.",
+      "Il est le péché de l'Avarice.",
+      "Il peut voler les capacités des autres.",
+      "Il adore son amie Elaine.",
+      "Immortel aux cheveux argentés, compagnon du capitaine."
+    ]
+  },
+  {
+    "id": 77,
+    "nom": "Koro-sensei",
+    "alias": [
+      "koro sensei",
+      "koro-sensei",
+      "korosensei",
+      "koro"
+    ],
+    "categorie": "anime",
+    "univers": "Assassination Classroom",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un professeur d'un type très particulier.",
+      "Il a un sourire permanent sur son visage jaune.",
+      "Il se déplace à une vitesse extrême.",
+      "Il a détruit une partie de la Lune.",
+      "Professeur-poulpe jaune que ses élèves veulent assassiner."
+    ]
+  },
+  {
+    "id": 78,
+    "nom": "Nagisa Shiota",
+    "alias": [
+      "nagisa",
+      "shiota",
+      "nagisa shiota"
+    ],
+    "categorie": "anime",
+    "univers": "Assassination Classroom",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un élève discret à l'allure fragile.",
+      "Il a de longs cheveux bleus noués en couettes.",
+      "Il est en classe E d'un collège.",
+      "Il est doué pour l'assassinat sournois.",
+      "Élève de la classe qui doit tuer son professeur."
+    ]
+  },
+  {
+    "id": 79,
+    "nom": "Yuichiro Hyakuya",
+    "alias": [
+      "yuichiro",
+      "hyakuya",
+      "yuichiro hyakuya",
+      "yu",
+      "yû"
+    ],
+    "categorie": "anime",
+    "univers": "Seraph of the End",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un orphelin élevé dans un lieu étrange.",
+      "Il perd sa famille adoptive dans un massacre.",
+      "Il rêve d'anéantir tous les vampires.",
+      "Il rejoint l'armée impériale du Japon.",
+      "Garçon aux cheveux noirs, ami de Mikaela, il veut tuer les vampires."
+    ]
+  },
+  {
+    "id": 80,
+    "nom": "Toussaint Louverture",
+    "alias": [
+      "toussaint",
+      "louverture",
+      "toussaint louverture",
+      "françois-dominique toussaint",
+      "francois dominique toussaint",
+      "l'ouverture"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "facile",
+    "indices": [
+      "Il est né esclave avant d'être affranchi.",
+      "Il a été cocher et gérant sur une plantation.",
+      "Il a dirigé la révolte des esclaves de Saint-Domingue.",
+      "Il est mort au fort de Joux, en France, en 1803.",
+      "Surnommé le Napoléon noir, il a été capturé par les Français."
+    ]
+  },
+  {
+    "id": 81,
+    "nom": "Jean-Jacques Dessalines",
+    "alias": [
+      "dessalines",
+      "jean-jacques",
+      "jean jacques dessalines",
+      "jean-jacques dessalines",
+      "le empereur",
+      "jacques ier",
+      "jacques 1er"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "facile",
+    "indices": [
+      "Il est né esclave sur une plantation du nord.",
+      "Il fut l'un des principaux généraux de la révolution.",
+      "Il a déchiré le drapeau français pour en retirer le blanc.",
+      "Il a proclamé l'indépendance le 1er janvier 1804.",
+      "Premier dirigeant d'Haïti indépendante, il fut couronné empereur."
+    ]
+  },
+  {
+    "id": 82,
+    "nom": "Henri Christophe",
+    "alias": [
+      "christophe",
+      "henri christophe",
+      "roi henri",
+      "henri ier",
+      "henri 1er"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a servi comme général sous les ordres de Toussaint.",
+      "Il a dirigé le nord du pays après la mort du premier empereur.",
+      "Il a fondé un royaume avec une noblesse et une cour.",
+      "Il a fait construire la Citadelle Laferrière.",
+      "Roi du nord d'Haïti, il s'est suicidé en 1820."
+    ]
+  },
+  {
+    "id": 83,
+    "nom": "Alexandre Pétion",
+    "alias": [
+      "pétion",
+      "petion",
+      "alexandre pétion",
+      "alexandre petion",
+      "papa bon coeur"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né libre, de père blanc et de mère affranchie.",
+      "Il a étudié dans une école militaire en France.",
+      "Il a dirigé le sud après la mort du premier empereur.",
+      "Il a distribué des terres aux anciens esclaves et soldats.",
+      "Premier président de la République d'Haïti, rival de Christophe."
+    ]
+  },
+  {
+    "id": 84,
+    "nom": "Catherine Flon",
+    "alias": [
+      "catherine",
+      "flon",
+      "catherine flon"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "facile",
+    "indices": [
+      "Elle est née à Arcahaie, dans l'Ouest du pays.",
+      "Elle a servi de couturière durant la révolution.",
+      "Elle a travaillé avec un grand général de la révolution.",
+      "Elle a cousu le premier drapeau du pays.",
+      "Elle est célèbre pour avoir confectionné le drapeau haïtien."
+    ]
+  },
+  {
+    "id": 85,
+    "nom": "Sanité Bélair",
+    "alias": [
+      "sanité",
+      "sanite",
+      "bélair",
+      "belair",
+      "sanité bélair",
+      "sanite belair"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle a rejoint l'armée en tant que combattante.",
+      "Elle a atteint le grade de lieutenant.",
+      "Elle était l'épouse d'un général de la révolution.",
+      "Elle a été fusillée par les troupes françaises en 1802.",
+      "Elle a refusé qu'on lui bande les yeux face au peloton."
+    ]
+  },
+  {
+    "id": 86,
+    "nom": "Charlemagne Péralte",
+    "alias": [
+      "péralte",
+      "peralte",
+      "charlemagne",
+      "charlemagne péralte",
+      "charlemagne peralte"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Occupation américaine",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né à Hinche, dans le Plateau central.",
+      "Il a été officier dans l'armée haïtienne.",
+      "Il s'est opposé à l'occupation du début du XXe siècle.",
+      "Il a mené la résistance des Cacos.",
+      "Il a été tué en 1919 par des Marines américains."
+    ]
+  },
+  {
+    "id": 87,
+    "nom": "Anténor Firmin",
+    "alias": [
+      "firmin",
+      "anténor",
+      "antenor",
+      "anténor firmin",
+      "antenor firmin"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a exercé comme avocat et diplomate.",
+      "Il fut ministre des Finances et des Affaires étrangères.",
+      "Il a siégé à la Société d'anthropologie de Paris.",
+      "Il est l'auteur de « De l'égalité des races humaines ».",
+      "Anthropologue haïtien qui a réfuté les théories racistes de Gobineau."
+    ]
+  },
+  {
+    "id": 88,
+    "nom": "Dumarsais Estimé",
+    "alias": [
+      "estimé",
+      "estime",
+      "dumarsais",
+      "dumarsais estimé",
+      "dumarsais estime"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il a d'abord travaillé comme instituteur.",
+      "Il a été ministre de l'Éducation avant d'être président.",
+      "Il a été renversé par un coup d'État militaire en 1950.",
+      "Il a soutenu la montée de la classe moyenne noire.",
+      "Président haïtien des années 1940 qui a précédé Paul Magloire."
+    ]
+  },
+  {
+    "id": 89,
+    "nom": "François Duvalier",
+    "alias": [
+      "duvalier",
+      "françois duvalier",
+      "francois duvalier",
+      "papa doc duvalier"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Dictature des Duvalier",
+    "difficulte": "facile",
+    "indices": [
+      "Il a exercé comme médecin avant de s'engager en politique.",
+      "Il a participé à une campagne contre le pian.",
+      "Il s'est fait proclamer président à vie en 1964.",
+      "Il a créé une milice redoutée, les Tontons Macoutes.",
+      "Dictateur surnommé « Papa Doc », père de Baby Doc."
+    ]
+  },
+  {
+    "id": 90,
+    "nom": "Jean-Claude Duvalier",
+    "alias": [
+      "jean-claude",
+      "jean claude duvalier",
+      "jean-claude duvalier",
+      "bébé doc",
+      "bebe doc",
+      "duvalier fils"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Dictature des Duvalier",
+    "difficulte": "facile",
+    "indices": [
+      "Il est devenu dirigeant à seulement dix-neuf ans.",
+      "Il a hérité du pouvoir à la mort de son père.",
+      "Il a épousé Michèle Bennett en 1980.",
+      "Il a fui en France en février 1986.",
+      "Surnommé « Baby Doc », fils de Papa Doc."
+    ]
+  },
+  {
+    "id": 91,
+    "nom": "Alexandre Dumas",
+    "alias": [
+      "dumas",
+      "alexandre dumas",
+      "dumas père",
+      "dumas pere",
+      "alexandre dumas père"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Personnalités liées à Haïti",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est le fils d'un général né à Saint-Domingue.",
+      "Il est né en France, dans l'Aisne.",
+      "Il a écrit des romans d'aventures publiés en feuilleton.",
+      "Il est l'auteur du « Comte de Monte-Cristo ».",
+      "Écrivain français des « Trois Mousquetaires », petit-fils d'une esclave haïtienne."
+    ]
+  },
+  {
+    "id": 92,
+    "nom": "Rosalie de Lamarre",
+    "alias": [
+      "rosalie",
+      "lamarre",
+      "rosalie de lamarre",
+      "rosalie lamarre"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "difficile",
+    "indices": [
+      "Elle est née dans une famille aisée.",
+      "Elle a vécu avant et pendant la révolution.",
+      "Elle a collaboré avec Toussaint Louverture.",
+      "Elle a été une grande figure culturelle du Cap-Haïtien.",
+      "Elle est connue comme dame de charité et mécène, à Saint-Domingue."
+    ]
+  },
+  {
+    "id": 93,
+    "nom": "Capois-La-Mort",
+    "alias": [
+      "capois",
+      "capois la mort",
+      "capois-la-mort",
+      "françois capois",
+      "francois capois",
+      "capois-la mort"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Bataille de Vertières",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né à Saint-Domingue, dans la paroisse de la Petite-Anse.",
+      "Il a servi sous le commandement de Dessalines.",
+      "Il est devenu général de brigade de l'armée indigène.",
+      "Il a lancé un assaut héroïque sur le fort de Vertières.",
+      "Il est célèbre pour son courage sous le feu ennemi."
+    ]
+  },
+  {
+    "id": 94,
+    "nom": "Cécile Fatiman",
+    "alias": [
+      "cécile",
+      "cecile",
+      "fatiman",
+      "cécile fatiman",
+      "cecile fatiman"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Bois Caïman",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est née d'un père corse et d'une mère africaine.",
+      "Elle a épousé un futur président du pays.",
+      "Elle a vécu très longtemps, jusqu'à un âge avancé.",
+      "Elle est souvent présentée comme prêtresse vaudou.",
+      "Elle aurait participé à la cérémonie de Bois-Caïman."
+    ]
+  },
+  {
+    "id": 95,
+    "nom": "Dutty Boukman",
+    "alias": [
+      "boukman",
+      "dutty boukman",
+      "boukman dutty",
+      "boukmann"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Bois Caïman",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né en Jamaïque, selon plusieurs sources.",
+      "Il était commandeur d'esclaves sur une plantation.",
+      "Il était houngan, prêtre vaudou, respecté des esclaves.",
+      "Il a présidé la cérémonie de Bois-Caïman.",
+      "Il a donné le signal de la révolte d'août 1791."
+    ]
+  },
+  {
+    "id": 96,
+    "nom": "André Rigaud",
+    "alias": [
+      "rigaud",
+      "andré rigaud",
+      "andre rigaud"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né libre, de père blanc et de mère noire.",
+      "Il a combattu les Anglais dans le sud de la colonie.",
+      "Il a dirigé la région du Sud, autour des Cayes.",
+      "Il s'est opposé à Toussaint durant la guerre des Couteaux.",
+      "Général mulâtre, rival de Toussaint Louverture, battu en 1800."
+    ]
+  },
+  {
+    "id": 97,
+    "nom": "Michel Domingue",
+    "alias": [
+      "domingue",
+      "michel domingue",
+      "président domingue"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il a été général dans l'armée haïtienne.",
+      "Il est arrivé au pouvoir à un âge avancé.",
+      "Il a gouverné entre 1874 et 1876.",
+      "Il a signé un important emprunt avec la France.",
+      "Président haïtien dont le mandat s'est terminé par un exil à Saint-Thomas."
+    ]
+  },
+  {
+    "id": 98,
+    "nom": "Florvil Hyppolite",
+    "alias": [
+      "hyppolite",
+      "florvil",
+      "florvil hyppolite",
+      "hippolyte",
+      "florvil hippolyte"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est né dans le nord du pays.",
+      "Il a combattu dans l'armée dès sa jeunesse.",
+      "Il a pris le pouvoir après une guerre civile.",
+      "Il a gouverné de 1889 jusqu'à sa mort en 1896.",
+      "Président qui a refusé de céder le môle Saint-Nicolas aux Américains."
+    ]
+  },
+  {
+    "id": 99,
+    "nom": "Louis-Joseph Janvier",
+    "alias": [
+      "janvier",
+      "louis-joseph",
+      "louis joseph janvier",
+      "louis-joseph janvier",
+      "louis joseph"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est né à Port-au-Prince au XIXe siècle.",
+      "Il était médecin de formation et diplomate.",
+      "Il a vécu une grande partie de sa vie en France.",
+      "Il a défendu l'honneur de la race noire dans ses écrits.",
+      "Écrivain haïtien, auteur de « L'égalité des races »."
+    ]
+  },
+  {
+    "id": 100,
+    "nom": "Jacques Roumain",
+    "alias": [
+      "roumain",
+      "jacques roumain",
+      "jacques"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Littérature haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né dans une famille aisée de Port-au-Prince.",
+      "Il a étudié en Suisse durant sa jeunesse.",
+      "Il a fondé le Parti communiste haïtien.",
+      "Il est mort à Port-au-Prince en 1944, à 37 ans.",
+      "Auteur du roman « Gouverneurs de la rosée »."
+    ]
+  },
+  {
+    "id": 101,
+    "nom": "Jean-Jacques Acaau",
+    "alias": [
+      "acaau",
+      "jean-jacques acaau",
+      "jean jacques acaau"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est né dans le sud du pays.",
+      "Il était un ancien soldat issu des milieux paysans.",
+      "Il a défendu les droits des paysans contre les élites.",
+      "Il a mené la révolte du Sud en 1843.",
+      "Chef de l'Armée souffrante, il réclamait des terres pour les paysans."
+    ]
+  },
+  {
+    "id": 102,
+    "nom": "Jean-Baptiste Belley",
+    "alias": [
+      "belley",
+      "jean-baptiste belley",
+      "jean baptiste belley",
+      "mars"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est né sur l'île de Gorée, au Sénégal.",
+      "Il a été esclave puis il a acheté sa liberté.",
+      "Il a servi dans l'armée de la colonie.",
+      "Il a été élu député de Saint-Domingue en France.",
+      "Il a voté avec la Convention l'abolition de l'esclavage de 1794."
+    ]
+  },
+  {
+    "id": 103,
+    "nom": "Vincent Ogé",
+    "alias": [
+      "ogé",
+      "oge",
+      "vincent ogé",
+      "vincent oge"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Révolution haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né libre dans une famille de planteurs aisés.",
+      "Il s'est rendu à Paris pour y plaider sa cause.",
+      "Il a revendiqué l'égalité des droits pour les libres de couleur.",
+      "Il a mené une révolte armée en 1790.",
+      "Il a été exécuté sur la roue au Cap en 1791."
+    ]
+  },
+  {
+    "id": 104,
+    "nom": "Jean-Pierre Boyer",
+    "alias": [
+      "boyer",
+      "jean-pierre boyer",
+      "jean pierre boyer"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a succédé au premier président de la République.",
+      "Il a réuni le nord et le sud sous un seul gouvernement.",
+      "Il a dirigé le pays de 1818 à 1843.",
+      "Il a unifié toute l'île d'Hispaniola en 1822.",
+      "Président qui a accepté de payer une dette d'indemnité à la France."
+    ]
+  },
+  {
+    "id": 105,
+    "nom": "Paul Magloire",
+    "alias": [
+      "magloire",
+      "paul magloire",
+      "paul eugène magloire",
+      "paul eugene magloire"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "difficile",
+    "indices": [
+      "Il a fait carrière dans l'armée haïtienne.",
+      "Il a participé au coup d'État contre son prédécesseur.",
+      "Il a encouragé le tourisme et construit des routes.",
+      "Il a gouverné de 1950 à 1956.",
+      "Colonel devenu président après Dumarsais Estimé, renversé en 1956."
+    ]
+  },
+  {
+    "id": 106,
+    "nom": "Jean-Bertrand Aristide",
+    "alias": [
+      "aristide",
+      "jean-bertrand",
+      "jean bertrand aristide",
+      "jean-bertrand aristide",
+      "tide"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "facile",
+    "indices": [
+      "Il a été ordonné prêtre dans la congrégation salésienne.",
+      "Il prêchait la théologie de la libération dans un quartier populaire.",
+      "Il a été élu en 1990 lors des premières élections libres.",
+      "Il a été renversé par un coup d'État en 1991.",
+      "Ancien prêtre devenu président, surnommé « Titid »."
+    ]
+  },
+  {
+    "id": 107,
+    "nom": "René Préval",
+    "alias": [
+      "préval",
+      "preval",
+      "rené préval",
+      "rene preval",
+      "ti René"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Politique et idées",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a étudié l'agronomie en Belgique.",
+      "Il a été Premier ministre sous un ancien prêtre.",
+      "Il a dirigé le pays à deux reprises.",
+      "Il était président lors du séisme de 2010.",
+      "Président haïtien de 1996 à 2001, puis de 2006 à 2011."
+    ]
+  },
+  {
+    "id": 108,
+    "nom": "Bois Caïman",
+    "alias": [
+      "bois caïman",
+      "bois caiman",
+      "cérémonie du bois caïman",
+      "ceremonie du bois caiman",
+      "bwa kayiman"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Bois Caïman",
+    "difficulte": "facile",
+    "indices": [
+      "Elle s'est tenue dans une forêt, dans la nuit.",
+      "Elle a eu lieu dans le nord de Saint-Domingue.",
+      "Elle s'est déroulée la nuit du 14 août 1791.",
+      "Elle mêlait rituel vaudou et serment des esclaves.",
+      "Cérémonie considérée comme le point de départ de la révolution."
+    ]
+  },
+  {
+    "id": 109,
+    "nom": "Pierre Toussaint",
+    "alias": [
+      "pierre toussaint",
+      "toussaint pierre"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Personnalités liées à Haïti",
+    "difficulte": "difficile",
+    "indices": [
+      "Il est né esclave à Saint-Domingue en 1766.",
+      "Il a été amené à New York par ses maîtres.",
+      "Il a exercé comme coiffeur et gagné beaucoup d'argent.",
+      "Il a aidé de nombreux orphelins et malades.",
+      "Haïtien d'origine, il est vénérable de l'Église catholique."
+    ]
+  },
+  {
+    "id": 110,
+    "nom": "Jean-Baptiste Point du Sable",
+    "alias": [
+      "point du sable",
+      "jean-baptiste point du sable",
+      "du sable",
+      "jean baptiste point du sable",
+      "pointe du sable"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Personnalités liées à Haïti",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né vers 1745, probablement à Saint-Domingue.",
+      "Il était marchand de fourrures.",
+      "Il a épousé une femme potawatomi.",
+      "Il s'est installé à l'embouchure d'une rivière du Midwest.",
+      "Il est considéré comme le fondateur de Chicago."
+    ]
+  },
+  {
+    "id": 111,
+    "nom": "Jean-Michel Basquiat",
+    "alias": [
+      "basquiat",
+      "jean-michel",
+      "jean michel basquiat",
+      "jean-michel basquiat"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Personnalités liées à Haïti",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né à Brooklyn d'un père haïtien.",
+      "Il a commencé par graffer sous un pseudonyme.",
+      "Il a signé ses premiers tags « SAMO ».",
+      "Il a collaboré avec Andy Warhol.",
+      "Peintre néo-expressionniste mort à 27 ans en 1988."
+    ]
+  },
+  {
+    "id": 112,
+    "nom": "Wyclef Jean",
+    "alias": [
+      "wyclef",
+      "wyclef jean",
+      "clef"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Personnalités liées à Haïti",
+    "difficulte": "facile",
+    "indices": [
+      "Il est né à Croix-des-Bouquets, en Haïti.",
+      "Il a grandi à Brooklyn puis dans le New Jersey.",
+      "Il a fondé le groupe The Fugees.",
+      "Il a été candidat à la présidence haïtienne en 2010.",
+      "Rappeur-chanteur haïtien du hit « Hips Don't Lie »."
+    ]
+  },
+  {
+    "id": 113,
+    "nom": "Edwidge Danticat",
+    "alias": [
+      "danticat",
+      "edwidge",
+      "edwidge danticat"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Littérature haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est née à Port-au-Prince en 1969.",
+      "Elle a émigré aux États-Unis à douze ans.",
+      "Elle a publié « Breath, Eyes, Memory » en 1994.",
+      "Elle écrit en anglais sur la diaspora haïtienne.",
+      "Romancière haïtiano-américaine, lauréate d'une bourse MacArthur."
+    ]
+  },
+  {
+    "id": 114,
+    "nom": "Dany Laferrière",
+    "alias": [
+      "laferrière",
+      "laferriere",
+      "dany",
+      "dany laferrière",
+      "dany laferriere"
+    ],
+    "categorie": "histoire d'haïti",
+    "univers": "Littérature haïtienne",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est né à Port-au-Prince en 1953.",
+      "Il a fui la dictature et s'est installé à Montréal.",
+      "Il a publié « Comment faire l'amour avec un Nègre sans se fatiguer ».",
+      "Il a reçu le prix Médicis en 2009.",
+      "Écrivain haïtien, élu à l'Académie française en 2013."
+    ]
+  },
+  {
+    "id": 115,
+    "nom": "Tom",
+    "alias": [
+      "tom",
+      "tom le chat"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Tom et Jerry",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit dans une maison avec des maîtres que l'on voit rarement.",
+      "Il rate presque toujours ses plans, même les plus ingénieux.",
+      "Il est un animal domestique au pelage gris-bleu.",
+      "Il poursuit sans cesse une petite souris.",
+      "Chat poursuivant Jerry dans un dessin animé culte."
+    ]
+  },
+  {
+    "id": 116,
+    "nom": "Jerry",
+    "alias": [
+      "jerry",
+      "jerry la souris"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Tom et Jerry",
+    "difficulte": "facile",
+    "indices": [
+      "Il habite dans un trou au bas d'un mur.",
+      "Il adore le fromage et se cache souvent.",
+      "Il est petit mais très malin.",
+      "Il met toujours son ennemi dans le pétrin.",
+      "Souris brune qui ridiculise Tom."
+    ]
+  },
+  {
+    "id": 117,
+    "nom": "Carlo Tentacule",
+    "alias": [
+      "carlo",
+      "carlo tentacule",
+      "squidward",
+      "squidward tentacles",
+      "salvatore"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Bob l'éponge",
+    "difficulte": "moyen",
+    "indices": [
+      "Il déteste le bruit et ses voisins.",
+      "Il joue d'un instrument à vent, sans grand talent.",
+      "Il travaille comme caissier dans un restaurant.",
+      "Il rêve de devenir un artiste reconnu.",
+      "Poulpe grincheux, voisin de Bob l'éponge."
+    ]
+  },
+  {
+    "id": 118,
+    "nom": "Homer Simpson",
+    "alias": [
+      "homer",
+      "homer simpson",
+      "homer j. simpson",
+      "homer j simpson"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Les Simpson",
+    "difficulte": "facile",
+    "indices": [
+      "Il travaille dans une centrale nucléaire.",
+      "Il adore la bière et les beignets.",
+      "Il a trois enfants dont un bébé qui suce une tétine.",
+      "Il dit souvent « D'oh ! » quand il se trompe.",
+      "Père de famille jaune de Springfield, époux de Marge."
+    ]
+  },
+  {
+    "id": 119,
+    "nom": "Bart Simpson",
+    "alias": [
+      "bart",
+      "bart simpson"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Les Simpson",
+    "difficulte": "facile",
+    "indices": [
+      "Il a dix ans et réussit mal à l'école.",
+      "Il joue des tours téléphoniques au patron d'un bar.",
+      "Il fait des farces et se déplace en skateboard.",
+      "Il dit « Eat my shorts » dans la version originale.",
+      "Garnement jaune aux cheveux en pointes, fils de Homer."
+    ]
+  },
+  {
+    "id": 120,
+    "nom": "Lisa Simpson",
+    "alias": [
+      "lisa",
+      "lisa simpson"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Les Simpson",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est la plus intelligente de sa famille.",
+      "Elle joue du saxophone.",
+      "Elle est végétarienne et se soucie de l'environnement.",
+      "Elle a huit ans et de grandes ambitions.",
+      "Fille aînée de Homer, sœur de Bart."
+    ]
+  },
+  {
+    "id": 121,
+    "nom": "Rick Sanchez",
+    "alias": [
+      "rick",
+      "rick sanchez",
+      "grand-père rick",
+      "rick c-137"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Rick et Morty",
+    "difficulte": "facile",
+    "indices": [
+      "Il a un fort penchant pour l'alcool.",
+      "Il rote souvent au milieu de ses phrases.",
+      "Il invente des appareils interdimensionnels.",
+      "Il emmène son petit-fils dans des aventures dangereuses.",
+      "Savant fou aux cheveux bleus, grand-père de Morty."
+    ]
+  },
+  {
+    "id": 122,
+    "nom": "Morty Smith",
+    "alias": [
+      "morty",
+      "morty smith"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Rick et Morty",
+    "difficulte": "facile",
+    "indices": [
+      "Il est collégien et assez anxieux.",
+      "Il bégaie quand il est stressé.",
+      "Il a une grande sœur nommée Summer.",
+      "Il porte un t-shirt jaune.",
+      "Petit-fils de Rick, toujours entraîné dans ses aventures."
+    ]
+  },
+  {
+    "id": 123,
+    "nom": "Ben Tennyson",
+    "alias": [
+      "ben",
+      "ben tennyson",
+      "ben 10"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Ben 10",
+    "difficulte": "facile",
+    "indices": [
+      "Il passe ses vacances d'été avec son grand-père.",
+      "Il a dix ans lorsque l'histoire commence.",
+      "Il trouve un objet extraterrestre dans une forêt.",
+      "Il se transforme en divers extraterrestres.",
+      "Garçon qui active l'Omnitrix à son poignet."
+    ]
+  },
+  {
+    "id": 124,
+    "nom": "Aang",
+    "alias": [
+      "aang",
+      "avatar aang"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Avatar : Le Dernier Maître de l'air",
+    "difficulte": "facile",
+    "indices": [
+      "Il a dormi cent ans dans un iceberg.",
+      "Il est un moine d'un temple de l'air.",
+      "Il voyage avec un énorme bison volant.",
+      "Il a une flèche bleue tatouée sur le crâne.",
+      "Jeune Avatar, dernier maître de l'air, ami de Katara."
+    ]
+  },
+  {
+    "id": 125,
+    "nom": "Zuko",
+    "alias": [
+      "zuko",
+      "prince zuko",
+      "seigneur zuko"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Avatar : Le Dernier Maître de l'air",
+    "difficulte": "facile",
+    "indices": [
+      "Il a été banni de son pays par son père.",
+      "Il porte une cicatrice autour de l'œil gauche.",
+      "Il cherche à capturer l'Avatar pour retrouver son honneur.",
+      "Il est guidé par son oncle Iroh.",
+      "Prince de la Nation du feu devenu maître du feu allié d'Aang."
+    ]
+  },
+  {
+    "id": 126,
+    "nom": "Mickey Mouse",
+    "alias": [
+      "mickey",
+      "mickey mouse",
+      "mickey la souris"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "La Maison de Mickey",
+    "difficulte": "facile",
+    "indices": [
+      "Il porte des gants blancs et un short rouge.",
+      "Il a une compagne nommée Minnie.",
+      "Il anime une émission pour enfants avec des amis.",
+      "Il dit souvent « Oh, Toodles ! » dans le dessin animé.",
+      "Souris emblème des studios Disney aux grandes oreilles rondes."
+    ]
+  },
+  {
+    "id": 127,
+    "nom": "Sammy Rogers",
+    "alias": [
+      "sammy",
+      "sammy rogers",
+      "shaggy",
+      "norville rogers",
+      "shaggy rogers"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Scooby-Doo",
+    "difficulte": "moyen",
+    "indices": [
+      "Il porte toujours le même t-shirt vert.",
+      "Il est très maigre mais mange énormément.",
+      "Il a une petite barbichette et une démarche relâchée.",
+      "Il est mort de peur à la moindre chose étrange.",
+      "Meilleur ami de Scooby, héros de la bande à Fred."
+    ]
+  },
+  {
+    "id": 128,
+    "nom": "Po",
+    "alias": [
+      "po",
+      "po ping",
+      "le guerrier dragon"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Kung Fu Panda",
+    "difficulte": "facile",
+    "indices": [
+      "Il travaille dans un restaurant de nouilles familial.",
+      "Son père adoptif est une oie.",
+      "Il est passionné par les maîtres du kung-fu.",
+      "Il adore manger, surtout les raviolis.",
+      "Panda dodu choisi comme Guerrier Dragon."
+    ]
+  },
+  {
+    "id": 129,
+    "nom": "Shrek",
+    "alias": [
+      "shrek"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Shrek",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit seul dans un marais.",
+      "Il aime la tranquillité et déteste qu'on l'importune.",
+      "Il est vert et ses oreilles sont en forme de trompette.",
+      "Il vit une aventure avec un âne bavard.",
+      "Ogre vert qui épouse la princesse Fiona."
+    ]
+  },
+  {
+    "id": 130,
+    "nom": "L'Âne",
+    "alias": [
+      "âne",
+      "ane",
+      "l'âne",
+      "l ane",
+      "donkey",
+      "l'âne de shrek"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Shrek",
+    "difficulte": "moyen",
+    "indices": [
+      "Il parle sans cesse et ne se tait jamais.",
+      "Il a un faible pour une dragonne.",
+      "Il aime chanter.",
+      "Il est le meilleur ami d'un ogre.",
+      "Animal bavard qui accompagne Shrek."
+    ]
+  },
+  {
+    "id": 131,
+    "nom": "Simba",
+    "alias": [
+      "simba"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Le Roi Lion",
+    "difficulte": "facile",
+    "indices": [
+      "Il est le fils d'un roi respecté.",
+      "Il fuit son royaume après un drame familial.",
+      "Il vit un temps avec un suricate et un phacochère.",
+      "Il revient pour reprendre sa place légitime.",
+      "Lionceau héritier du trône, neveu de Scar."
+    ]
+  },
+  {
+    "id": 132,
+    "nom": "Scar",
+    "alias": [
+      "scar",
+      "oncle scar"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Le Roi Lion",
+    "difficulte": "facile",
+    "indices": [
+      "Il est jaloux de son frère aîné.",
+      "Il s'allie avec des hyènes.",
+      "Il est un lion à la crinière noire.",
+      "Il a une cicatrice sur l'œil gauche.",
+      "Oncle de Simba, il assassine son frère Mufasa."
+    ]
+  },
+  {
+    "id": 133,
+    "nom": "Peter Parker",
+    "alias": [
+      "peter",
+      "peter parker",
+      "spider-man",
+      "spiderman",
+      "l'homme-araignée",
+      "homme araignée"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Spider-Man : No Way Home",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit avec sa tante dans le Queens.",
+      "Il demande l'aide d'un sorcier pour effacer un secret.",
+      "Il croise des ennemis venus d'autres univers.",
+      "Il porte un costume rouge et bleu.",
+      "Héros qui lance des toiles, neveu de tante May."
+    ]
+  },
+  {
+    "id": 134,
+    "nom": "Docteur Strange",
+    "alias": [
+      "strange",
+      "docteur strange",
+      "doctor strange",
+      "stephen strange",
+      "dr strange"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Spider-Man : No Way Home",
+    "difficulte": "moyen",
+    "indices": [
+      "Il était un chirurgien brillant avant un accident.",
+      "Il garde une amulette appelée l'Œil d'Agamotto.",
+      "Il porte une cape rouge qui semble vivante.",
+      "Il pratique les arts mystiques.",
+      "Sorcier suprême qui lance un sort raté pour Peter."
+    ]
+  },
+  {
+    "id": 135,
+    "nom": "Tony Stark",
+    "alias": [
+      "tony",
+      "stark",
+      "tony stark",
+      "l'homme de fer",
+      "homme de fer"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Avengers : Endgame",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un milliardaire génial et excentrique.",
+      "Il dirige une grande entreprise d'armement.",
+      "Il a un réacteur au niveau du torse.",
+      "Il dit « Je suis Iron Man » à la fin de l'épopée.",
+      "Inventeur à l'armure rouge et or, fait claquer ses doigts."
+    ]
+  },
+  {
+    "id": 136,
+    "nom": "Thanos",
+    "alias": [
+      "thanos",
+      "le titan fou"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Avengers : Endgame",
+    "difficulte": "facile",
+    "indices": [
+      "Il est originaire d'une planète nommée Titan.",
+      "Il veut rétablir l'équilibre dans l'univers.",
+      "Il a une peau violette et un menton prononcé.",
+      "Il collectionne six pierres d'infinité.",
+      "Titan violet qui élimine la moitié de la vie avec un gant."
+    ]
+  },
+  {
+    "id": 137,
+    "nom": "Cooper",
+    "alias": [
+      "cooper",
+      "joseph cooper",
+      "cooper interstellar",
+      "coop"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Interstellar",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un ancien pilote devenu fermier.",
+      "Il vit avec ses deux enfants dans une ferme.",
+      "Il quitte la Terre pour sauver l'humanité.",
+      "Il traverse un trou de ver près de Saturne.",
+      "Père de Murph, pilote qui voyage dans l'espace pour sauver la Terre."
+    ]
+  },
+  {
+    "id": 138,
+    "nom": "Dom Cobb",
+    "alias": [
+      "cobb",
+      "dom cobb",
+      "dominic cobb"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Inception",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est hanté par le souvenir de sa femme.",
+      "Il est recherché dans son pays pour un crime.",
+      "Il utilise une toupie comme totem.",
+      "Il pénètre dans les rêves pour voler des secrets.",
+      "Voleur de rêves joué par DiCaprio dans le film de Nolan."
+    ]
+  },
+  {
+    "id": 139,
+    "nom": "Le Joker",
+    "alias": [
+      "joker",
+      "le joker",
+      "the joker"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "The Dark Knight",
+    "difficulte": "facile",
+    "indices": [
+      "Il ne cherche pas l'argent mais le chaos.",
+      "Il raconte des versions différentes de l'origine de ses cicatrices.",
+      "Il porte du maquillage blanc et un costume violet.",
+      "Il joue avec les nerfs d'une ville entière.",
+      "Clown criminel ennemi de Batman."
+    ]
+  },
+  {
+    "id": 140,
+    "nom": "Batman",
+    "alias": [
+      "batman",
+      "bruce wayne",
+      "the dark knight",
+      "le chevalier noir",
+      "chevalier noir"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "The Dark Knight",
+    "difficulte": "facile",
+    "indices": [
+      "Il est milliardaire, héritier d'une grande fortune.",
+      "Il a perdu ses parents quand il était enfant.",
+      "Il protège Gotham sans pouvoirs surnaturels.",
+      "Il utilise une voiture blindée et des gadgets.",
+      "Justicier masqué qui affronte le Joker à Gotham."
+    ]
+  },
+  {
+    "id": 141,
+    "nom": "John Wick",
+    "alias": [
+      "john",
+      "wick",
+      "john wick"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "John Wick",
+    "difficulte": "facile",
+    "indices": [
+      "Il a perdu sa femme avant le début de l'histoire.",
+      "Il reçoit un chiot comme dernier cadeau.",
+      "Il porte un costume noir et se bat avec des armes.",
+      "Il est un tueur légendaire sorti de sa retraite.",
+      "Assassin surnommé « Baba Yaga », vengeur de son chien."
+    ]
+  },
+  {
+    "id": 142,
+    "nom": "Dominic Toretto",
+    "alias": [
+      "toretto",
+      "dominic toretto",
+      "dom toretto"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Fast & Furious",
+    "difficulte": "facile",
+    "indices": [
+      "Il est pilote de rue à Los Angeles.",
+      "Il répète souvent le mot « famille » dans ses discours.",
+      "Il est chauve et très musclé.",
+      "Il conduit une Dodge Charger noire.",
+      "Chef d'une bande de pilotes, héros de Fast & Furious."
+    ]
+  },
+  {
+    "id": 143,
+    "nom": "Ethan Hunt",
+    "alias": [
+      "ethan",
+      "hunt",
+      "ethan hunt"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Mission Impossible",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est un agent d'une agence gouvernementale secrète.",
+      "Il reçoit souvent ses missions par un message qui s'autodétruit.",
+      "Il réalise lui-même des cascades spectaculaires.",
+      "Il utilise des masques pour se faire passer pour d'autres.",
+      "Agent de l'IMF joué par Tom Cruise."
+    ]
+  },
+  {
+    "id": 144,
+    "nom": "Michael Scofield",
+    "alias": [
+      "michael",
+      "scofield",
+      "michael scofield",
+      "prison break"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Prison Break",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est ingénieur de formation et très intelligent.",
+      "Il a un tatouage qui couvre une grande partie de son corps.",
+      "Il se fait volontairement arrêter pour entrer dans une prison.",
+      "Il veut sauver son frère condamné à mort.",
+      "Héros qui planifie l'évasion de Lincoln Burrows."
+    ]
+  },
+  {
+    "id": 145,
+    "nom": "Le Professeur",
+    "alias": [
+      "professeur",
+      "le professeur",
+      "sergio marquina",
+      "sergio"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "La Casa de Papel",
+    "difficulte": "facile",
+    "indices": [
+      "Il vit sous une fausse identité depuis des années.",
+      "Il est un génie de la stratégie.",
+      "Il porte des lunettes et un air calme.",
+      "Il prépare des braquages avec une équipe aux noms de villes.",
+      "Cerveau du braquage de la Maison de la Monnaie en Espagne."
+    ]
+  },
+  {
+    "id": 146,
+    "nom": "Walter White",
+    "alias": [
+      "walter",
+      "white",
+      "walter white"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Breaking Bad",
+    "difficulte": "facile",
+    "indices": [
+      "Il enseigne dans un lycée du Nouveau-Mexique.",
+      "Il apprend qu'il a un cancer du poumon.",
+      "Il se lance dans une activité illégale pour sa famille.",
+      "Il porte un chapeau noir et des lunettes.",
+      "Prof de chimie devenu baron de la drogue, alias Heisenberg."
+    ]
+  },
+  {
+    "id": 147,
+    "nom": "Eleven",
+    "alias": [
+      "eleven",
+      "onze",
+      "el",
+      "jane hopper",
+      "jane ives"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Stranger Things",
+    "difficulte": "facile",
+    "indices": [
+      "Elle a grandi dans un laboratoire secret.",
+      "Elle a le crâne rasé quand on la découvre.",
+      "Elle a des saignements de nez quand elle utilise ses pouvoirs.",
+      "Elle adore les gaufres Eggo.",
+      "Fillette aux pouvoirs télékinétiques, amie de Mike et Dustin."
+    ]
+  },
+  {
+    "id": 148,
+    "nom": "Thomas Shelby",
+    "alias": [
+      "tommy",
+      "tommy shelby",
+      "thomas shelby",
+      "shelby"
+    ],
+    "categorie": "dessins animés, films et séries",
+    "univers": "Peaky Blinders",
+    "difficulte": "facile",
+    "indices": [
+      "Il est un vétéran de la Première Guerre mondiale.",
+      "Il dirige un gang familial à Birmingham.",
+      "Il porte une casquette plate et un long manteau.",
+      "Il fume constamment des cigarettes.",
+      "Chef des Peaky Blinders, joué par Cillian Murphy."
+    ]
+  }
 ]
