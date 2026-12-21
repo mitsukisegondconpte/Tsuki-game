@@ -89,3 +89,9 @@ Mots : `data/mots.json` (`general`, `haiti`). Format du quiz : voir `core/quiz.j
 Quand un joueur passe un niveau (XP activé), le bot l'annonce avec mention : `⬆️ @user passe au niveau 3`.
 Si le niveau change de rang (Débutant → Joueur → Expert → Maître → Légende) : `🎉 @user passe au rang Joueur ! Tu quittes le rang Débutant`.
 Les annonces sont groupées (2 s) pour ne pas noyer le groupe après une partie.
+
+## Classements automatiques (v1.3.0)
+
+Chaque soir à **19 h (heure d'Haïti)**, dans les groupes où l'XP est activé : classement du jour (top 5).
+Le **dimanche** s'y ajoute le classement de la semaine, et le **dernier jour du mois** celui du mois (top 10).
+Pas d'activité = pas de message. Un envoi raté est réessayé pendant 10 minutes. Si le bot est éteint de 19 h à 19 h 10, l'annonce du jour est sautée.

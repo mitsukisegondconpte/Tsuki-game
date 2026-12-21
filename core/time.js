@@ -27,3 +27,22 @@ export function monthKey(ts = Date.now()) {
 export function periodKeys(ts = Date.now()) {
   return { all: 'all', day: `d:${dayKey(ts)}`, week: `w:${isoWeekKey(ts)}`, month: `m:${monthKey(ts)}` };
 }
+
+const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+/** Heure locale d'Haïti : { hour, minute }. */
+export function hourMinute(ts = Date.now()) {
+  const [hour, minute] = parts.format(new Date(ts)).split(':').map(Number);
+  return { hour, minute };
+}
+
+/** Jour de la semaine ISO : 1 = lundi … 7 = dimanche (heure d'Haïti). */
+export function isoWeekday(ts = Date.now()) {
+  const [y, m, d] = dayKey(ts).split('-').map(Number);
+  return ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1;
+}
+
+export function isLastDayOfMonth(ts = Date.now()) {
+  const [y, m, d] = dayKey(ts).split('-').map(Number);
+  return d === new Date(Date.UTC(y, m, 0)).getUTCDate();
+}

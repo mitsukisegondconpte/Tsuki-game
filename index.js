@@ -13,13 +13,14 @@ import { validatePersos } from './core/persos.js';
 import { periodKeys } from './core/time.js';
 import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
+import { DigestScheduler } from './core/digest.js';
 
 const PREFIX = '.';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
 const levelMsg = (e) =>
   e.titleChanged
@@ -45,6 +46,23 @@ function announceLevel(e) {
   q.timer.unref?.();
 }
 
+// Envoie par la session qui connaît le groupe, sinon essaie les autres sessions (une session hors du groupe échoue).
+async function sendToGroup(group, text, mentions = []) {
+  const first = rt.socks.get(group);
+  const order = [first, ...[...rt.allSocks].filter((s) => s !== first)].filter(Boolean);
+  let lastErr = new Error('aucune session connectée');
+  for (const s of order) {
+    try {
+      await s.sendMessage(group, { text, mentions });
+      rt.socks.set(group, s);
+      return;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+
 function ensureRuntime(ctx) {
   if (rt.engine) return;
   rt.log = ctx.log || console;
@@ -58,7 +76,10 @@ function ensureRuntime(ctx) {
   rt.engine = new XpEngine({ store: rt.store, log: rt.log });
   rt.engine.start();
   rt.engine.onLevelUp = announceLevel;
+
   rt.ready = rt.engine.load().catch((e) => rt.log.error?.('[games] lecture des groupes XP impossible :', e.message));
+  rt.digest = new DigestScheduler({ engine: rt.engine, store: rt.store, log: rt.log, send: sendToGroup });
+  rt.ready.then(() => rt.digest.start());
 }
 
 async function loadPersos() {
@@ -165,6 +186,7 @@ export function register(sock, ctx = {}) {
   if (sock.__tsukiGames) return;
   sock.__tsukiGames = true;
   ensureRuntime(ctx);
+  rt.allSocks.add(sock);
   const sessionId = ctx.sessionId || sock.user?.id?.split(':')[0] || 'default';
   // GAMES_TEST=1 : parties à 1 joueur possibles, lobby court, 2 vies (pour tester seul).
   const testMode = ctx.testMode ?? process.env.GAMES_TEST === '1';
