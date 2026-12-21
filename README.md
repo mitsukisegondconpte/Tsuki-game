@@ -83,3 +83,9 @@ npm test
 Un seul jeu à la fois par groupe. Victoire = 10 XP, participation = 3 XP (si l'XP est activé avec `.xp on`).
 Un message qui n'est pas une réponse reste un message normal (XP de message, anti-spam).
 Mots : `data/mots.json` (`general`, `haiti`). Format du quiz : voir `core/quiz.js`.
+
+## Annonces de niveau (v1.2.0)
+
+Quand un joueur passe un niveau (XP activé), le bot l'annonce avec mention : `⬆️ @user passe au niveau 3`.
+Si le niveau change de rang (Débutant → Joueur → Expert → Maître → Légende) : `🎉 @user passe au rang Joueur ! Tu quittes le rang Débutant`.
+Les annonces sont groupées (2 s) pour ne pas noyer le groupe après une partie.

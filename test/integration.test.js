@@ -202,3 +202,18 @@ test('jeux rapides : .quiz, .melange haiti et catégorie inconnue', async () => 
   assert.match(sock.sent.at(-1).text, /Mot mélangé/);
   await sock.say(U1, '.stopjeu');
 });
+
+test('passage de niveau annoncé dans le groupe avec mention', async () => {
+  const sock = fakeSock('L');
+  register(sock, { log: silent });
+  _runtime.owners.clear();
+  _runtime.games.delete(G);
+  _runtime.engine.enabled.add(G);
+  await sock.say(U1, '.jeux'); // enregistre la session du groupe
+  const before = sock.sent.length;
+  _runtime.engine.award(G, U3, 250); // niveau 2
+  await new Promise((r) => setTimeout(r, 2300));
+  const msg = sock.sent.slice(before).find((m) => /niveau 2/.test(m.text || ''));
+  assert.ok(msg, 'annonce attendue');
+  assert.deepEqual(msg.mentions, [U3]);
+});

@@ -19,7 +19,31 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+
+const levelMsg = (e) =>
+  e.titleChanged
+    ? `🎉 ${tag(e.user)} passe au rang *${e.toTitle}* (niveau ${e.to}) ! Tu quittes le rang ${e.fromTitle} 👏`
+    : `⬆️ ${tag(e.user)} passe au *niveau ${e.to}* (${e.toTitle}) !`;
+
+// Annonces groupées : on attend 2 s pour passer après le résultat d'une partie et éviter une rafale de messages.
+function announceLevel(e) {
+  const q = rt.levelQueue.get(e.group) || { items: [], timer: null };
+  q.items.push(e);
+  rt.levelQueue.set(e.group, q);
+  if (q.timer) return;
+  q.timer = setTimeout(async () => {
+    rt.levelQueue.delete(e.group);
+    const sock = rt.socks.get(e.group);
+    if (!sock) return;
+    try {
+      await sock.sendMessage(e.group, { text: q.items.map(levelMsg).join('\n'), mentions: [...new Set(q.items.map((i) => i.user))] });
+    } catch (err) {
+      rt.log.error?.('[games] annonce de niveau échouée :', err?.message);
+    }
+  }, 2000);
+  q.timer.unref?.();
+}
 
 function ensureRuntime(ctx) {
   if (rt.engine) return;
@@ -33,6 +57,7 @@ function ensureRuntime(ctx) {
   }
   rt.engine = new XpEngine({ store: rt.store, log: rt.log });
   rt.engine.start();
+  rt.engine.onLevelUp = announceLevel;
   rt.ready = rt.engine.load().catch((e) => rt.log.error?.('[games] lecture des groupes XP impossible :', e.message));
 }
 
@@ -159,6 +184,7 @@ export function register(sock, ctx = {}) {
     const sender = fromMe ? ownJid(sock) : m.key.participant || m.participant;
     if (!sender) return;
     if (!claim(group, sessionId)) return;
+    rt.socks.set(group, sock);
     await rt.ready;
 
     const name = m.pushName || '';

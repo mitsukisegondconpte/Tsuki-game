@@ -2,6 +2,7 @@
 import { dayKey, prevDayKey, periodKeys } from './time.js';
 import { isNonsense } from './nonsense.js';
 import { AntiSpam } from './antispam.js';
+import { levelFromXp, titleFor } from './levels.js';
 
 export const XP_CONFIG = {
   message: 0.5, // XP par message simple valide
@@ -28,6 +29,8 @@ export class XpEngine {
     this.gameState = new Map();
     this.enabled = new Set(); // groupes où l'XP est activé (désactivé par défaut)
     this.timer = null;
+    this.totals = new Map(); // "group|user" -> { total, pending } : suit le niveau pour annoncer les passages d'étape
+    this.onLevelUp = null; // ({ group, user, from, to, fromTitle, toTitle, titleChanged }) => void
   }
 
   isEnabled(group) {
@@ -61,6 +64,50 @@ export class XpEngine {
     for (const period of Object.values(periodKeys(ts))) {
       const k = `${group}|${user}|${period}`;
       this.buffer.set(k, (this.buffer.get(k) || 0) + amount);
+    }
+    if (amount > 0) this.track(group, user, amount, ts);
+  }
+
+  /** Détecte un passage de niveau. Le total est chargé de la base une seule fois par joueur, puis suivi en mémoire. */
+  track(group, user, amount, ts) {
+    if (!this.onLevelUp) return;
+    const key = `${group}|${user}`;
+    const st = this.totals.get(key);
+    if (st && st.total != null) {
+      st.total += amount;
+      return this.checkLevel(group, user, st.total - amount, st.total);
+    }
+    if (st) {
+      st.pending += amount; // chargement déjà en cours
+      return;
+    }
+    this.totals.set(key, { total: null, pending: amount });
+    const allKey = periodKeys(ts).all;
+    Promise.resolve(this.store.getUserXp(group, user, [allKey]))
+      .then((xp) => {
+        const cur = this.totals.get(key);
+        const unflushed = this.buffer.get(`${group}|${user}|${allKey}`) || 0; // contient déjà les gains en attente
+        cur.total = (xp[allKey] || 0) + unflushed;
+        const pending = cur.pending;
+        cur.pending = 0;
+        this.checkLevel(group, user, cur.total - pending, cur.total);
+      })
+      .catch((e) => {
+        this.totals.delete(key); // on réessaiera au prochain gain
+        this.log.warn?.('[xp] suivi de niveau impossible :', e?.message);
+      });
+  }
+
+  checkLevel(group, user, before, after) {
+    const from = levelFromXp(before);
+    const to = levelFromXp(after);
+    if (to <= from) return;
+    const fromTitle = titleFor(from);
+    const toTitle = titleFor(to);
+    try {
+      this.onLevelUp?.({ group, user, from, to, fromTitle, toTitle, titleChanged: fromTitle !== toTitle });
+    } catch (e) {
+      this.log.error?.('[xp] annonce de niveau échouée :', e?.message);
     }
   }
 
