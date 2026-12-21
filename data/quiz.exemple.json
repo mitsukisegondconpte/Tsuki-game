@@ -1,0 +1,59 @@
+[
+  {
+    "question": "Quelle est la capitale d'Haïti ?",
+    "reponse": "Port-au-Prince",
+    "alias": ["pap", "port au prince"],
+    "choix": ["Cap-Haïtien", "Port-au-Prince", "Jacmel", "Les Cayes"],
+    "categorie": "haiti",
+    "difficulte": "facile"
+  },
+  {
+    "question": "En quelle année Haïti a-t-il proclamé son indépendance ?",
+    "reponse": "1804",
+    "categorie": "haiti",
+    "difficulte": "facile",
+    "explication": "L'indépendance a été proclamée le 1er janvier 1804."
+  },
+  {
+    "question": "Qui a proclamé l'indépendance d'Haïti le 1er janvier 1804 ?",
+    "reponse": "Jean-Jacques Dessalines",
+    "alias": ["dessalines"],
+    "categorie": "haiti",
+    "difficulte": "moyen"
+  },
+  {
+    "question": "Quelles sont les deux couleurs du drapeau haïtien ?",
+    "reponse": "bleu et rouge",
+    "alias": ["rouge et bleu"],
+    "categorie": "haiti",
+    "difficulte": "facile"
+  },
+  {
+    "question": "Quelle planète est surnommée la planète rouge ?",
+    "reponse": "Mars",
+    "choix": ["Vénus", "Mars", "Jupiter", "Saturne"],
+    "categorie": "culture",
+    "difficulte": "facile"
+  },
+  {
+    "question": "Quel est le plus grand océan du monde ?",
+    "reponse": "Pacifique",
+    "alias": ["océan pacifique", "ocean pacifique"],
+    "choix": ["Atlantique", "Indien", "Pacifique", "Arctique"],
+    "categorie": "culture",
+    "difficulte": "facile"
+  },
+  {
+    "question": "Combien de joueurs une équipe de football compte-t-elle sur le terrain ?",
+    "reponse": "11",
+    "alias": ["onze"],
+    "categorie": "sport",
+    "difficulte": "facile"
+  },
+  {
+    "question": "Quelle est la capitale de la France ?",
+    "reponse": "Paris",
+    "categorie": "culture",
+    "difficulte": "facile"
+  }
+]

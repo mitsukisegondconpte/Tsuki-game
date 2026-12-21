@@ -1,0 +1,25 @@
+{
+  "general": [
+    "maison", "jardin", "voiture", "bateau", "avion", "cheval", "poisson", "oiseau", "fleur", "soleil",
+    "nuage", "montagne", "rivière", "plage", "école", "livre", "cahier", "crayon", "table", "chaise",
+    "fenêtre", "porte", "cuisine", "manger", "boisson", "gâteau", "bonbon", "fromage", "tomate", "carotte",
+    "banane", "orange", "citron", "mangue", "ananas", "cerise", "fraise", "melon", "pomme", "poire",
+    "raisin", "chocolat", "bouteille", "assiette", "fourchette", "couteau", "cuillère", "verre", "téléphone", "ordinateur",
+    "clavier", "écran", "souris", "lumière", "musique", "guitare", "piano", "tambour", "chanson", "danse",
+    "théâtre", "cinéma", "voyage", "valise", "passeport", "aéroport", "hôtel", "restaurant", "marché", "magasin",
+    "boulanger", "médecin", "infirmier", "professeur", "étudiant", "ouvrier", "pompier", "policier", "chauffeur", "cuisinier",
+    "musicien", "chanteur", "danseur", "artiste", "football", "basket", "tennis", "natation", "course", "vélo",
+    "moto", "camion", "train", "métro", "autobus", "route", "tunnel", "ville", "village", "quartier",
+    "campagne", "forêt", "désert", "océan", "volcan", "orage", "tempête", "pluie", "neige", "étoile",
+    "planète", "galaxie", "fusée", "robot", "machine", "moteur", "énergie", "électricité", "internet", "message",
+    "image", "photo", "vidéo", "histoire", "aventure", "mystère", "trésor", "pirate", "château", "chevalier",
+    "dragon", "sorcière", "fantôme", "courage", "amitié", "famille", "enfant", "parent", "cousin", "voisin",
+    "bonheur", "sourire", "liberté"
+  ],
+  "haiti": [
+    "ayiti", "haïti", "kompa", "griot", "pikliz", "mapou", "lambi", "tchaka", "akasan", "joumou",
+    "legim", "kleren", "citadelle", "dessalines", "toussaint", "christophe", "pétion", "boukman", "jacmel", "kenscoff",
+    "artibonite", "labadee", "flamboyant", "carnaval", "vodou", "kreyòl", "lakou", "drapeau", "indépendance", "bannann",
+    "pwason", "gonaïves", "léogâne", "jérémie", "hinche", "delmas", "tabarre", "carrefour"
+  ]
+}

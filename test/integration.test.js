@@ -167,3 +167,38 @@ test('SupabaseStore : URL, en-têtes et lecture du compteur', async () => {
   const failing = new SupabaseStore({ url: 'https://a.co', key: 'K', fetchFn: async () => ({ ok: false, status: 401, text: async () => 'nope' }) });
   await assert.rejects(() => failing.top('g', 'all'), /Supabase 401/);
 });
+
+test('jeux rapides : .chiffre, message normal ignoré, .join sans effet, .stopjeu', async () => {
+  const sock = fakeSock('Q');
+  register(sock, { log: silent });
+  _runtime.games.delete(G);
+  _runtime.owners.clear();
+  await sock.say(U1, '.chiffre');
+  assert.match(sock.sent.at(-1).text, /Chiffre mystère/);
+  const n = sock.sent.length;
+  await sock.say(U2, 'salut tout le monde');
+  assert.equal(sock.sent.length, n); // message normal : pas de réponse du bot
+  await sock.say(U2, '.join'); // pas de crash
+  await sock.say(U3, '.quiz');
+  assert.match(sock.sent.at(-1).text, /déjà en cours/);
+  await sock.say(U3, '.stopjeu'); // ni hôte ni admin
+  assert.ok(_runtime.games.has(G));
+  await sock.say(U1, '.stopjeu');
+  assert.match(sock.sent.at(-1).text, /Jeu arrêté/);
+  assert.ok(!_runtime.games.has(G));
+});
+
+test('jeux rapides : .quiz, .melange haiti et catégorie inconnue', async () => {
+  const sock = fakeSock('R');
+  register(sock, { log: silent });
+  _runtime.games.delete(G);
+  _runtime.owners.clear();
+  await sock.say(U1, '.quiz haiti 2');
+  assert.match(sock.sent.at(-1).text, /Manche 1\/2/);
+  await sock.say(U1, '.stopjeu');
+  await sock.say(U1, '.melange zzz');
+  assert.match(sock.sent.at(-1).text, /Catégorie inconnue/);
+  await sock.say(U1, '.melange haiti');
+  assert.match(sock.sent.at(-1).text, /Mot mélangé/);
+  await sock.say(U1, '.stopjeu');
+});

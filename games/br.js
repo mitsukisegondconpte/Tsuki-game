@@ -37,6 +37,7 @@ function shuffle(arr, rand) {
 export class BattleRoyale {
   constructor({ groupId, send, xp, persos, label = '', cfg = {}, now = Date.now, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
     this.groupId = groupId;
+    this.consumesAll = true; // pendant la partie, tout message d'un joueur vivant est une tentative
     this._send = send;
     this.xp = xp;
     this.label = label;

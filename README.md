@@ -68,3 +68,18 @@ npm test
 - Plafond quotidien d'XP de jeu : **300** pour l'instant (`gameDailyCap` dans `core/xp.js`).
 - Les points de partie (5-4-3-2-1, qui donnent les cœurs) et l'XP (30/20/10 + 2 par bonne réponse + 3 de participation) sont deux notions distinctes.
 - Série de jours : bonus = 2 XP × nombre de jours de série, plafonné à 20, à partir du 2ᵉ jour.
+
+## Jeux rapides (v1.1.0)
+
+| Commande | Jeu |
+|---|---|
+| `.melange [haiti] [nb]` | Mot mélangé (3 manches par défaut, tous les anagrammes valides acceptés) |
+| `.chiffre` | Chiffre mystère 1–100 (🔼/🔽) |
+| `.calcul [nb]` | Calcul rapide (difficulté croissante) |
+| `.pendu [haiti]` | Pendu : lettre ou mot entier, 7 erreurs |
+| `.quiz [catégorie] [nb]` | Quiz : QCM (A/B/C/D) ou réponse libre, lu dans `data/quiz.json` (sinon `quiz.exemple.json`) |
+| `.stopjeu` | Arrête le jeu en cours (lanceur ou admin) |
+
+Un seul jeu à la fois par groupe. Victoire = 10 XP, participation = 3 XP (si l'XP est activé avec `.xp on`).
+Un message qui n'est pas une réponse reste un message normal (XP de message, anti-spam).
+Mots : `data/mots.json` (`general`, `haiti`). Format du quiz : voir `core/quiz.js`.

@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { BattleRoyale } from './games/br.js';
+import { QuickGame, scrambleKind, numberKind, calcKind, hangmanKind, quizKind } from './games/quick.js';
+import { buildWordBank } from './core/words.js';
+import { validateQuiz } from './core/quiz.js';
 import { XpEngine } from './core/xp.js';
 import { MemoryStore } from './core/store-memory.js';
 import { SupabaseStore } from './core/store-supabase.js';
@@ -16,7 +19,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
 function ensureRuntime(ctx) {
   if (rt.engine) return;
@@ -56,6 +59,29 @@ async function loadPersos() {
   rt.persos = kept;
   rt.persosAt = Date.now();
   return rt.persos;
+}
+
+function readJson(...names) {
+  for (const f of names) {
+    const p = path.join(HERE, 'data', f);
+    if (fs.existsSync(p)) return { file: f, data: JSON.parse(fs.readFileSync(p, 'utf8')) };
+  }
+  return null;
+}
+
+function loadBank() {
+  if (!rt.bank) rt.bank = buildWordBank(readJson('mots.json')?.data || {});
+  return rt.bank;
+}
+
+function loadQuiz() {
+  if (rt.quiz) return rt.quiz;
+  const src = readJson('quiz.json', 'quiz.exemple.json');
+  if (src?.file !== 'quiz.json') rt.log.warn?.('[games] quiz.json absent : questions d’exemple utilisées.');
+  const { kept, problems } = validateQuiz(src?.data || []);
+  if (problems.length) rt.log.warn?.(`[games] questions de quiz à vérifier :\n${problems.join('\n')}`);
+  rt.quiz = kept;
+  return kept;
 }
 
 // Un seul compte jumelé gère un groupe à la fois (évite les réponses en double entre sessions).
@@ -98,6 +124,13 @@ const HELP =
   `⚔️ *.br* — Bataille royale « Devine le perso »\n` +
   `   ↳ *.br anime* ou *.br death note* pour choisir un univers\n` +
   `   ↳ *.join* pour s'inscrire · *.brstart* démarrer · *.brstop* annuler\n\n` +
+  `⚡ *Jeux rapides* (le premier qui trouve gagne)\n` +
+  `   ↳ *.melange* [haiti] [nb] — mot mélangé\n` +
+  `   ↳ *.chiffre* — devine le nombre de 1 à 100\n` +
+  `   ↳ *.calcul* [nb] — calcul rapide\n` +
+  `   ↳ *.pendu* [haiti] — le pendu\n` +
+  `   ↳ *.quiz* [catégorie] [nb] — questions (réponds A/B/C/D ou en écrivant)\n` +
+  `   ↳ *.stopjeu* — arrêter le jeu en cours (admin / lanceur)\n\n` +
   `🏅 *.rank* — ta fiche (niveau, XP, classement)\n` +
   `🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*\n` +
   `📊 *.xp* — état de l'XP · *.xp on* / *.xp off* (admins)\n\n` +
@@ -134,7 +167,9 @@ export function register(sock, ctx = {}) {
     const admin = async () => fromMe || (await isGroupAdmin(sock, group, sender));
 
     // Pendant une bataille royale, un message d'un joueur vivant est une tentative, pas un message simple.
-    if (game?.handles(sender) && !isCommand) return game.onMessage(sender, text);
+    if (game?.consumesAll && game.handles(sender) && !isCommand) return game.onMessage(sender, text);
+    // Jeu rapide : une réponse est consommée ; tout autre message reste un message normal.
+    if (game && !game.consumesAll && !isCommand && game.onMessage(sender, text)) return;
 
     if (!isCommand) {
       const r = rt.engine.onMessage({
@@ -209,19 +244,60 @@ export function register(sock, ctx = {}) {
         return;
       }
 
+      case 'melange':
+      case 'chiffre':
+      case 'calcul':
+      case 'pendu':
+      case 'quiz': {
+        if (game) return void (await say(group, '🎮 Un jeu est déjà en cours dans ce groupe. (*.stopjeu* pour l’arrêter)'));
+        const words = arg.split(/\s+/).filter(Boolean);
+        const numArg = words.find((w) => /^\d{1,2}$/.test(w));
+        const rest = words.filter((w) => w !== numArg).join(' ');
+        let kind;
+        if (cmd === 'melange' || cmd === 'pendu') {
+          const bank = loadBank();
+          const cat = norm(rest) || 'general';
+          if (!bank.lists[cat]?.length) return void (await say(group, `😕 Catégorie inconnue. Disponibles : ${Object.keys(bank.lists).join(', ')}`));
+          kind = (cmd === 'melange' ? scrambleKind : hangmanKind)({ bank, category: cat });
+        } else if (cmd === 'chiffre') kind = numberKind();
+        else if (cmd === 'calcul') kind = calcKind();
+        else {
+          kind = quizKind({ questions: loadQuiz(), category: rest });
+          if (kind.size < 1) return void (await say(group, rest ? `😕 Aucune question pour « ${rest} ».` : '😕 Aucune question disponible pour le moment.'));
+        }
+        const g = new QuickGame({
+          groupId: group,
+          xp: rt.engine,
+          kind,
+          rounds: numArg ? Number(numArg) : undefined,
+          label: arg,
+          starter: sender,
+          log: rt.log,
+          send: (t, mentions) => say(group, t, mentions),
+          onEnd: () => rt.games.delete(group),
+        });
+        rt.games.set(group, g);
+        g.start();
+        return;
+      }
+
+      case 'stopjeu':
+        if (game && (sender === game.host || (await admin()))) game.stop();
+        return;
+
       case 'join':
       case 'rejoindre':
-        if (game) game.join(sender, name);
+        if (game?.join) game.join(sender, name);
         return;
 
       case 'brstart':
-        if (game && (sender === game.host || (await admin()))) {
+        if (game?.forceStart && (sender === game.host || (await admin()))) {
           if (!game.forceStart()) await say(group, 'La partie a déjà commencé.');
         }
         return;
 
       case 'brstop':
-        if (game && (sender === game.host || (await admin()))) game.stop();
+        if (game instanceof BattleRoyale && (sender === game.host || (await admin()))) game.stop();
         return;
 
       case 'rank': {
