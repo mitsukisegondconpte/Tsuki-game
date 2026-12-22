@@ -193,7 +193,7 @@ test('jeux rapides : .quiz, .melange haiti et catégorie inconnue', async () => 
   register(sock, { log: silent });
   _runtime.games.delete(G);
   _runtime.owners.clear();
-  await sock.say(U1, '.quiz haiti 2');
+  await sock.say(U1, '.quiz 2');
   assert.match(sock.sent.at(-1).text, /Manche 1\/2/);
   await sock.say(U1, '.stopjeu');
   await sock.say(U1, '.melange zzz');
