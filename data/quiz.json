@@ -1,0 +1,3044 @@
+[
+  {
+    "question": "Quel est le nom du démon renard scellé en Naruto ?",
+    "reponse": "Kurama",
+    "alias": [
+      "kyubi",
+      "kyuubi",
+      "renard a neuf queues"
+    ],
+    "choix": [
+      "Shukaku",
+      "Matatabi",
+      "Kurama",
+      "Gyuki"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Kurama est le démon à neuf queues scellé dans Naruto Uzumaki."
+  },
+  {
+    "question": "Qui est le maître de Naruto qui lui apprend le mode ermite ?",
+    "reponse": "Fukasaku",
+    "alias": [
+      "pa",
+      "maitre fukasaku"
+    ],
+    "choix": [
+      "Fukasaku",
+      "Jiraiya",
+      "Kakashi",
+      "Minato"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Fukasaku entraîne Naruto au mont Myoboku pour maîtriser le senjutsu."
+  },
+  {
+    "question": "Quel est le véritable nom de Tobi dans la majeure partie de Shippuden ?",
+    "reponse": "Obito Uchiwa",
+    "alias": [
+      "obito",
+      "obito uchiwa"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Tobi est en réalité Obito Uchiwa, ancien coéquipier de Kakashi."
+  },
+  {
+    "question": "Quel membre de l'Akatsuki utilise des marionnettes humaines ?",
+    "reponse": "Sasori",
+    "alias": [
+      "sasori des sables rouges"
+    ],
+    "choix": [
+      "Deidara",
+      "Hidan",
+      "Kakuzu",
+      "Sasori"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Sasori transforme des humains en marionnettes de combat."
+  },
+  {
+    "question": "Quel est le village caché de Killer Bee ?",
+    "reponse": "Kumo",
+    "alias": [
+      "kumogakure",
+      "village cache des nuages"
+    ],
+    "choix": [
+      "Suna",
+      "Kiri",
+      "Kumo",
+      "Iwa"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Killer Bee est le jinchuriki de Hachibi au village de Kumo."
+  },
+  {
+    "question": "Qui tue Asuma Sarutobi lors d'un combat de l'Akatsuki ?",
+    "reponse": "Hidan",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Hidan utilise son rituel vaudou pour vaincre Asuma."
+  },
+  {
+    "question": "Quel jutsu permet à Itachi de créer des flammes noires inextinguibles ?",
+    "reponse": "Amaterasu",
+    "alias": [],
+    "choix": [
+      "Tsukuyomi",
+      "Amaterasu",
+      "Susanoo",
+      "Izanami"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Amaterasu produit des flammes noires qui brûlent jusqu'à extinction complète."
+  },
+  {
+    "question": "Quel est le nom du chef officiel de l'Akatsuki à Ame ?",
+    "reponse": "Pain",
+    "alias": [
+      "nagato",
+      "pein"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Nagato dirige l'Akatsuki sous l'identité de Pain."
+  },
+  {
+    "question": "Quel est le prénom de la mère de Naruto Uzumaki ?",
+    "reponse": "Kushina",
+    "alias": [
+      "kushina uzumaki"
+    ],
+    "choix": [
+      "Tsunade",
+      "Mikoto",
+      "Kushina",
+      "Konan"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Kushina Uzumaki était la précédente jinchuriki de Kyubi."
+  },
+  {
+    "question": "Qui devient le quatrième Kazekage de Suna avant d'être tué par Orochimaru ?",
+    "reponse": "Rasa",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Rasa est le père de Gaara et utilisait la poussière d'or."
+  },
+  {
+    "question": "Quelle technique utilise Kabuto pour ressusciter les morts lors de la guerre ?",
+    "reponse": "edo tensei",
+    "alias": [
+      "reincarnation des ames",
+      "edotensei"
+    ],
+    "choix": [
+      "Edo Tensei",
+      "Reaper Death Seal",
+      "Kotoamatsukami",
+      "Kamui"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "L'Edo Tensei ramène l'âme de défunts dans des corps vivants sacrifiés."
+  },
+  {
+    "question": "Quel bijuu possède huit queues ?",
+    "reponse": "Gyuki",
+    "alias": [
+      "hachibi",
+      "taureau a huit queues"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Gyuki est le démon à huit queues lié à Killer Bee."
+  },
+  {
+    "question": "Qui est le fondateur du clan Senju rival de Madara Uchiwa ?",
+    "reponse": "Hashirama Senju",
+    "alias": [
+      "hashirama",
+      "premier hokage"
+    ],
+    "choix": [
+      "Tobirama Senju",
+      "Hashirama Senju",
+      "Hiruzen Sarutobi",
+      "Minato Namikaze"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Hashirama Senju est le premier Hokage et maître du style Mokuton."
+  },
+  {
+    "question": "Quel membre de l'Akatsuki manipule l'argile explosive ?",
+    "reponse": "Deidara",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Deidara façonne de l'argile explosive avec les bouches de ses mains."
+  },
+  {
+    "question": "Quel est le nom du serpent géant invoqué par Sasuke contre Deidara ?",
+    "reponse": "Manda",
+    "alias": [],
+    "choix": [
+      "Gamakichi",
+      "Katsuyu",
+      "Aoda",
+      "Manda"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Sasuke invoque Manda pour se protéger de l'explosion finale de Deidara."
+  },
+  {
+    "question": "Qui est l'alliée de Nagato surnommée l'Ange de Dieu à Ame ?",
+    "reponse": "Konan",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Konan combat à l'aide de feuilles de papier."
+  },
+  {
+    "question": "Quel est le nom de l'épée de Kisame Hoshigaki qui absorbe le chakra ?",
+    "reponse": "Samehada",
+    "alias": [
+      "peau de requin"
+    ],
+    "choix": [
+      "Kubikiribocho",
+      "Samehada",
+      "Nuibari",
+      "Kiba"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Samehada se nourrit du chakra de ses adversaires."
+  },
+  {
+    "question": "Quel est le nom du frère aîné de Sasuke Uchiwa ?",
+    "reponse": "Itachi",
+    "alias": [
+      "itachi uchiwa"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Itachi Uchiwa est le frère aîné de Sasuke."
+  },
+  {
+    "question": "Qui est le cinquième Hokage de Konoha ?",
+    "reponse": "Tsunade",
+    "alias": [
+      "tsunade senju"
+    ],
+    "choix": [
+      "Shizune",
+      "Tsunade",
+      "Mei Terumi",
+      "Kurotsuchi"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Tsunade accepte le titre de cinquième Hokage après la mort d'Hiruzen."
+  },
+  {
+    "question": "Quel est le nom du dojutsu d'Obito permettant de téléporter des objets ?",
+    "reponse": "Kamui",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Kamui est un pouvoir du Mangekyou Sharingan lié à une dimension."
+  },
+  {
+    "question": "Quel ninja de Konoha affronte Hidan pour venger Asuma ?",
+    "reponse": "Shikamaru",
+    "alias": [
+      "shikamaru nara"
+    ],
+    "choix": [
+      "Choji",
+      "Shino",
+      "Shikamaru",
+      "Kiba"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Shikamaru attire Hidan dans la forêt du clan Nara pour le vaincre."
+  },
+  {
+    "question": "Quel est le surnom du troisième Hokage ?",
+    "reponse": "Le Professeur",
+    "alias": [
+      "professeur",
+      "hiruzen"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Hiruzen Sarutobi était surnommé le Professeur pour sa maîtrise des jutsus."
+  },
+  {
+    "question": "Quel bijuu est scellé dans Gaara avant qu'il ne soit extrait par l'Akatsuki ?",
+    "reponse": "Shukaku",
+    "alias": [
+      "ichibi",
+      "tanuki a une queue"
+    ],
+    "choix": [
+      "Isobu",
+      "Shukaku",
+      "Son Goku",
+      "Kokuo"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Shukaku est le démon à une queue lié au sable de Gaara."
+  },
+  {
+    "question": "Quel membre de l'Akatsuki possède cinq cœurs grâce à ses fils ?",
+    "reponse": "Kakuzu",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Kakuzu prolonge sa vie en volant les cœurs de ses victimes."
+  },
+  {
+    "question": "Qui forme l'équipe Taka avec Sasuke Uchiwa ?",
+    "reponse": "Suigetsu, Karin et Jugo",
+    "alias": [
+      "suigetsu karin jugo"
+    ],
+    "choix": [
+      "Suigetsu, Karin et Jugo",
+      "Neji, Tenten et Lee",
+      "Kiba, Shino et Hinata",
+      "Choji, Ino et Shikamaru"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Sasuke réunit Suigetsu, Karin et Jugo pour traquer Itachi."
+  },
+  {
+    "question": "Quel est le nom du père de Naruto Uzumaki ?",
+    "reponse": "Minato Namikaze",
+    "alias": [
+      "minato",
+      "quatrieme hokage"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Minato Namikaze était l'Éclair Jaune de Konoha et quatrième Hokage."
+  },
+  {
+    "question": "Quelle est la technique signature de Minato Namikaze pour se téléporter ?",
+    "reponse": "L'Éclair Jaune",
+    "alias": [
+      "hiraishin",
+      "dieux de la foudre"
+    ],
+    "choix": [
+      "Rasenshuriken",
+      "L'Éclair Jaune",
+      "Chidori",
+      "Byakugou"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Minato utilise des sceaux de marquage pour se déplacer instantanément."
+  },
+  {
+    "question": "Quel est le nom du jutsu ultime de vent créé par Naruto avec le Rasengan ?",
+    "reponse": "Rasenshuriken",
+    "alias": [
+      "futon rasenshuriken"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Naruto ajoute sa nature de chakra du vent au Rasengan."
+  },
+  {
+    "question": "Qui est le deuxième Hokage, inventeur de l'Edo Tensei et du Multi-Clonage ?",
+    "reponse": "Tobirama Senju",
+    "alias": [
+      "tobirama"
+    ],
+    "choix": [
+      "Hashirama Senju",
+      "Tobirama Senju",
+      "Danzo Shimura",
+      "Hiruzen Sarutobi"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Tobirama Senju a créé de nombreux jutsus interdits ou avancés."
+  },
+  {
+    "question": "Quel dirigeant de la Racine convoite les Sharingan d'Itachi et de Sasuke ?",
+    "reponse": "Danzo Shimura",
+    "alias": [
+      "danzo"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Danzo greffe de nombreux Sharingan sur son bras droit."
+  },
+  {
+    "question": "Quel est le nom de l'ancêtre des ninjas et créateur du Ninshu ?",
+    "reponse": "Hagoromo Otsutsuki",
+    "alias": [
+      "ermite rikudo",
+      "rikudo sennin",
+      "hagoromo"
+    ],
+    "choix": [
+      "Hamura Otsutsuki",
+      "Indra Otsutsuki",
+      "Hagoromo Otsutsuki",
+      "Ashura Otsutsuki"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Hagoromo Otsutsuki est connu comme l'ermite des six chemins."
+  },
+  {
+    "question": "Qui apparaît à la fin de la guerre comme l'origine du chakra sur Terre ?",
+    "reponse": "Kaguya Otsutsuki",
+    "alias": [
+      "kaguya"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Kaguya Otsutsuki mange le fruit de l'Arbre Divin avant d'être scellée."
+  },
+  {
+    "question": "Quel est le prénom du shinigami qui accompagne Light Yagami ?",
+    "reponse": "Ryuk",
+    "alias": [],
+    "choix": [
+      "Rem",
+      "Ryuk",
+      "Gelus",
+      "Sidoh"
+    ],
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Ryuk laisse tomber son Death Note dans le monde humain par ennui."
+  },
+  {
+    "question": "Quel est le nom du célèbre détective qui enquête sur Kira ?",
+    "reponse": "L",
+    "alias": [
+      "l lawliet",
+      "lawliet"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "L affronte Light Yagami dans une guerre psychologique intense."
+  },
+  {
+    "question": "Quel est le surnom donné à Light Yagami par le public ?",
+    "reponse": "Kira",
+    "alias": [],
+    "choix": [
+      "Kira",
+      "Near",
+      "Mello",
+      "Higuchi"
+    ],
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Le public appelle Kira le justicier mystérieux qui élimine les criminels."
+  },
+  {
+    "question": "Quel objet permet à Light Yagami de tuer en écrivant un nom ?",
+    "reponse": "Death Note",
+    "alias": [
+      "le cahier de la mort",
+      "cahier de la mort"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Écrire le nom d'une personne avec son visage en tête provoque sa mort."
+  },
+  {
+    "question": "Quelle shinigami protège Misa Amane et donne sa vie pour elle ?",
+    "reponse": "Rem",
+    "alias": [],
+    "choix": [
+      "Ryuk",
+      "Rem",
+      "Sidoh",
+      "Armonia"
+    ],
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Rem meurt en forçant L à être tué pour sauver Misa."
+  },
+  {
+    "question": "Quels sont les deux successeurs potentiels de L à la Wammy's House ?",
+    "reponse": "Near et Mello",
+    "alias": [
+      "near mello"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Near et Mello sont formés pour prendre la relève de L."
+  },
+  {
+    "question": "Quel prénom utilise Light Yagami lorsqu'il travaille avec l'équipe d'enquête de L ?",
+    "reponse": "L",
+    "alias": [],
+    "choix": [
+      "Light",
+      "Kira",
+      "L",
+      "Lind"
+    ],
+    "categorie": "death note",
+    "difficulte": "difficile",
+    "explication": "Light agit en tant que deuxième L au sein de l'équipe d'enquête."
+  },
+  {
+    "question": "Quel est le prénom de la jeune idole qui possède un deuxième Death Note ?",
+    "reponse": "Misa",
+    "alias": [
+      "misa amane"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Misa Amane devient une alliée dévouée de Light."
+  },
+  {
+    "question": "Quel personnage dirige la police japonaise et est le père de Light ?",
+    "reponse": "Soichiro Yagami",
+    "alias": [
+      "soichiro",
+      "yagami"
+    ],
+    "choix": [
+      "Soichiro Yagami",
+      "Touta Matsuda",
+      "Kanzo Mogi",
+      "Shuichi Aizawa"
+    ],
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Soichiro Yagami mène l'enquête face à Kira malgré ses doutes."
+  },
+  {
+    "question": "Quelle condition est obligatoire pour que le Death Note fasse effet ?",
+    "reponse": "Connaître le visage",
+    "alias": [
+      "avoir le visage en tete",
+      "le visage"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Le nom seul ne suffit pas sans visualiser le visage de la cible."
+  },
+  {
+    "question": "Quel est le nom du titan d'attaque possédé par Eren Jäger ?",
+    "reponse": "Titan Assaillant",
+    "alias": [
+      "titan attaquant",
+      "shingeki no kyojin"
+    ],
+    "choix": [
+      "Titan Colossal",
+      "Titan Assaillant",
+      "Titan Cuirassé",
+      "Titan Féminin"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Eren hérite du Titan Assaillant et du Titan Originel de son père."
+  },
+  {
+    "question": "Qui est le soldat le plus redoutable du Bataillon d'exploration ?",
+    "reponse": "Livai Ackerman",
+    "alias": [
+      "livai",
+      "levi",
+      "levi ackerman"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Livai Ackerman est célèbre pour sa vitesse et sa maîtrise des lames."
+  },
+  {
+    "question": "Quel est le nom du mur le plus extérieur protégeant l'humanité au début ?",
+    "reponse": "Mur Maria",
+    "alias": [
+      "maria"
+    ],
+    "choix": [
+      "Mur Maria",
+      "Mur Rose",
+      "Mur Sina",
+      "Mur Shiganshina"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Le Mur Maria est brisé par le Titan Colossal au début de l'histoire."
+  },
+  {
+    "question": "Quel titan est initialement incarné par Bertholdt Hoover ?",
+    "reponse": "Titan Colossal",
+    "alias": [
+      "colossal"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Bertholdt Hoover détient le Titan Colossal avant qu'Armin n'en hérite."
+  },
+  {
+    "question": "Qui est le commandant du Bataillon d'exploration avant Hanji ?",
+    "reponse": "Erwin Smith",
+    "alias": [
+      "erwin"
+    ],
+    "choix": [
+      "Keith Shadis",
+      "Erwin Smith",
+      "Dot Pyxis",
+      "Zackley"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Erwin Smith mène de nombreuses expéditions hors des murs."
+  },
+  {
+    "question": "Quel est le nom de l'équipement permettant de se déplacer en trois dimensions ?",
+    "reponse": "Équipement tridimensionnel",
+    "alias": [
+      "tridimensionnel",
+      "3d",
+      "manoeuvre tridimensionnelle"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Cet équipement utilise des câbles et du gaz pour voler autour des titans."
+  },
+  {
+    "question": "Quel titan possède une peau dure semblable à une armure ?",
+    "reponse": "Titan Cuirassé",
+    "alias": [
+      "cuirasse",
+      "titan blinde"
+    ],
+    "choix": [
+      "Titan Bestial",
+      "Titan Mâchoire",
+      "Titan Cuirassé",
+      "Titan Charrette"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Reiner Braun possède les pouvoirs du Titan Cuirassé."
+  },
+  {
+    "question": "Quel est le nom du personnage qui aime manger et vient du village de Ragako ?",
+    "reponse": "Sasha Braus",
+    "alias": [
+      "sasha"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Sasha Braus est une excellente archère connue pour son appétit."
+  },
+  {
+    "question": "Qui est le demi-frère d'Eren qui détient le Titan Bestial ?",
+    "reponse": "Sieg Jäger",
+    "alias": [
+      "sieg",
+      "zeke",
+      "zeke yeager"
+    ],
+    "choix": [
+      "Falco Grice",
+      "Porco Galliard",
+      "Sieg Jäger",
+      "Grisha Jäger"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Sieg Jäger est le fils de Grisha et de Dina Fritz."
+  },
+  {
+    "question": "Quel est le nom de l'île où vivent les Eldiens des murs ?",
+    "reponse": "Paradis",
+    "alias": [
+      "ile de paradis",
+      "paradis island"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Les habitants des murs vivent sur l'île de Paradis."
+  },
+  {
+    "question": "Quel est le prénom du chasseur de démons qui porte des boucles d'oreilles hanafuda ?",
+    "reponse": "Tanjirô",
+    "alias": [
+      "tanjiro",
+      "tanjiro kamado"
+    ],
+    "choix": [
+      "Zenitsu",
+      "Inosuke",
+      "Tanjirô",
+      "Giyû"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Tanjirô Kamado combat les démons pour sauver sa sœur Nezuko."
+  },
+  {
+    "question": "Quel est le prénom de la sœur de Tanjirô transformée en démon ?",
+    "reponse": "Nezuko",
+    "alias": [
+      "nezuko kamado"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Nezuko conserve une part d'humanité et protège les humains."
+  },
+  {
+    "question": "Quel style de respiration utilise Tanjirô dès le début de l'histoire ?",
+    "reponse": "Respiration de l'Eau",
+    "alias": [
+      "souffle de l eau",
+      "respiration de l eau"
+    ],
+    "choix": [
+      "Respiration de la Flamme",
+      "Respiration de l'Eau",
+      "Respiration de la Foudre",
+      "Respiration de la Bête"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Tanjirô est formé par Sakonji Urokodaki au Souffle de l'Eau."
+  },
+  {
+    "question": "Quel est le nom du roi des démons et créateur de la plupart d'entre eux ?",
+    "reponse": "Muzan Kibutsuji",
+    "alias": [
+      "muzan",
+      "kibutsuji"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Muzan Kibutsuji est le premier démon et l'ennemi principal."
+  },
+  {
+    "question": "Quel pourfendeur de démons porte un masque de sanglier ?",
+    "reponse": "Inosuke Hashibira",
+    "alias": [
+      "inosuke"
+    ],
+    "choix": [
+      "Inosuke Hashibira",
+      "Zenitsu Agatsuma",
+      "Genya Shinazugawa",
+      "Kyôjurô Rengoku"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Inosuke combat avec deux lames dentelées et un masque de sanglier."
+  },
+  {
+    "question": "Quel pilier de la Flamme affronte Akaza dans le train de l'infini ?",
+    "reponse": "Kyôjurô Rengoku",
+    "alias": [
+      "rengoku",
+      "kyojuro rengoku"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Kyôjurô Rengoku protège les passagers du train face à la Lune Supérieure Trois."
+  },
+  {
+    "question": "Quel type de lame est spécialement forgé pour tuer les démons ?",
+    "reponse": "Lame du Soleil",
+    "alias": [
+      "nichirin",
+      "epee du soleil",
+      "sabre du soleil"
+    ],
+    "choix": [
+      "Lame du Soleil",
+      "Sabre de Brume",
+      "Katana d'Ombre",
+      "Lame de Roche"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Les lames du Soleil absorbent la lumière solaire pour trancher les démons."
+  },
+  {
+    "question": "Quel pourfendeur s'endort souvent pour libérer sa puissance de la Foudre ?",
+    "reponse": "Zenitsu Agatsuma",
+    "alias": [
+      "zenitsu"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Zenitsu maîtrise le premier mouvement du Souffle de la Foudre."
+  },
+  {
+    "question": "Qui est le pilier de l'Eau qui sauve Tanjirô et Nezuko au premier épisode ?",
+    "reponse": "Giyû Tomioka",
+    "alias": [
+      "giyu",
+      "giyu tomioka"
+    ],
+    "choix": [
+      "Shinobu Kochô",
+      "Giyû Tomioka",
+      "Tengen Uzui",
+      "Muichirô Tokitô"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Giyû Tomioka épargne Nezuko après avoir constaté son comportement."
+  },
+  {
+    "question": "Quel est le titre des douze démons les plus puissants au service de Muzan ?",
+    "reponse": "Lunes Démoniaques",
+    "alias": [
+      "douze lunes demoniaques",
+      "lunes demoniaques"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "moyen",
+    "explication": "Les Lunes Démoniaques se divisent en Lunes Supérieures et Inférieures."
+  },
+  {
+    "question": "Quel est le nom du roi des fléaux scellé dans le corps de Yuji Itadori ?",
+    "reponse": "Ryomen Sukuna",
+    "alias": [
+      "sukuna",
+      "ryomen sukuna"
+    ],
+    "choix": [
+      "Suguru Geto",
+      "Ryomen Sukuna",
+      "Jogo",
+      "Mahito"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Yuji devient le réceptacle de Sukuna après avoir avalé un de ses doigts."
+  },
+  {
+    "question": "Quel professeur réputé pour son Six Eyes enseigne à l'école d'exorcisme ?",
+    "reponse": "Satoru Gojo",
+    "alias": [
+      "gojo",
+      "satoru gojo"
+    ],
+    "choix": null,
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Satoru Gojo est considéré comme l'exorciste le plus puissant de son époque."
+  },
+  {
+    "question": "Quel est le nom de l'extension du territoire de Satoru Gojo ?",
+    "reponse": "Illusion Infinie",
+    "alias": [
+      "muryo kusho",
+      "infinite void"
+    ],
+    "choix": [
+      "Autel Démoniaque",
+      "Illusion Infinie",
+      "Cercueil de Fer",
+      "Jardin d'Ombre"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "moyen",
+    "explication": "Illusion Infinie sature le cerveau de la cible avec des informations infinies."
+  },
+  {
+    "question": "Quel élève utilise les techniques des dix ombres et des shikigamis ?",
+    "reponse": "Megumi Fushiguro",
+    "alias": [
+      "megumi",
+      "fushiguro"
+    ],
+    "choix": null,
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Megumi invoque des shikigamis comme les Chiens Divins à travers les ombres."
+  },
+  {
+    "question": "Quelle élève rejoint Yuji et Megumi dans la première année de Tokyo ?",
+    "reponse": "Nobara Kugisaki",
+    "alias": [
+      "nobara",
+      "kugisaki"
+    ],
+    "choix": [
+      "Maki Zenin",
+      "Nobara Kugisaki",
+      "Miwa Kasumi",
+      "Mai Zenin"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Nobara combat avec un marteau, des clous et une poupée de paille."
+  },
+  {
+    "question": "Quel élève de première année utilise la parole occulte comme technique ?",
+    "reponse": "Toge Inumaki",
+    "alias": [
+      "toge",
+      "inumaki"
+    ],
+    "choix": null,
+    "categorie": "jujutsu kaisen",
+    "difficulte": "moyen",
+    "explication": "Toge communique avec des ingrédients d'onigiri pour éviter d'ordonner des actions dangereuses."
+  },
+  {
+    "question": "Quel fléau spécial peut altérer l'âme par le toucher ?",
+    "reponse": "Mahito",
+    "alias": [],
+    "choix": [
+      "Jogo",
+      "Hanami",
+      "Dagon",
+      "Mahito"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "moyen",
+    "explication": "Mahito utilise Métamorphose Foudroyante pour modifier la forme des âmes."
+  },
+  {
+    "question": "Quel est le nom du lycéen qui devient un demi-goulee après une greffe ?",
+    "reponse": "Ken Kaneki",
+    "alias": [
+      "kaneki",
+      "ken kaneki"
+    ],
+    "choix": null,
+    "categorie": "tokyo ghoul",
+    "difficulte": "facile",
+    "explication": "Ken Kaneki reçoit les organes de Rize Kamishiro après un accident."
+  },
+  {
+    "question": "De quoi se nourrissent principalement les goules dans Tokyo Ghoul ?",
+    "reponse": "Chair humaine",
+    "alias": [
+      "chair humaine et cafe",
+      "humains",
+      "chair"
+    ],
+    "choix": [
+      "Sang animal",
+      "Chair humaine",
+      "Énergie spirituelle",
+      "Plantes"
+    ],
+    "categorie": "tokyo ghoul",
+    "difficulte": "facile",
+    "explication": "Les goules ne peuvent digérer que la chair humaine et le café."
+  },
+  {
+    "question": "Quel est le nom de l'organe prédateur propre aux goules ?",
+    "reponse": "Kagune",
+    "alias": [],
+    "choix": null,
+    "categorie": "tokyo ghoul",
+    "difficulte": "facile",
+    "explication": "Le kagune est composé de cellules Rc et prend différentes formes selon le type."
+  },
+  {
+    "question": "Quel café sert de refuge paisible aux goules pacifiques au début ?",
+    "reponse": "L'Antique",
+    "alias": [
+      "anteiku",
+      "antique"
+    ],
+    "choix": [
+      "L'Antique",
+      ":re",
+      "Helter Skelter",
+      "Gourmet Café"
+    ],
+    "categorie": "tokyo ghoul",
+    "difficulte": "moyen",
+    "explication": "L'Antique est dirigé par Yoshimura et aide les goules en difficulté."
+  },
+  {
+    "question": "Quel prénom porte la goule gloutonne dont les organes sont greffés à Kaneki ?",
+    "reponse": "Rize",
+    "alias": [
+      "rize kamishiro"
+    ],
+    "choix": null,
+    "categorie": "tokyo ghoul",
+    "difficulte": "moyen",
+    "explication": "Rize Kamishiro est surnommée la Gloutonne avant l'incident des poutres."
+  },
+  {
+    "question": "Quel est le nom du jeune garçon qui cherche son père Ging Freecss ?",
+    "reponse": "Gon Freecss",
+    "alias": [
+      "gon"
+    ],
+    "choix": [
+      "Gon Freecss",
+      "Killua Zoldik",
+      "Kurapika",
+      "Leolio"
+    ],
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "Gon devient Hunter pour retrouver son père Ging."
+  },
+  {
+    "question": "Quelle famille d'assassins renommés a formé Killua ?",
+    "reponse": "Zoldik",
+    "alias": [
+      "zoldyck",
+      "famille zoldik"
+    ],
+    "choix": null,
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "Killua est issu de la célèbre famille d'assassins Zoldik sur la montagne Kukuru."
+  },
+  {
+    "question": "Quel système de pouvoir repose sur la maîtrise de l'aura vitale ?",
+    "reponse": "Nen",
+    "alias": [
+      "le nen"
+    ],
+    "choix": [
+      "Haki",
+      "Nen",
+      "Reiatsu",
+      "Chakra"
+    ],
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "Le Nen permet de contrôler son aura à travers plusieurs catégories."
+  },
+  {
+    "question": "Quel clan aux yeux écarlates Kurapika cherche-t-il à venger ?",
+    "reponse": "Kuruta",
+    "alias": [
+      "clan kuruta"
+    ],
+    "choix": null,
+    "categorie": "hunter x hunter",
+    "difficulte": "moyen",
+    "explication": "La Brigade Fantôme a massacré le clan Kuruta pour ses yeux."
+  },
+  {
+    "question": "Quel membre de la Brigade Fantôme utilise des fils de Nen ?",
+    "reponse": "Machi",
+    "alias": [
+      "machi komacine"
+    ],
+    "choix": [
+      "Feitan",
+      "Phinks",
+      "Machi",
+      "Nobunaga"
+    ],
+    "categorie": "hunter x hunter",
+    "difficulte": "difficile",
+    "explication": "Machi crée des fils très résistants pour coudre ou combattre."
+  },
+  {
+    "question": "Quel est le nom du fruit du démon mangé par Monkey D. Luffy ?",
+    "reponse": "Gomu Gomu no Mi",
+    "alias": [
+      "gomu gomu",
+      "hito hito no mi nika"
+    ],
+    "choix": [
+      "Mera Mera no Mi",
+      "Gomu Gomu no Mi",
+      "Ope Ope no Mi",
+      "Suna Suna no Mi"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Luffy acquiert un corps élastique après avoir mangé le Gomu Gomu no Mi."
+  },
+  {
+    "question": "Quel est le rêve ultime de Monkey D. Luffy ?",
+    "reponse": "Roi des Pirates",
+    "alias": [
+      "devenir le roi des pirates",
+      "roi des pirates"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Luffy veut devenir le Roi des Pirates en trouvant le One Piece."
+  },
+  {
+    "question": "Quel membre de l'équipage utilise trois sabres au combat ?",
+    "reponse": "Roronoa Zoro",
+    "alias": [
+      "zoro"
+    ],
+    "choix": [
+      "Sanji",
+      "Roronoa Zoro",
+      "Brook",
+      "Franky"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Zoro pratique le style à trois sabres, dont un tenu dans la bouche."
+  },
+  {
+    "question": "Quel est le nom du bateau de l'équipage au chapeau de paille après Water Seven ?",
+    "reponse": "Thousand Sunny",
+    "alias": [
+      "sunny",
+      "le thousand sunny"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Franky construit le Thousand Sunny pour remplacer le Vogue Merry."
+  },
+  {
+    "question": "Quelle navigatrice rêve de dessiner la carte complète du monde ?",
+    "reponse": "Nami",
+    "alias": [],
+    "choix": [
+      "Robin",
+      "Vivi",
+      "Nami",
+      "Carrot"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Nami est la navigatrice de l'équipage et étudie la météo et la cartographie."
+  },
+  {
+    "question": "Quel est le prénom du cuisinier de l'équipage qui combat avec ses jambes ?",
+    "reponse": "Sanji",
+    "alias": [
+      "vinsmoke sanji"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Sanji protège ses mains de cuisinier et frappe avec une grande puissance."
+  },
+  {
+    "question": "Quel type de Haki permet d'anticiper les mouvements d'un adversaire ?",
+    "reponse": "Haki de l'Observation",
+    "alias": [
+      "observation",
+      "kenbunshoku haki"
+    ],
+    "choix": [
+      "Haki de l'Armement",
+      "Haki de l'Observation",
+      "Haki des Rois",
+      "Rokushiki"
+    ],
+    "categorie": "one piece",
+    "difficulte": "moyen",
+    "explication": "Le Haki de l'Observation développe la perception et l'anticipation."
+  },
+  {
+    "question": "Quel adolescent devient Shinigami remplaçant après avoir rencontré Rukia ?",
+    "reponse": "Ichigo Kurosaki",
+    "alias": [
+      "ichigo"
+    ],
+    "choix": null,
+    "categorie": "bleach",
+    "difficulte": "facile",
+    "explication": "Ichigo reçoit les pouvoirs de Shinigami de Rukia Kuchiki."
+  },
+  {
+    "question": "Quel est le nom du Zanpakuto d'Ichigo Kurosaki ?",
+    "reponse": "Zangetsu",
+    "alias": [],
+    "choix": [
+      "Senbonzakura",
+      "Zangetsu",
+      "Hyôrinmaru",
+      "Katen Kyôkotsu"
+    ],
+    "categorie": "bleach",
+    "difficulte": "facile",
+    "explication": "Zangetsu est l'épée spirituelle liée à l'âme d'Ichigo."
+  },
+  {
+    "question": "Quel capitaine de la cinquième division trahit la Soul Society ?",
+    "reponse": "Sôsuke Aizen",
+    "alias": [
+      "aizen",
+      "sosuke aizen"
+    ],
+    "choix": null,
+    "categorie": "bleach",
+    "difficulte": "facile",
+    "explication": "Aizen manipule la Soul Society grâce à son Zanpakuto Kyoka Suigetsu."
+  },
+  {
+    "question": "Quel capitaine de la dixième division maîtrise la glace avec Hyorinmaru ?",
+    "reponse": "Tôshirô Hitsugaya",
+    "alias": [
+      "hitsugaya",
+      "toshiro hitsugaya"
+    ],
+    "choix": [
+      "Byakuya Kuchiki",
+      "Kenpachi Zaraki",
+      "Tôshirô Hitsugaya",
+      "Shunsui Kyôraku"
+    ],
+    "categorie": "bleach",
+    "difficulte": "moyen",
+    "explication": "Tôshirô Hitsugaya est connu comme un prodige maniant la glace."
+  },
+  {
+    "question": "Quel est le prénom du rival d'Asta qui est né sans magie ?",
+    "reponse": "Yuno",
+    "alias": [
+      "yuno grinberryall"
+    ],
+    "choix": null,
+    "categorie": "black clover",
+    "difficulte": "facile",
+    "explication": "Yuno grandit avec Asta à l'orphelinat de Hage et possède un grimoire à quatre feuilles."
+  },
+  {
+    "question": "Quel type de magie particulière possède l'épée d'Asta ?",
+    "reponse": "Anti-Magie",
+    "alias": [
+      "anti magie",
+      "antimagie"
+    ],
+    "choix": [
+      "Magie du Vent",
+      "Anti-Magie",
+      "Magie des Ténèbres",
+      "Magie du Temps"
+    ],
+    "categorie": "black clover",
+    "difficulte": "facile",
+    "explication": "Asta annule les sorts magiques grâce à l'Anti-Magie."
+  },
+  {
+    "question": "Quel est le nom de la compagnie des Chevaliers-Mages que rejoint Asta ?",
+    "reponse": "Taureau Noir",
+    "alias": [
+      "les taureaux noirs",
+      "taureaux noirs"
+    ],
+    "choix": null,
+    "categorie": "black clover",
+    "difficulte": "facile",
+    "explication": "Yami Sukehiro invite Asta à rejoindre les Taureaux Noirs."
+  },
+  {
+    "question": "Quel est le nom du démon tronçonneuse qui fusionne avec Denji ?",
+    "reponse": "Pochita",
+    "alias": [],
+    "choix": [
+      "Pochita",
+      "Bucky",
+      "Beam",
+      "Angel"
+    ],
+    "categorie": "chainsaw man",
+    "difficulte": "facile",
+    "explication": "Pochita devient le cœur de Denji pour le transformer en Chainsaw Man."
+  },
+  {
+    "question": "Quelle chasseuse de démons supérieure manipule Denji au début de la série ?",
+    "reponse": "Makima",
+    "alias": [],
+    "choix": null,
+    "categorie": "chainsaw man",
+    "difficulte": "facile",
+    "explication": "Makima recrute Denji dans la sécurité publique et exerce un fort contrôle sur lui."
+  },
+  {
+    "question": "Quelle chasseuse de démons fiancée manipule le sang dans Chainsaw Man ?",
+    "reponse": "Power",
+    "alias": [],
+    "choix": [
+      "Himeno",
+      "Power",
+      "Kobeni",
+      "Reze"
+    ],
+    "categorie": "chainsaw man",
+    "difficulte": "facile",
+    "explication": "Power est une fiancée du sang qui forme un duo chaotique avec Denji."
+  },
+  {
+    "question": "Quel est le nom du pouvoir oculaire obtenu par Lelouch Lamperouge ?",
+    "reponse": "Geass",
+    "alias": [
+      "le geass"
+    ],
+    "choix": null,
+    "categorie": "code geass",
+    "difficulte": "facile",
+    "explication": "Le Geass de Lelouch lui permet d'imposer l'obéissance absolue par le regard."
+  },
+  {
+    "question": "Quelle sorcière immortelle accorde son Geass à Lelouch ?",
+    "reponse": "C.C.",
+    "alias": [
+      "cc",
+      "c2"
+    ],
+    "choix": [
+      "Kallen",
+      "C.C.",
+      "Euphemia",
+      "Nunnally"
+    ],
+    "categorie": "code geass",
+    "difficulte": "facile",
+    "explication": "C.C. passe un contrat avec Lelouch et l'accompagne dans sa rébellion."
+  },
+  {
+    "question": "Quel est le nom du robot piloté par Suzaku Kururugi ?",
+    "reponse": "Lancelot",
+    "alias": [
+      "le lancelot"
+    ],
+    "choix": null,
+    "categorie": "code geass",
+    "difficulte": "moyen",
+    "explication": "Suzaku pilote le Knightmare Frame Lancelot pour Britannia."
+  },
+  {
+    "question": "Quelle règle fondamentale interdit de créer des humains par alchimie ?",
+    "reponse": "Transmutation humaine",
+    "alias": [
+      "la transmutation humaine"
+    ],
+    "choix": [
+      "Échange équivalent",
+      "Transmutation humaine",
+      "Alkahestrie",
+      "Cercle de sang"
+    ],
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "facile",
+    "explication": "Tenter de ressusciter un être humain est le tabou absolu de l'alchimie."
+  },
+  {
+    "question": "Quel objet légendaire permet d'ignorer la loi de l'échange équivalent ?",
+    "reponse": "Pierre philosophale",
+    "alias": [
+      "la pierre philosophale"
+    ],
+    "choix": null,
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "facile",
+    "explication": "La pierre philosophale amplifie considérablement les transmutations alchimiques."
+  },
+  {
+    "question": "Quel alchimiste d'État maîtrise l'alchimie de flamme avec des gants spéciaux ?",
+    "reponse": "Roy Mustang",
+    "alias": [
+      "mustang",
+      "colonel mustang"
+    ],
+    "choix": [
+      "Alex Louis Armstrong",
+      "Roy Mustang",
+      "Scar",
+      "Sol Kimblee"
+    ],
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "facile",
+    "explication": "Roy Mustang produit des étincelles et contrôle les flammes avec ses gants."
+  },
+  {
+    "question": "Quel est le nom du chirurgien qui sauve Johan Liebert et enquête sur lui ?",
+    "reponse": "Kenzo Tenma",
+    "alias": [
+      "tenma",
+      "docteur tenma"
+    ],
+    "choix": null,
+    "categorie": "monster",
+    "difficulte": "facile",
+    "explication": "Kenzo Tenma cherche à réparer les conséquences d'avoir opéré Johan."
+  },
+  {
+    "question": "Quel est le surnom du manipulateur redoutable traqué dans Monster ?",
+    "reponse": "Le Monstre",
+    "alias": [
+      "johan",
+      "johan liebert"
+    ],
+    "choix": [
+      "Wolfgang Grimmer",
+      "Le Monstre",
+      "Heinrich Lunge",
+      "Dieter"
+    ],
+    "categorie": "monster",
+    "difficulte": "moyen",
+    "explication": "Johan Liebert est perçu comme un monstre insaisissable à travers l'Europe."
+  },
+  {
+    "question": "Quel appareil permet d'envoyer de courts messages dans le passé dans Steins;Gate ?",
+    "reponse": "PhoneWave",
+    "alias": [
+      "microondes telephone",
+      "phone wave"
+    ],
+    "choix": null,
+    "categorie": "steins gate",
+    "difficulte": "moyen",
+    "explication": "Le PhoneWave modifié par Okabe et Kurisu envoie des D-Mails dans le passé."
+  },
+  {
+    "question": "Quel est le nom du scientifique excentrique qui fonde le laboratoire dans Steins;Gate ?",
+    "reponse": "Rintaro Okabe",
+    "alias": [
+      "okabe",
+      "hououin kyouma"
+    ],
+    "choix": [
+      "Rintaro Okabe",
+      "Itaru Hashida",
+      "Kurisu Makise",
+      "Mayuri Shiina"
+    ],
+    "categorie": "steins gate",
+    "difficulte": "facile",
+    "explication": "Rintaro Okabe s'autoproclame savant fou sous le nom de Hououin Kyouma."
+  },
+  {
+    "question": "Quel est le nom du parasite qui prend place dans la main droite de Shinichi ?",
+    "reponse": "Migi",
+    "alias": [],
+    "choix": null,
+    "categorie": "parasyte",
+    "difficulte": "facile",
+    "explication": "Migi ne parvient pas à atteindre le cerveau de Shinichi et cohabite avec lui."
+  },
+  {
+    "question": "Quel est le prénom du jeune guerrier islandais qui cherche la Terre promise ?",
+    "reponse": "Thorfinn",
+    "alias": [
+      "thorfinn karlsefni"
+    ],
+    "choix": [
+      "Askeladd",
+      "Thorfinn",
+      "Canute",
+      "Thorkell"
+    ],
+    "categorie": "vinland saga",
+    "difficulte": "facile",
+    "explication": "Thorfinn grandit parmi les Vikings avant de rechercher une terre sans guerre."
+  },
+  {
+    "question": "Quel système évalue la menace criminelle des citoyens dans Psycho-Pass ?",
+    "reponse": "Système Sibyl",
+    "alias": [
+      "sibyl",
+      "le systeme sibyl"
+    ],
+    "choix": null,
+    "categorie": "psycho pass",
+    "difficulte": "facile",
+    "explication": "Le Système Sibyl mesure le coefficient de criminalité de chaque individu."
+  },
+  {
+    "question": "Quel pouvoir permet à Satoru Fujinuma de revivre quelques minutes avant un drame ?",
+    "reponse": "Reprise",
+    "alias": [
+      "revival",
+      "la reprise"
+    ],
+    "choix": [
+      "Reprise",
+      "Saut temporel",
+      "Vision passée",
+      "Boucle"
+    ],
+    "categorie": "erased",
+    "difficulte": "facile",
+    "explication": "La Reprise renvoie Satoru juste avant un événement dangereux."
+  },
+  {
+    "question": "Dans quelle classe débute Kiyotaka Ayanokoji au lycée Koudo Ikusei ?",
+    "reponse": "Classe D",
+    "alias": [
+      "la classe d"
+    ],
+    "choix": null,
+    "categorie": "classroom of the elite",
+    "difficulte": "facile",
+    "explication": "Les élèves jugés problématiques ou marginaux sont placés en Classe D."
+  },
+  {
+    "question": "Quel est le nom du démon à sept queues lié à Fuu ?",
+    "reponse": "Chomei",
+    "alias": [
+      "nanabi",
+      "scarabee a sept queues"
+    ],
+    "choix": [
+      "Chomei",
+      "Saiken",
+      "Kokuo",
+      "Matatabi"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Chomei est le démon à sept queues, seul bijuu hors des cinq grandes nations."
+  },
+  {
+    "question": "Quel est le nom du démon à six queues lié à Utakata ?",
+    "reponse": "Saiken",
+    "alias": [
+      "rokubi",
+      "limace a six queues"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Saiken est le démon à six queues qui produit des substances corrosives."
+  },
+  {
+    "question": "Quel est le nom du démon à cinq queues lié à Han ?",
+    "reponse": "Kokuo",
+    "alias": [
+      "gobi"
+    ],
+    "choix": [
+      "Kokuo",
+      "Isobu",
+      "Son Goku",
+      "Shukaku"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Kokuo combine l'apparence d'un cheval et d'un dauphin."
+  },
+  {
+    "question": "Quel est le nom du démon à trois queues avant d'être capturé par Deidara ?",
+    "reponse": "Isobu",
+    "alias": [
+      "sanbi",
+      "tortue a trois queues"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Isobu est une tortue géante à trois queues."
+  },
+  {
+    "question": "Quel est le prénom de la jeune fille du clan Uchiwa qu'Obito aimait ?",
+    "reponse": "Rin",
+    "alias": [
+      "rin nohara"
+    ],
+    "choix": [
+      "Sakura",
+      "Ino",
+      "Rin",
+      "TenTen"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "La mort de Rin bouleverse profondément Obito Uchiwa."
+  },
+  {
+    "question": "Quel est le nom de la technique de sceau utilisée par Minato pour sceller Kurama ?",
+    "reponse": "Sceau des Huit Trigrammes",
+    "alias": [
+      "huit trigrammes"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Minato utilise le Sceau des Huit Trigrammes pour sceller une partie de Kurama en Naruto."
+  },
+  {
+    "question": "Quel personnage de Suna est le frère aîné de Gaara ?",
+    "reponse": "Kankuro",
+    "alias": [],
+    "choix": [
+      "Temari",
+      "Kankuro",
+      "Baki",
+      "Chiyo"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Kankuro utilise des marionnettes pour combattre."
+  },
+  {
+    "question": "Quel personnage de Suna manie un grand éventail de vent ?",
+    "reponse": "Temari",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Temari est la sœur aînée de Gaara et de Kankuro."
+  },
+  {
+    "question": "Quelle vieille marionnettiste de Suna aide Sakura à vaincre Sasori ?",
+    "reponse": "Chiyo",
+    "alias": [
+      "vieille chiyo",
+      "mamie chiyo"
+    ],
+    "choix": [
+      "Chiyo",
+      "Tsunade",
+      "Mei",
+      "Samui"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Chiyo connaît les secrets des marionnettes de Sasori."
+  },
+  {
+    "question": "Quel est le nom du repaire principal d'Orochimaru où Sasuke s'entraîne ?",
+    "reponse": "Oto",
+    "alias": [
+      "village cache du son",
+      "otogakure"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Sasuke rejoint Orochimaru au village du Son pour gagner en puissance."
+  },
+  {
+    "question": "Quel est le nom du membre de l'Akatsuki qui observe souvent les combats en silence ?",
+    "reponse": "Zetsu",
+    "alias": [
+      "zetsu noir",
+      "zetsu blanc"
+    ],
+    "choix": [
+      "Zetsu",
+      "Kisame",
+      "Hidan",
+      "Deidara"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Zetsu sert d'espion et d'éclaireur pour l'Akatsuki."
+  },
+  {
+    "question": "Quel est le nom du genjutsu le plus puissant d'Itachi qui manipule la perception du temps ?",
+    "reponse": "Tsukuyomi",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Tsukuyomi soumet la cible à une illusion contrôlée par Itachi."
+  },
+  {
+    "question": "Quel ninja de Konoha utilise l'ouverture des huit portes célestes ?",
+    "reponse": "Might Guy",
+    "alias": [
+      "gai",
+      "maitre gai",
+      "guy"
+    ],
+    "choix": [
+      "Kakashi Hatake",
+      "Might Guy",
+      "Rock Lee",
+      "Yamato"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Might Guy affronte Madara en ouvrant les huit portes."
+  },
+  {
+    "question": "Quel ancien membre de l'ANBU possède la maîtrise du chakra du bois ?",
+    "reponse": "Yamato",
+    "alias": [
+      "tenzo"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Yamato est chargé de surveiller et contenir le chakra de Kyubi chez Naruto."
+  },
+  {
+    "question": "Quel est le prénom de la jeune fille du clan Hyuga qui admire Naruto ?",
+    "reponse": "Hinata",
+    "alias": [
+      "hinata hyuga"
+    ],
+    "choix": [
+      "Sakura",
+      "Ino",
+      "Hinata",
+      "Karin"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Hinata soutient constamment Naruto et protège sa vie face à Pain."
+  },
+  {
+    "question": "Quel dojutsu permet aux membres du clan Hyuga de voir à 360 degrés ?",
+    "reponse": "Byakugan",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Le Byakugan révèle le système circulatoire du chakra."
+  },
+  {
+    "question": "Quel est le nom du cinquième Raikage de Kumo ?",
+    "reponse": "A",
+    "alias": [
+      "ae",
+      "le raikage"
+    ],
+    "choix": [
+      "A",
+      "Onoki",
+      "Mei",
+      "Gaara"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Le quatrième Raikage A dirige Kumo et est le frère adoptif de Killer Bee."
+  },
+  {
+    "question": "Quel est le nom du troisième Tsuchikage d'Iwa qui utilise la poussière ?",
+    "reponse": "Onoki",
+    "alias": [
+      "oonoki"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Onoki est le vieux Tsuchikage capable de manipuler la gravité et la poussière."
+  },
+  {
+    "question": "Quelle est la cinquième Mizukage de Kiri qui maîtrise deux natures combinées ?",
+    "reponse": "Mei Terumi",
+    "alias": [
+      "mei"
+    ],
+    "choix": [
+      "Mei Terumi",
+      "Tsunade",
+      "Konan",
+      "Samui"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Mei Terumi manie notamment la lave et la brume acide."
+  },
+  {
+    "question": "Quel est le nom du démon à deux queues lié à Yugito Nii ?",
+    "reponse": "Matatabi",
+    "alias": [
+      "nibi",
+      "chat de feu"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Matatabi est un démon félin enveloppé de flammes bleues."
+  },
+  {
+    "question": "Quel est le nom du démon à quatre queues lié à Roshi ?",
+    "reponse": "Son Goku",
+    "alias": [
+      "yonbi"
+    ],
+    "choix": [
+      "Son Goku",
+      "Kurama",
+      "Shukaku",
+      "Gyuki"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Son Goku est un singe géant lié à la lave."
+  },
+  {
+    "question": "Quel est le nom de l'organisation secrète fondée par Madara et Obito ?",
+    "reponse": "Akatsuki",
+    "alias": [
+      "l akatsuki"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "L'Akatsuki cherche à réunir tous les démons à queues."
+  },
+  {
+    "question": "Quel jutsu défensif en forme de géant d'énergie apparaît avec le Mangekyou Sharingan ?",
+    "reponse": "Susanoo",
+    "alias": [
+      "susano"
+    ],
+    "choix": [
+      "Amaterasu",
+      "Susanoo",
+      "Izanagi",
+      "Chibaku Tensei"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Susanoo forme une armure et une entité spirituelle autour de l'utilisateur."
+  },
+  {
+    "question": "Quel est le nom de la technique permettant d'attirer les débris pour créer une lune ?",
+    "reponse": "Chibaku Tensei",
+    "alias": [
+      "astre divin"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Chibaku Tensei génère une sphère gravitationnelle qui attire la matière."
+  },
+  {
+    "question": "Quel élève de l'équipe Gai utilise uniquement le Taijutsu et des poids ?",
+    "reponse": "Rock Lee",
+    "alias": [
+      "lee"
+    ],
+    "choix": [
+      "Neji Hyuga",
+      "Rock Lee",
+      "Tenten",
+      "Shino Aburame"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Rock Lee compense l'absence de ninjutsu par un entraînement physique intense."
+  },
+  {
+    "question": "Quel membre du clan Nara possède un QI supérieur à 200 ?",
+    "reponse": "Shikamaru Nara",
+    "alias": [
+      "shikamaru"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Shikamaru excelle dans la stratégie et les tactiques de combat."
+  },
+  {
+    "question": "Quel membre de l'Akatsuki dit souvent que tout est de l'art ?",
+    "reponse": "Deidara",
+    "alias": [],
+    "choix": [
+      "Sasori",
+      "Deidara",
+      "Hidan",
+      "Kakuzu"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Deidara considère ses explosions éphémères comme de véritables œuvres d'art."
+  },
+  {
+    "question": "Quel est le prénom du jeune garçon d'Ame qui était l'ami d'enfance de Nagato et Konan ?",
+    "reponse": "Yahiko",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Yahiko avait fondé la première version de l'Akatsuki pour la paix."
+  },
+  {
+    "question": "Quel est le nom du shinigami de Misa Amane avant qu'elle n'obtienne Rem ?",
+    "reponse": "Gelus",
+    "alias": [],
+    "choix": [
+      "Ryuk",
+      "Gelus",
+      "Sidoh",
+      "Midora"
+    ],
+    "categorie": "death note",
+    "difficulte": "difficile",
+    "explication": "Gelus meurt en sauvant Misa d'un agresseur, prolongeant sa vie."
+  },
+  {
+    "question": "Quel est le prénom du policier enquêteur enthousiaste et loyal envers L ?",
+    "reponse": "Matsuda",
+    "alias": [
+      "touta matsuda"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Matsuda joue un rôle important dans l'équipe d'enquête jusqu'à la fin."
+  },
+  {
+    "question": "Quel est le prénom du jeune garçon aux cheveux blancs qui mène la SPK ?",
+    "reponse": "Near",
+    "alias": [
+      "nate river"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Near dirige la Special Provision for Kira pour démasquer Light."
+  },
+  {
+    "question": "Quel est le nom du détective qui affronte Kira à la télévision au début ?",
+    "reponse": "Lind L. Tailor",
+    "alias": [
+      "lind tailor"
+    ],
+    "choix": [
+      "Lind L. Tailor",
+      "Raye Penber",
+      "Naomi Misora",
+      "Teru Mikami"
+    ],
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Ce leurre télévisé permet à L de localiser Kira dans la région du Kanto."
+  },
+  {
+    "question": "Quel procureur fanatique agit comme exécuteur pour Kira dans la seconde partie ?",
+    "reponse": "Teru Mikami",
+    "alias": [
+      "mikami"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Teru Mikami écrit les noms des cibles désignées par Light."
+  },
+  {
+    "question": "Quel est le prénom de la sœur d'Eren Jäger ?",
+    "reponse": "Mikasa",
+    "alias": [
+      "mikasa ackerman"
+    ],
+    "choix": [
+      "Historia",
+      "Mikasa",
+      "Ymir",
+      "Pieck"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Mikasa Ackerman protège Eren avec une force et une adresse exceptionnelles."
+  },
+  {
+    "question": "Quel est le prénom du meilleur ami stratège d'Eren et de Mikasa ?",
+    "reponse": "Armin",
+    "alias": [
+      "armin arlert"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Armin Arlert se distingue par son intelligence tactique et hérite ensuite du Titan Colossal."
+  },
+  {
+    "question": "Quel est le prénom de la véritable héritière du trône des murs devenue reine ?",
+    "reponse": "Historia",
+    "alias": [
+      "historia reiss",
+      "christa"
+    ],
+    "choix": [
+      "Historia",
+      "Annie",
+      "Ymir",
+      "Gabi"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Historia Reiss devient reine des murs après le renversement du gouvernement."
+  },
+  {
+    "question": "Quel est le nom du district où Eren vivait lorsque le Mur Maria a cédé ?",
+    "reponse": "Shiganshina",
+    "alias": [
+      "district de shiganshina"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Shiganshina est le district méridional du Mur Maria."
+  },
+  {
+    "question": "Quelle jeune guerrière mahr possède les pouvoirs du Titan Féminin ?",
+    "reponse": "Annie Leonhart",
+    "alias": [
+      "annie"
+    ],
+    "choix": [
+      "Pieck Finger",
+      "Annie Leonhart",
+      "Gabi Braun",
+      "Ymir"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Annie Leonhart combat au corps à corps avec le Titan Féminin."
+  },
+  {
+    "question": "Quel est le nom du pilier de l'Insecte qui utilise du poison contre les démons ?",
+    "reponse": "Shinobu Kochô",
+    "alias": [
+      "shinobu",
+      "shinobu kocho"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Shinobu Kochô compense son manque de force physique par des poisons à base de glycine."
+  },
+  {
+    "question": "Quel est le nom du pilier du Son qui manie deux grands couperets ?",
+    "reponse": "Tengen Uzui",
+    "alias": [
+      "tengen",
+      "uzui"
+    ],
+    "choix": [
+      "Sanemi Shinazugawa",
+      "Tengen Uzui",
+      "Gyômei Himejima",
+      "Obanai Iguro"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Tengen Uzui accompagne Tanjirô, Zenitsu et Inosuke au quartier des plaisirs."
+  },
+  {
+    "question": "Quel est le nom du pilier de la Brume qui est un descendant de Kokushibo ?",
+    "reponse": "Muichirô Tokitô",
+    "alias": [
+      "muichiro",
+      "tokito"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "moyen",
+    "explication": "Muichirô Tokitô devient pilier très jeune grâce à son talent naturel."
+  },
+  {
+    "question": "Quel est le nom du maître de Tanjirô qui porte un masque de tengu ?",
+    "reponse": "Sakonji Urokodaki",
+    "alias": [
+      "urokodaki"
+    ],
+    "choix": [
+      "Sakonji Urokodaki",
+      "Jigorô Kuwajima",
+      "Shinjurô Rengoku",
+      "Gyômei Himejima"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "moyen",
+    "explication": "Sakonji Urokodaki entraîne Tanjirô au mont Sagiri."
+  },
+  {
+    "question": "Quel est le nom du fléau volcanique qui affronte Satoru Gojo au début ?",
+    "reponse": "Jogo",
+    "alias": [],
+    "choix": null,
+    "categorie": "jujutsu kaisen",
+    "difficulte": "moyen",
+    "explication": "Jogo maîtrise le feu et la lave parmi les fléaux de classe spéciale."
+  },
+  {
+    "question": "Quel exorciste de classe spéciale utilise un ruban et une arme maudite ?",
+    "reponse": "Yuta Okkotsu",
+    "alias": [
+      "yuta"
+    ],
+    "choix": [
+      "Yuta Okkotsu",
+      "Kento Nanami",
+      "Aoi Todo",
+      "Kinji Hakari"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Yuta Okkotsu est au centre du film Jujutsu Kaisen 0 et de la suite."
+  },
+  {
+    "question": "Quel exorciste de grade 1 porte un costume et utilise la technique du 7:3 ?",
+    "reponse": "Kento Nanami",
+    "alias": [
+      "nanami"
+    ],
+    "choix": null,
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Kento Nanami crée des points faibles à la proportion sept sur trois."
+  },
+  {
+    "question": "Quel élève de Kyoto demande souvent à ses adversaires quel type de femme ils aiment ?",
+    "reponse": "Aoi Todo",
+    "alias": [
+      "todo"
+    ],
+    "choix": [
+      "Aoi Todo",
+      "Noritoshi Kamo",
+      "Mechamaru",
+      "Kasumi Miwa"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "moyen",
+    "explication": "Aoi Todo utilise Boogie Woogie pour échanger la place de cibles avec un claquement."
+  },
+  {
+    "question": "Quel inspecteur du CCG devient un allié important face aux goules ?",
+    "reponse": "Kotaro Amon",
+    "alias": [
+      "amon"
+    ],
+    "choix": null,
+    "categorie": "tokyo ghoul",
+    "difficulte": "moyen",
+    "explication": "Kotaro Amon évolue au fil de la série en affrontant et côtoyant Kaneki."
+  },
+  {
+    "question": "Quel est le surnom de la goule gourmet qui s'intéresse à Kaneki ?",
+    "reponse": "Shuu Tsukiyama",
+    "alias": [
+      "tsukiyama",
+      "le gourmet"
+    ],
+    "choix": [
+      "Shuu Tsukiyama",
+      "Renji Yomo",
+      "Uta",
+      "Ayato Kirishima"
+    ],
+    "categorie": "tokyo ghoul",
+    "difficulte": "moyen",
+    "explication": "Shuu Tsukiyama est obsédé par les saveurs rares et le parfum de Kaneki."
+  },
+  {
+    "question": "Quel est le prénom du jeune homme qui accompagne Gon et Killua et veut devenir médecin ?",
+    "reponse": "Leolio",
+    "alias": [
+      "leorio",
+      "leorio paladiknight"
+    ],
+    "choix": null,
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "Leolio souhaite devenir médecin pour aider ceux qui manquent de moyens."
+  },
+  {
+    "question": "Quel magicien ambigu au visage peint suit Gon lors de l'examen des Hunters ?",
+    "reponse": "Hisoka",
+    "alias": [
+      "hisoka morow"
+    ],
+    "choix": [
+      "Hisoka",
+      "Illumi",
+      "Chrollo",
+      "Kite"
+    ],
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "Hisoka recherche des adversaires puissants et utilise la Texture Trompeuse et la Bungee Gum."
+  },
+  {
+    "question": "Quel est le nom du chef de la Brigade Fantôme ?",
+    "reponse": "Chrollo Lucilfer",
+    "alias": [
+      "chrollo",
+      "kuroro"
+    ],
+    "choix": null,
+    "categorie": "hunter x hunter",
+    "difficulte": "moyen",
+    "explication": "Chrollo Lucilfer dirige l'Araignée et peut voler les capacités de Nen d'autrui."
+  },
+  {
+    "question": "Quel est le nom du médecin renne de l'équipage de Luffy ?",
+    "reponse": "Tony Tony Chopper",
+    "alias": [
+      "chopper"
+    ],
+    "choix": [
+      "Tony Tony Chopper",
+      "Nico Robin",
+      "Usopp",
+      "Jinbe"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Chopper a mangé le Hito Hito no Mi et rêve de guérir toutes les maladies."
+  },
+  {
+    "question": "Quel membre de l'équipage peut lire les ponéglyphes grâce à son savoir historique ?",
+    "reponse": "Nico Robin",
+    "alias": [
+      "robin"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Nico Robin est archéologue et cherche la véritable histoire du Siècle Oublié."
+  },
+  {
+    "question": "Quel sniper de l'équipage rêve de devenir un brave guerrier des mers ?",
+    "reponse": "Usopp",
+    "alias": [
+      "pipo"
+    ],
+    "choix": [
+      "Usopp",
+      "Franky",
+      "Brook",
+      "Law"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Usopp est le tireur d'élite de l'équipage au chapeau de paille."
+  },
+  {
+    "question": "Quel musicien squelette de l'équipage a mangé le Yomi Yomi no Mi ?",
+    "reponse": "Brook",
+    "alias": [
+      "soul king"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Brook est revenu à la vie sous forme de squelette et joue du violon."
+  },
+  {
+    "question": "Quel est le prénom de la jeune fille que Rukia accompagne dans le monde humain ?",
+    "reponse": "Orihime Inoue",
+    "alias": [
+      "orihime",
+      "inoue"
+    ],
+    "choix": [
+      "Orihime Inoue",
+      "Rangiku Matsumoto",
+      "Yoruichi Shihôin",
+      "Nelliel"
+    ],
+    "categorie": "bleach",
+    "difficulte": "facile",
+    "explication": "Orihime Inoue possède des pouvoirs liés aux esprits de ses épingles à cheveux."
+  },
+  {
+    "question": "Quel ancien capitaine de division est aussi un maître du Shunpo et du combat à mains nues ?",
+    "reponse": "Yoruichi Shihôin",
+    "alias": [
+      "yoruichi"
+    ],
+    "choix": null,
+    "categorie": "bleach",
+    "difficulte": "moyen",
+    "explication": "Yoruichi Shihôin prend souvent l'apparence d'un chat noir."
+  },
+  {
+    "question": "Quel est le titre suprême de mage que visent Asta et Yuno dans le royaume de Clover ?",
+    "reponse": "Empereur-Mage",
+    "alias": [
+      "empereur mage"
+    ],
+    "choix": [
+      "Roi Sorcier",
+      "Empereur-Mage",
+      "Grand Magus",
+      "Capitaine Suprême"
+    ],
+    "categorie": "black clover",
+    "difficulte": "facile",
+    "explication": "L'Empereur-Mage est le plus haut rang des Chevaliers-Mages du royaume de Clover."
+  },
+  {
+    "question": "Quel capitaine des Taureaux Noirs utilise la magie des Ténèbres ?",
+    "reponse": "Yami Sukehiro",
+    "alias": [
+      "yami"
+    ],
+    "choix": null,
+    "categorie": "black clover",
+    "difficulte": "facile",
+    "explication": "Yami Sukehiro commande les Taureaux Noirs avec son katana et sa magie des Ténèbres."
+  },
+  {
+    "question": "Quel chasseur de démons de la sécurité publique devient l'ami proche de Denji et Power ?",
+    "reponse": "Aki Hayakawa",
+    "alias": [
+      "aki"
+    ],
+    "choix": [
+      "Aki Hayakawa",
+      "Kishibe",
+      "Yoshida",
+      "Fami"
+    ],
+    "categorie": "chainsaw man",
+    "difficulte": "facile",
+    "explication": "Aki Hayakawa passe des contrats avec des démons comme le démon Renard et le démon Futur."
+  },
+  {
+    "question": "Quel est le nom de la petite sœur aveugle de Lelouch qu'il veut protéger ?",
+    "reponse": "Nunnally",
+    "alias": [
+      "nunnally lamperouge"
+    ],
+    "choix": null,
+    "categorie": "code geass",
+    "difficulte": "facile",
+    "explication": "Nunnally est la raison principale pour laquelle Lelouch veut changer le monde."
+  },
+  {
+    "question": "Quel est le nom du frère cadet d'Edward Elric dont l'âme est liée à une armure ?",
+    "reponse": "Alphonse Elric",
+    "alias": [
+      "alphonse",
+      "al"
+    ],
+    "choix": [
+      "Alphonse Elric",
+      "Edward Elric",
+      "Ling Yao",
+      "Maes Hughes"
+    ],
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "facile",
+    "explication": "L'âme d'Alphonse est fixée à une grande armure métallique."
+  },
+  {
+    "question": "Quel est le nom du prince de Xing qui cherche la pierre philosophale ?",
+    "reponse": "Ling Yao",
+    "alias": [
+      "ling"
+    ],
+    "choix": null,
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "moyen",
+    "explication": "Ling Yao voyage vers Amestris accompagné de Lan Fan et Fu."
+  },
+  {
+    "question": "Quel est le prénom de la sœur jumelle de Johan Liebert ?",
+    "reponse": "Nina Fortner",
+    "alias": [
+      "nina",
+      "anna liebert"
+    ],
+    "choix": [
+      "Nina Fortner",
+      "Eva Heinemann",
+      "Lotte Frank",
+      "Inge"
+    ],
+    "categorie": "monster",
+    "difficulte": "moyen",
+    "explication": "Nina Fortner partage un passé sombre avec Johan depuis l'enfance."
+  },
+  {
+    "question": "Quel est le nom de la jeune fille qui travaille au Maid Cafe et est proche d'Okabe ?",
+    "reponse": "Mayuri Shiina",
+    "alias": [
+      "mayuri",
+      "mayushii"
+    ],
+    "choix": null,
+    "categorie": "steins gate",
+    "difficulte": "facile",
+    "explication": "Mayuri Shiina est l'amie d'enfance d'Okabe."
+  },
+  {
+    "question": "Quel est le prénom du jeune lycéen dont la main droite est habitée par Migi ?",
+    "reponse": "Shinichi Izumi",
+    "alias": [
+      "shinichi"
+    ],
+    "choix": [
+      "Shinichi Izumi",
+      "Hideo Shimada",
+      "Takeshi Hirokawa",
+      "Reiko Tamura"
+    ],
+    "categorie": "parasyte",
+    "difficulte": "facile",
+    "explication": "Shinichi Izumi doit apprendre à vivre avec Migi face aux autres parasites."
+  },
+  {
+    "question": "Quel est le nom du chef viking charismatique qui recueille Thorfinn enfant ?",
+    "reponse": "Askeladd",
+    "alias": [
+      "lucius artorius castus"
+    ],
+    "choix": null,
+    "categorie": "vinland saga",
+    "difficulte": "facile",
+    "explication": "Askeladd dirige la bande où Thorfinn grandit et s'entraîne."
+  },
+  {
+    "question": "Quelle est l'arme utilisée par les inspecteurs pour juger le taux de criminalité ?",
+    "reponse": "Dominator",
+    "alias": [
+      "le dominator"
+    ],
+    "choix": [
+      "Dominator",
+      "Psycho-Gun",
+      "Sibyl-Wand",
+      "Scanner"
+    ],
+    "categorie": "psycho pass",
+    "difficulte": "facile",
+    "explication": "Le Dominator s'adapte au Psycho-Pass de la cible pour paralyser ou éliminer."
+  },
+  {
+    "question": "Quel est le prénom de la camarade d'école de Satoru qu'il tente de sauver dans le passé ?",
+    "reponse": "Kayo Hinazuki",
+    "alias": [
+      "kayo"
+    ],
+    "choix": null,
+    "categorie": "erased",
+    "difficulte": "facile",
+    "explication": "Satoru retourne en 1988 pour protéger Kayo Hinazuki d'un enlèvement."
+  },
+  {
+    "question": "Quel est le prénom de l'élève discret qui tire les ficelles dans l'ombre en Classe D ?",
+    "reponse": "Kiyotaka Ayanokoji",
+    "alias": [
+      "ayanokoji",
+      "kiyotaka"
+    ],
+    "choix": [
+      "Kiyotaka Ayanokoji",
+      "Suzune Horikita",
+      "Kikyo Kushida",
+      "Kei Karuizawa"
+    ],
+    "categorie": "classroom of the elite",
+    "difficulte": "facile",
+    "explication": "Kiyotaka Ayanokoji cache ses capacités réelles tout en influençant les épreuves."
+  },
+  {
+    "question": "Quel est le nom du père de Sasuke Uchiwa et ancien chef de la police de Konoha ?",
+    "reponse": "Fugaku Uchiwa",
+    "alias": [
+      "fugaku"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Fugaku Uchiwa était le père d'Itachi et de Sasuke."
+  },
+  {
+    "question": "Quel jutsu permet à Obito de réécrire temporairement la réalité au prix d'un Sharingan ?",
+    "reponse": "Izanagi",
+    "alias": [],
+    "choix": [
+      "Izanagi",
+      "Izanami",
+      "Kotoamatsukami",
+      "Amaterasu"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Izanagi transforme les blessures ou la mort de l'utilisateur en simple illusion."
+  },
+  {
+    "question": "Quel genjutsu puissant d'Itachi enferme la cible dans une boucle jusqu'à acceptation ?",
+    "reponse": "Izanami",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Itachi utilise Izanami face à Kabuto lors de la quatrième guerre."
+  },
+  {
+    "question": "Quel est le nom du membre de l'Akatsuki qui utilise des oiseaux et des araignées d'argile ?",
+    "reponse": "Deidara",
+    "alias": [],
+    "choix": [
+      "Deidara",
+      "Sasori",
+      "Pain",
+      "Konan"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Deidara façonne des créatures explosives à partir d'argile."
+  },
+  {
+    "question": "Quel est le nom du pays où se trouve le village caché des Nuages ?",
+    "reponse": "Pays de la Foudre",
+    "alias": [
+      "pays de la foudre",
+      "kaminari no kuni"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Kumogakure est le village principal du Pays de la Foudre."
+  },
+  {
+    "question": "Quel est le nom du pays où se trouve le village caché du Sable ?",
+    "reponse": "Pays du Vent",
+    "alias": [
+      "pays du vent",
+      "kaze no kuni"
+    ],
+    "choix": [
+      "Pays du Feu",
+      "Pays du Vent",
+      "Pays de l'Eau",
+      "Pays de la Terre"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Sunagakure est situé dans le Pays du Vent."
+  },
+  {
+    "question": "Quel est le nom du pays où se trouve Konoha ?",
+    "reponse": "Pays du Feu",
+    "alias": [
+      "pays du feu",
+      "hi no kuni"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Konohagakure est le village caché du Pays du Feu."
+  },
+  {
+    "question": "Quel ninja de Konoha utilise des insectes pour combattre et espionner ?",
+    "reponse": "Shino Aburame",
+    "alias": [
+      "shino"
+    ],
+    "choix": [
+      "Shino Aburame",
+      "Kiba Inuzuka",
+      "Choji Akimichi",
+      "Neji Hyuga"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Shino Aburame élève des insectes kikaichu qui vivent en symbiose avec lui."
+  },
+  {
+    "question": "Quel ninja de Konoha combat aux côtés de son chien Akamaru ?",
+    "reponse": "Kiba Inuzuka",
+    "alias": [
+      "kiba"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Kiba Inuzuka et Akamaru utilisent des techniques combinées comme le Crocs Lacérants."
+  },
+  {
+    "question": "Quel ninja du clan Akimichi utilise des pilules et augmente sa taille ?",
+    "reponse": "Choji Akimichi",
+    "alias": [
+      "choji"
+    ],
+    "choix": [
+      "Choji Akimichi",
+      "Shikamaru Nara",
+      "Ino Yamanaka",
+      "Asuma Sarutobi"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Choji maîtrise les techniques d'expansion corporelle du clan Akimichi."
+  },
+  {
+    "question": "Quelle ninja du clan Yamanaka peut transférer son esprit dans un autre corps ?",
+    "reponse": "Ino Yamanaka",
+    "alias": [
+      "ino"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Ino utilise les techniques de transfert d'esprit et de communication télépathique."
+  },
+  {
+    "question": "Quel est le nom du ninja qui possède un masque et était le bras droit d'Orochimaru ?",
+    "reponse": "Kabuto Yakushi",
+    "alias": [
+      "kabuto"
+    ],
+    "choix": [
+      "Kabuto Yakushi",
+      "Suigetsu Hozuki",
+      "Jugo",
+      "Kimimaro"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Kabuto est un espion et médecin ninja très habile qui perfectionne l'Edo Tensei."
+  },
+  {
+    "question": "Quel est le nom de la grenouille compagne de Jiraiya sur le mont Myoboku ?",
+    "reponse": "Gamabunta",
+    "alias": [
+      "bunta"
+    ],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Gamabunta est le chef des grenouilles invoquées par Jiraiya et Naruto."
+  },
+  {
+    "question": "Quel est le nom de la limace géante invoquée par Tsunade et Sakura ?",
+    "reponse": "Katsuyu",
+    "alias": [
+      "lady katsuyu"
+    ],
+    "choix": [
+      "Katsuyu",
+      "Gamabunta",
+      "Manda",
+      "Enma"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "moyen",
+    "explication": "Katsuyu peut se diviser en de nombreuses petites limaces pour soigner."
+  },
+  {
+    "question": "Quel est le nom de l'un des trois ninjas légendaires en plus de Jiraiya et Tsunade ?",
+    "reponse": "Orochimaru",
+    "alias": [],
+    "choix": null,
+    "categorie": "naruto shippuden",
+    "difficulte": "facile",
+    "explication": "Jiraiya, Tsunade et Orochimaru forment les trois ninjas légendaires de Konoha."
+  },
+  {
+    "question": "Quel est le nom du pouvoir de Shisui Uchiwa considéré comme un genjutsu suprême ?",
+    "reponse": "Kotoamatsukami",
+    "alias": [],
+    "choix": [
+      "Kotoamatsukami",
+      "Tsukuyomi",
+      "Amaterasu",
+      "Kamui"
+    ],
+    "categorie": "naruto shippuden",
+    "difficulte": "difficile",
+    "explication": "Kotoamatsukami modifie la volonté de la cible sans qu'elle s'en rende compte."
+  },
+  {
+    "question": "Quel est le prénom de la jeune fille qui accompagne souvent Light et s'allie à Kira ?",
+    "reponse": "Misa",
+    "alias": [
+      "misa amane"
+    ],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "facile",
+    "explication": "Misa Amane aide Light en tant que deuxième Kira."
+  },
+  {
+    "question": "Quel est le nom de l'agent du FBI qui enquête sur la famille de Light avant de mourir ?",
+    "reponse": "Raye Penber",
+    "alias": [
+      "ray penber"
+    ],
+    "choix": [
+      "Raye Penber",
+      "Watari",
+      "L",
+      "Mello"
+    ],
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Raye Penber est manipulé par Light pour révéler l'identité des agents du FBI."
+  },
+  {
+    "question": "Quel est le nom de l'assistant loyal qui agit comme intermédiaire pour L ?",
+    "reponse": "Watari",
+    "alias": [],
+    "choix": null,
+    "categorie": "death note",
+    "difficulte": "moyen",
+    "explication": "Watari soutient L dans ses enquêtes et ses communications."
+  },
+  {
+    "question": "Quel est le nom du mur intermédiaire entre le Mur Maria et le Mur Sina ?",
+    "reponse": "Mur Rose",
+    "alias": [
+      "rose"
+    ],
+    "choix": [
+      "Mur Maria",
+      "Mur Rose",
+      "Mur Sina",
+      "Mur Trost"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Le Mur Rose entoure la zone centrale à l'intérieur du Mur Maria."
+  },
+  {
+    "question": "Quel est le nom du mur le plus intérieur protégeant la capitale ?",
+    "reponse": "Mur Sina",
+    "alias": [
+      "sina"
+    ],
+    "choix": null,
+    "categorie": "attack on titan",
+    "difficulte": "facile",
+    "explication": "Le Mur Sina est le cercle le plus intérieur des trois grands murs."
+  },
+  {
+    "question": "Quel est le nom de la marque qui apparaît près des yeux de ceux qui utilisent le pouvoir ?",
+    "reponse": "Marques de titan",
+    "alias": [
+      "marques",
+      "stries"
+    ],
+    "choix": [
+      "Marques de titan",
+      "Sceau maudit",
+      "Marque de démon",
+      "Tatouage royal"
+    ],
+    "categorie": "attack on titan",
+    "difficulte": "moyen",
+    "explication": "Des stries apparaissent sous les yeux des porteurs de titans après transformation."
+  },
+  {
+    "question": "Quel est le nom du démon en forme de pierre qui affronte les pourfendeurs ?",
+    "reponse": "Gyokko",
+    "alias": [],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "difficile",
+    "explication": "Gyokko est une Lune Supérieure obsédée par la poterie et les créatures aquatiques."
+  },
+  {
+    "question": "Quel est le nom du pilier de la Roche considéré comme le plus fort des pourfendeurs ?",
+    "reponse": "Gyômei Himejima",
+    "alias": [
+      "gyomei",
+      "himejima"
+    ],
+    "choix": [
+      "Gyômei Himejima",
+      "Obanai Iguro",
+      "Sanemi Shinazugawa",
+      "Tengen Uzui"
+    ],
+    "categorie": "demon slayer",
+    "difficulte": "moyen",
+    "explication": "Gyômei Himejima est un géant aveugle d'une force physique exceptionnelle."
+  },
+  {
+    "question": "Quel est le nom de l'organisation des chasseurs de démons qui protège les humains ?",
+    "reponse": "Pourfendeurs de démons",
+    "alias": [
+      "les pourfendeurs",
+      "demon slayer corps"
+    ],
+    "choix": null,
+    "categorie": "demon slayer",
+    "difficulte": "facile",
+    "explication": "Les Pourfendeurs de démons combattent les démons dans l'ombre."
+  },
+  {
+    "question": "Quel est le nom de l'élève de première année qui a avalé le doigt de Sukuna ?",
+    "reponse": "Yuji Itadori",
+    "alias": [
+      "yuji",
+      "itadori"
+    ],
+    "choix": [
+      "Yuji Itadori",
+      "Megumi Fushiguro",
+      "Yuta Okkotsu",
+      "Aoi Todo"
+    ],
+    "categorie": "jujutsu kaisen",
+    "difficulte": "facile",
+    "explication": "Yuji Itadori devient le réceptacle de Ryomen Sukuna pour protéger les autres."
+  },
+  {
+    "question": "Quel est le prénom de la jeune sœur de Touka Kirishima dans Tokyo Ghoul ?",
+    "reponse": "Ayato",
+    "alias": [
+      "ayato kirishima"
+    ],
+    "choix": null,
+    "categorie": "tokyo ghoul",
+    "difficulte": "moyen",
+    "explication": "Ayato Kirishima agit d'abord avec l'Aogiri avant d'évoluer."
+  },
+  {
+    "question": "Quel est le nom de l'épreuve de sélection des Hunters qui teste l'endurance et l'esprit ?",
+    "reponse": "Examen des Hunters",
+    "alias": [
+      "l examen des hunters"
+    ],
+    "choix": [
+      "Examen des Hunters",
+      "Tournoi des Ombres",
+      "Épreuve du Nen",
+      "Tour de la Céleste"
+    ],
+    "categorie": "hunter x hunter",
+    "difficulte": "facile",
+    "explication": "L'Examen des Hunters est réputé très dangereux et sélectif."
+  },
+  {
+    "question": "Quel est le nom de l'océan principal où se trouve la route vers Raftel / Laugh Tale ?",
+    "reponse": "Grand Line",
+    "alias": [
+      "la grand line"
+    ],
+    "choix": null,
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Grand Line est le courant maritime célèbre où se déroulent de grandes aventures."
+  },
+  {
+    "question": "Quel est le nom du capitaine des pirates du Roux qui a offert son chapeau à Luffy ?",
+    "reponse": "Shanks",
+    "alias": [
+      "shanks le roux"
+    ],
+    "choix": [
+      "Shanks",
+      "Barbe Blanche",
+      "Kaido",
+      "Big Mom"
+    ],
+    "categorie": "one piece",
+    "difficulte": "facile",
+    "explication": "Shanks inspire Luffy à devenir pirate et lui confie son chapeau de paille."
+  },
+  {
+    "question": "Quel est le nom du vice-capitaine de la douzième division et scientifique excentrique ?",
+    "reponse": "Mayuri Kurotsuchi",
+    "alias": [
+      "mayuri"
+    ],
+    "choix": null,
+    "categorie": "bleach",
+    "difficulte": "moyen",
+    "explication": "Mayuri Kurotsuchi dirige le département de développement technologique."
+  },
+  {
+    "question": "Quel est le nom du premier capitaine des Chevaliers-Mages dans Black Clover ?",
+    "reponse": "William Vangeance",
+    "alias": [
+      "william",
+      "vangeance"
+    ],
+    "choix": [
+      "William Vangeance",
+      "Nozel Silva",
+      "Fuegoleon Vermillion",
+      "Charlotte Roselei"
+    ],
+    "categorie": "black clover",
+    "difficulte": "moyen",
+    "explication": "William Vangeance dirige l'Aube d'Or, la compagnie la plus prestigieuse."
+  },
+  {
+    "question": "Quel est le nom du démon de la violence ou du requin qui aide Denji ?",
+    "reponse": "Beam",
+    "alias": [
+      "le requin"
+    ],
+    "choix": null,
+    "categorie": "chainsaw man",
+    "difficulte": "moyen",
+    "explication": "Beam est un fiancé requin très enthousiaste envers Chainsaw Man."
+  },
+  {
+    "question": "Quel est le nom de l'identité masquée prise par Lelouch pour mener la rébellion ?",
+    "reponse": "Zero",
+    "alias": [],
+    "choix": [
+      "Zero",
+      "Suzaku",
+      "Schneizel",
+      "Clovis"
+    ],
+    "categorie": "code geass",
+    "difficulte": "facile",
+    "explication": "Sous le masque de Zero, Lelouch mène l'Ordre des Chevaliers Noirs."
+  },
+  {
+    "question": "Quel est le nom de l'officier supérieur qui enquête sur la disparition de Maes Hughes ?",
+    "reponse": "Roy Mustang",
+    "alias": [
+      "mustang"
+    ],
+    "choix": null,
+    "categorie": "fullmetal alchemist brotherhood",
+    "difficulte": "moyen",
+    "explication": "La mort de Maes Hughes pousse Roy Mustang à enquêter plus profondément."
+  },
+  {
+    "question": "Quel est le nom de l'inspecteur tenace de la police allemande qui poursuit Tenma ?",
+    "reponse": "Heinrich Lunge",
+    "alias": [
+      "lunge",
+      "inspecteur lunge"
+    ],
+    "choix": [
+      "Heinrich Lunge",
+      "Kenzo Tenma",
+      "Julius Reichwein",
+      "Peter Capek"
+    ],
+    "categorie": "monster",
+    "difficulte": "moyen",
+    "explication": "Heinrich Lunge soupçonne d'abord Tenma d'être l'auteur des meurtres."
+  },
+  {
+    "question": "Quel est le nom de la jeune scientifique brillante qui travaille sur le voyage temporel ?",
+    "reponse": "Kurisu Makise",
+    "alias": [
+      "kurisu",
+      "christina"
+    ],
+    "choix": null,
+    "categorie": "steins gate",
+    "difficulte": "facile",
+    "explication": "Kurisu Makise collabore avec Okabe pour comprendre les sauts temporels."
+  },
+  {
+    "question": "Quel est le nom de la parasite qui devient professeure pour observer les humains ?",
+    "reponse": "Reiko Tamura",
+    "alias": [
+      "ryoko tamiya"
+    ],
+    "choix": [
+      "Reiko Tamura",
+      "Kana Kimishima",
+      "Satomi Murano",
+      "Migi"
+    ],
+    "categorie": "parasyte",
+    "difficulte": "difficile",
+    "explication": "Reiko Tamura étudie la coexistence entre humains et parasites."
+  },
+  {
+    "question": "Quel est le nom du jeune prince danois qui évolue au contact de Thorfinn et d'Askeladd ?",
+    "reponse": "Canute",
+    "alias": [
+      "knud"
+    ],
+    "choix": null,
+    "categorie": "vinland saga",
+    "difficulte": "moyen",
+    "explication": "Canute passe d'un prince timide à un dirigeant ambitieux et déterminé."
+  },
+  {
+    "question": "Quel est le nom de la jeune inspectrice intègre qui rejoint la division 1 ?",
+    "reponse": "Akane Tsunemori",
+    "alias": [
+      "akane"
+    ],
+    "choix": [
+      "Akane Tsunemori",
+      "Shinya Kogami",
+      "Nobuchika Ginoza",
+      "Tomomi Masaoka"
+    ],
+    "categorie": "psycho pass",
+    "difficulte": "facile",
+    "explication": "Akane Tsunemori remet en question la justice absolue du Système Sibyl."
+  },
+  {
+    "question": "Quel est le nom du village ou de la ville où vit Satoru dans son enfance ?",
+    "reponse": "Hokkaido",
+    "alias": [
+      "hokkaido japon"
+    ],
+    "choix": null,
+    "categorie": "erased",
+    "difficulte": "moyen",
+    "explication": "L'histoire d'enfance de Satoru se déroule dans le nord du Japon, à Hokkaido."
+  },
+  {
+    "question": "Quel est le nom de l'élève sérieuse de Classe D qui vise la Classe A avec Ayanokoji ?",
+    "reponse": "Suzune Horikita",
+    "alias": [
+      "horikita",
+      "suzune"
+    ],
+    "choix": [
+      "Suzune Horikita",
+      "Kikyo Kushida",
+      "Honami Ichinose",
+      "Arisu Sakayanagi"
+    ],
+    "categorie": "classroom of the elite",
+    "difficulte": "facile",
+    "explication": "Suzune Horikita cherche à faire monter la Classe D jusqu'au sommet."
+  }
+]

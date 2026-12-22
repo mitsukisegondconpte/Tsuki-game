@@ -98,3 +98,9 @@ Pas d'activité = pas de message. Un envoi raté est réessayé pendant 10 minut
 
 ### Anti-doublon (v1.3.1)
 Table `sent_log` : chaque message automatique (classement du soir, annonce de niveau) réserve une clé unique **avant** l'envoi (`digest:<jour>:<groupe>`, `level:<groupe>:<user>:<niveau>`). Redémarrage ou plusieurs instances : un seul envoi. Envoi raté : la clé est libérée et on réessaie.
+
+## Quiz (v1.4.0)
+
+`data/quiz.json` : 223 questions d'anime (Naruto en majorité, Death Note, L'Attaque des Titans, etc.), moitié QCM A/B/C/D, moitié réponse libre.
+`.quiz naruto 10` · `.quiz death note` · `.quiz` (toutes catégories). Pour ajouter des questions :
+`node scripts/merge-quiz.js quiz1.json quiz2.json --out data/quiz.json` (vérifie, retire les alias qui donnent la réponse, rejette les fuites).
