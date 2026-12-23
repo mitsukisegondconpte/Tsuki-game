@@ -104,3 +104,11 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 `data/quiz.json` : 223 questions d'anime (Naruto en majorité, Death Note, L'Attaque des Titans, etc.), moitié QCM A/B/C/D, moitié réponse libre.
 `.quiz naruto 10` · `.quiz death note` · `.quiz` (toutes catégories). Pour ajouter des questions :
 `node scripts/merge-quiz.js quiz1.json quiz2.json --out data/quiz.json` (vérifie, retire les alias qui donnent la réponse, rejette les fuites).
+
+## Bataille royale : toujours un gagnant (v1.5.0)
+
+- **Manche sans réponse :** une manche que personne ne trouve ne fait perdre aucun cœur à ceux qui ont tenté.
+- **Anti-passivité :** un joueur qui ne tente rien pendant 2 manches sans réponse est averti ; ensuite il perd 1 ❤️ à chaque manche sans réponse de sa part (éliminé à 0).
+- **Personne ne joue :** après 3 manches sans aucune tentative, la partie s'arrête.
+- **Classement final :** cœurs, puis points, puis bonnes réponses, puis nombre de tentatives. Égalité parfaite : tirage au sort annoncé dans le message final.
+- **Pas d'XP en dormant :** un joueur qui n'a jamais tenté de réponse ne reçoit aucun XP, même s'il termine premier.

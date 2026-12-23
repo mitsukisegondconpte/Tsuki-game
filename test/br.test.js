@@ -19,10 +19,12 @@ function setup(cfg = {}) {
   delete cfg.__xpOff;
   const sent = [];
   let ended = false;
+  const list = cfg.__persos || persos;
+  delete cfg.__persos;
   const game = new BattleRoyale({
     groupId: 'g@g.us',
     xp,
-    persos,
+    persos: list,
     cfg,
     now: clock.now,
     timers: clock,
@@ -114,6 +116,9 @@ test('les indices arrivent toutes les 15 s puis la réponse est révélée sans 
 test('partie complète : élimination, podium et XP (30/20/10 + 2 par bonne réponse + 3 de participation)', async () => {
   const s = setup();
   await lobby(s);
+  s.game.onMessage(A, s.game.current.perso.nom); // A trouve la 1re manche (1 bonne réponse)
+  s.clock.t += 2_100;
+  await s.clock.advance(5_100);
   // B et C se trompent 3 fois chacun ; A reste en vie.
   for (let i = 0; i < 3; i++) {
     s.game.onMessage(B, wrongFor(s.game));
@@ -134,8 +139,8 @@ test('partie complète : élimination, podium et XP (30/20/10 + 2 par bonne rép
   await s.xp.flush();
   const top = await s.store.top('g@g.us', 'all');
   const byUser = Object.fromEntries(top.map((r) => [r.user_id, r.xp]));
-  // A : 30 (1er) + 3 (participation) + 5 (bonus du jour) ; C éliminé en dernier : 20 + 3 + 5 ; B : 10 + 3 + 5
-  assert.equal(byUser[A], 38);
+  // A : 30 (1er) + 2 (bonne réponse) + 3 (participation) + 5 (bonus du jour) ; C éliminé en dernier : 20 + 3 + 5 ; B : 10 + 3 + 5
+  assert.equal(byUser[A], 40);
   assert.equal(byUser[C], 28);
   assert.equal(byUser[B], 18);
   assert.equal((await s.store.getPlayer('g@g.us', A)).wins, 1);
@@ -192,4 +197,71 @@ test('.brstop : aucun XP, partie nettoyée', async () => {
   assert.equal(s.isEnded(), true);
   await s.xp.flush();
   assert.equal((await s.store.top('g@g.us', 'all')).length, 0);
+});
+
+// ───────────── Personne ne répond : il y a quand même un gagnant ─────────────
+const ROUND_MS = 15_000 * 5 + 5_000; // 5 indices + pause entre manches
+
+test('personne ne répond : avertissement, cœurs perdus, fin de partie et vainqueur tiré au sort (sans XP)', async () => {
+  const s = setup();
+  await lobby(s);
+  await s.clock.advance(ROUND_MS); // manche 1 sans tentative
+  await s.clock.advance(ROUND_MS); // manche 2 : avertissement
+  assert.ok(s.sent.some((m) => /manches sans tentative/.test(m)));
+  assert.ok([...s.game.players.values()].every((p) => p.lives === 3));
+  await s.clock.advance(ROUND_MS); // manche 3 : -1 ❤️ pour tous, 3 manches vides d'affilée → fin
+  await s.clock.advance(5_000);
+  assert.equal(s.game.phase, 'ended');
+  assert.ok(s.sent.some((m) => /Personne ne joue depuis 3 manches/.test(m)));
+  const last = s.sent.at(-1);
+  assert.match(last, /FIN DE LA BATAILLE ROYALE/);
+  assert.match(last, /Égalité parfaite : le vainqueur a été tiré au sort/);
+  assert.match(last, /inactif, pas d’XP/);
+  await s.xp.flush();
+  assert.equal((await s.store.top('g@g.us', 'all')).length, 0); // personne n'a gagné d'XP en dormant
+});
+
+const many = Array.from({ length: 12 }, (_, i) => ({ nom: `Zorglub ${i}`, alias: [], categorie: 'test', univers: 'test', indices: ['a', 'b', 'c', 'd', 'e'] }));
+
+test('inactif : perd un cœur par manche sans tentative (après 2 manches), puis éliminé', async () => {
+  const s = setup({ maxEmptyRounds: 99, __persos: many });
+  await lobby(s);
+  for (let i = 0; i < 4; i++) await s.clock.advance(ROUND_MS);
+  assert.equal(s.game.players.get(A).lives, 1); // manches 3 et 4 pénalisées : 3 − 2
+  await s.clock.advance(ROUND_MS);
+  assert.ok(s.sent.some((m) => /éliminé\* pour inactivité/.test(m)));
+  await s.clock.advance(5_000);
+  assert.equal(s.game.phase, 'ended');
+});
+
+test('un joueur actif bat les inactifs : il gagne et touche son XP, eux rien', async () => {
+  const s = setup({ __persos: many });
+  await lobby(s);
+  // A tente à chaque manche (réponse « presque » : aucun cœur perdu) ; personne ne trouve ; B et C dorment.
+  for (let i = 0; i < 6 && s.game.phase === 'running'; i++) {
+    s.game.onMessage(A, 'Zorglub');
+    await s.clock.advance(ROUND_MS);
+  }
+  await s.clock.advance(10_000);
+  assert.equal(s.game.phase, 'ended');
+  assert.equal(s.game.players.get(B).out, true);
+  assert.equal(s.game.players.get(C).out, true);
+  assert.match(s.sent.at(-1), /survivant/);
+  await s.xp.flush();
+  const byUser = Object.fromEntries((await s.store.top('g@g.us', 'all')).map((r) => [r.user_id, r.xp]));
+  assert.ok(byUser[A] >= 33);
+  assert.equal(byUser[B], undefined);
+  assert.equal(byUser[C], undefined);
+});
+
+test('classement : à égalité de cœurs, les points puis les bonnes réponses départagent', async () => {
+  const s = setup();
+  await lobby(s);
+  const [a, b] = [s.game.players.get(A), s.game.players.get(B)];
+  a.points = 3;
+  b.points = 5;
+  assert.equal(s.game.ranking()[0].jid, B);
+  b.points = 3;
+  a.correct = 1;
+  assert.equal(s.game.ranking()[0].jid, A);
 });

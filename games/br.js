@@ -20,6 +20,8 @@ export const BR_DEFAULTS = {
   xpPlace: [30, 20, 10],
   xpCorrect: 2,
   xpParticipation: 3,
+  idleWarnAfter: 2, // manches sans tentative (sans que personne ne trouve) avant l'avertissement ; ensuite -1 ❤️ par manche
+  maxEmptyRounds: 3, // manches d'affilée sans aucune tentative de personne : la partie s'arrête
 };
 
 const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
@@ -46,6 +48,8 @@ export class BattleRoyale {
     this.timers = timers;
     this.log = log;
     this.onEnd = onEnd;
+    this.rand = rand;
+    this.emptyRounds = 0;
     this.deck = shuffle([...persos], rand);
     this.maxRounds = Math.min(this.cfg.maxRounds, this.deck.length);
     this.phase = 'lobby'; // lobby | running | ended
@@ -118,7 +122,7 @@ export class BattleRoyale {
       this.send('🚫 La partie est complète.');
       return false;
     }
-    this.players.set(jid, { jid, name: name || tag(jid), lives: this.cfg.lives, points: 0, heartsGranted: 0, correct: 0, out: false, outAt: 0, lastAttempt: 0 });
+    this.players.set(jid, { jid, name: name || tag(jid), lives: this.cfg.lives, points: 0, heartsGranted: 0, correct: 0, attempts: 0, idle: 0, draw: this.rand(), out: false, outAt: 0, lastAttempt: 0 });
     return true;
   }
 
@@ -166,7 +170,7 @@ export class BattleRoyale {
     if (alive.length <= this.stopAt || this.round >= this.maxRounds || !this.deck.length) return void this.finish();
     this.round++;
     const perso = this.deck.pop();
-    this.current = { perso, hint: 0 };
+    this.current = { perso, hint: 0, tried: new Set() };
     const where = [perso.categorie, perso.univers].filter(Boolean).join(' · ');
     this.send(`🎯 *Manche ${this.round}/${this.maxRounds}* — ${alive.length} joueurs en vie${where ? `\n📂 ${where}` : ''}`);
     this.showHint();
@@ -187,7 +191,39 @@ export class BattleRoyale {
     const c = this.current;
     if (!c) return;
     this.current = null;
-    this.send(`⏰ Personne n'a trouvé ! C'était *${c.perso.nom}*. Aucun cœur perdu.`);
+    this.emptyRounds = c.tried.size === 0 ? this.emptyRounds + 1 : 0;
+
+    // Anti-passivité : celui qui ne tente rien alors que personne ne trouve finit par perdre des cœurs.
+    const warned = [];
+    const hit = [];
+    const dead = [];
+    let seq = null;
+    for (const p of this.alive()) {
+      if (c.tried.has(p.jid)) continue;
+      p.idle++;
+      if (p.idle > this.cfg.idleWarnAfter) {
+        p.lives--;
+        if (p.lives > 0) hit.push(p);
+        else {
+          seq ??= ++this.outSeq; // éliminés ensemble = même rang d'élimination
+          p.out = true;
+          p.outAt = seq;
+          dead.push(p);
+        }
+      } else if (p.idle === this.cfg.idleWarnAfter) warned.push(p);
+    }
+    const penalty = hit.length + dead.length > 0;
+    const lines = [`⏰ Personne n'a trouvé ! C'était *${c.perso.nom}*.${penalty ? '' : ' Aucun cœur perdu.'}`];
+    if (warned.length) lines.push(`⚠️ ${warned.map((p) => tag(p.jid)).join(', ')} : ${this.cfg.idleWarnAfter} manches sans tentative. À la prochaine manche sans réponse de ta part : -1 ❤️. Tente ta chance !`);
+    for (const p of hit) lines.push(`💤 ${tag(p.jid)} : inactif, -1 ❤️ (il te reste ${hearts(p.lives)})`);
+    for (const p of dead) lines.push(`💀 ${tag(p.jid)} est *éliminé* pour inactivité !`);
+    this.send(lines.join('\n'), [...warned, ...hit, ...dead].map((p) => p.jid));
+
+    if (this.alive().length <= this.stopAt) return void this.after(2_000, () => void this.finish());
+    if (this.emptyRounds >= this.cfg.maxEmptyRounds) {
+      this.send(`😴 Personne ne joue depuis ${this.emptyRounds} manches : fin de la partie.`);
+      return void this.after(2_000, () => void this.finish());
+    }
     this.after(this.cfg.betweenMs, () => this.nextRound());
   }
 
@@ -199,6 +235,9 @@ export class BattleRoyale {
     const ts = this.now();
     if (ts - p.lastAttempt < this.cfg.attemptGapMs) return;
     p.lastAttempt = ts;
+    p.attempts++;
+    p.idle = 0;
+    this.current.tried.add(jid);
 
     const verdict = judge(t, this.current.perso);
     if (verdict === 'exact') return this.solve(p);
@@ -221,6 +260,7 @@ export class BattleRoyale {
   solve(p) {
     const c = this.current;
     this.current = null;
+    this.emptyRounds = 0;
     const pts = this.cfg.pointsPerHint[Math.min(c.hint - 1, this.cfg.pointsPerHint.length - 1)];
     p.points += pts;
     p.correct++;
@@ -239,9 +279,20 @@ export class BattleRoyale {
   }
 
   // ───────────── Fin de partie ─────────────
+  /** Critères de classement, dans l'ordre. Égalité sur tous = tirage au sort (p.draw, fixé à l'inscription). */
+  key(p) {
+    return [p.lives, p.points, p.correct, p.attempts];
+  }
+
   ranking() {
-    const alive = this.alive().sort((a, b) => b.lives - a.lives || b.points - a.points || b.correct - a.correct);
-    const out = [...this.players.values()].filter((p) => p.out).sort((a, b) => b.outAt - a.outAt);
+    const cmp = (a, b) => {
+      const ka = this.key(a);
+      const kb = this.key(b);
+      for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return kb[i] - ka[i];
+      return b.draw - a.draw;
+    };
+    const alive = this.alive().sort(cmp);
+    const out = [...this.players.values()].filter((p) => p.out).sort((a, b) => b.outAt - a.outAt || cmp({ ...a, lives: 0 }, { ...b, lives: 0 }));
     return [...alive, ...out];
   }
 
@@ -256,7 +307,8 @@ export class BattleRoyale {
     for (let i = 0; i < rank.length; i++) {
       const p = rank[i];
       let gained = 0;
-      if (withXp) {
+      const active = p.attempts > 0; // aucun XP pour qui n'a jamais tenté une réponse (évite de gagner en dormant)
+      if (withXp && active) {
         try {
           gained += this.xp.award(this.groupId, p.jid, this.cfg.xpPlace[i] || 0);
           gained += this.xp.award(this.groupId, p.jid, p.correct * this.cfg.xpCorrect);
@@ -269,11 +321,18 @@ export class BattleRoyale {
       }
       if (i < 10) {
         const score = `${p.points} pt${p.points > 1 ? 's' : ''}, ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''}`;
-        lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${score}${withXp ? ` · +${gained} XP` : ''}`);
+        lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${score}${withXp ? (active ? ` · +${gained} XP` : ' · inactif, pas d’XP') : ''}`);
       }
     }
     const top = rank[0];
-    const headline = top.out ? `Plus personne en vie. Meilleur classement : ${tag(top.jid)}` : `Bravo ${tag(top.jid)}, survivant de la partie !`;
+    const second = rank[1];
+    const tie = !!second && top.out === second.out && (top.out ? top.outAt === second.outAt : true) && this.key(top).every((v, i) => v === this.key(second)[i]);
+    const aliveCount = this.alive().length;
+    let headline;
+    if (top.out) headline = `Plus personne en vie. Meilleur classement : ${tag(top.jid)}`;
+    else if (aliveCount === 1) headline = `Bravo ${tag(top.jid)}, survivant de la partie !`;
+    else headline = `Bravo ${tag(top.jid)}, vainqueur de la partie (${top.lives} ❤️, ${top.points} pt${top.points > 1 ? 's' : ''}) !`;
+    if (tie) headline += '\n🎲 Égalité parfaite : le vainqueur a été tiré au sort.';
     const note = withXp ? '' : '\n\nℹ️ XP désactivé dans ce groupe : un admin peut l’activer avec *.xp on*.';
     this.send(`🏆 *FIN DE LA BATAILLE ROYALE*\n\n${headline}\n\n${lines.join('\n')}${note}`, rank.slice(0, 10).map((p) => p.jid));
     this.onEnd();
