@@ -2,7 +2,7 @@
 // Seul l'XP des messages simples est coupé : aucune exclusion du groupe.
 
 export class AntiSpam {
-  constructor({ burstCount = 5, burstMs = 10_000, strikeWindowMs = 3_600_000, strikesMax = 3, muteMs = 1_800_000 } = {}) {
+  constructor({ burstCount = 5, burstMs = 30_000, strikeWindowMs = 3_600_000, strikesMax = 3, muteMs = 1_800_000 } = {}) {
     Object.assign(this, { burstCount, burstMs, strikeWindowMs, strikesMax, muteMs });
     this.users = new Map();
   }
