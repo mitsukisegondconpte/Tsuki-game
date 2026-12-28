@@ -83,10 +83,10 @@ test('périodes : semaine ISO et fuseau Haïti', () => {
   assert.equal(periodKeys(Date.UTC(2026, 11, 20, 15)).month, 'm:2026-12');
 });
 
-function setup() {
+function setup(cfg = {}) {
   const clock = new FakeClock();
   const store = new MemoryStore();
-  const engine = new XpEngine({ store, now: clock.now, log: silent });
+  const engine = new XpEngine({ store, cfg, now: clock.now, log: silent });
   engine.enabled.add('g'); // l'XP est désactivé par défaut : on l'active pour ce groupe de test
   const msg = (text, extra = {}) => engine.onMessage({ group: 'g', user: 'u', text, ...extra });
   return { clock, store, engine, msg };
@@ -118,14 +118,19 @@ test('XP message : commandes, liens, transferts, trop courts et sans sens ne rap
   assert.ok(engine);
 });
 
-test('XP message : plafond quotidien (messageDailyCap)', () => {
-  const { clock, msg } = setup();
-  let total = 0;
-  for (let i = 0; i < 80; i++) {
-    clock.t += 31_000;
-    total += msg(`message numéro ${'abcdefghij'[i % 10]}${i} salut`).granted;
-  }
-  assert.equal(total, XP_CONFIG.messageDailyCap);
+test('XP message : pas de plafond par défaut, mais un plafond configuré est respecté', () => {
+  const run = (cfg) => {
+    const { clock, msg } = setup(cfg);
+    let total = 0;
+    for (let i = 0; i < 80; i++) {
+      clock.t += 31_000;
+      total += msg(`message numéro ${'abcdefghij'[i % 10]}${i} salut`).granted;
+    }
+    return total;
+  };
+  assert.equal(XP_CONFIG.messageDailyCap, Infinity);
+  assert.equal(run(), 80 * XP_CONFIG.message);
+  assert.equal(run({ messageDailyCap: 30 }), 30);
 });
 
 test('XP message : 3 messages sans sens d’affilée = avertissement', () => {

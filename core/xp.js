@@ -5,9 +5,9 @@ import { AntiSpam } from './antispam.js';
 import { levelFromXp, titleFor } from './levels.js';
 
 export const XP_CONFIG = {
-  message: 2, // XP par message simple valide
+  message: 10, // XP par message simple valide
   messageIntervalMs: 30_000, // au plus un message payant toutes les 30 s
-  messageDailyCap: 100, // plafond quotidien via les messages simples (= 50 messages)
+  messageDailyCap: Infinity, // aucun plafond quotidien sur les messages simples (mettre un nombre pour en remettre un)
   minChars: 3,
   nonsenseStrikeAfter: 3, // messages sans sens d'affilée avant un strike
   gameDailyCap: 300, // plafond quotidien d'XP de jeu (à ajuster)

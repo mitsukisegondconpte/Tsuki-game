@@ -116,4 +116,4 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 ## Style et XP des messages (v1.6.0)
 
 - `core/style.js` : fiche joueur (`.rank`) avec barre de progression, rang et prochain palier ; classements (`.top`, bilan de 19 h) avec médailles et barres ; annonces de niveau / de rang ; fins de partie encadrées.
-- XP d'un message simple : **2 XP** (avant 0,5), plafond **100 XP/jour** (50 messages), toujours 1 message payant par 30 s. Réglable dans `core/xp.js` (`XP_CONFIG.message`, `messageDailyCap`).
+- XP d'un message simple : **10 XP**, **sans plafond quotidien**, toujours 1 message payant par 30 s (et l'anti-spam). Réglable dans `core/xp.js` (`XP_CONFIG.message`, `messageDailyCap`).
