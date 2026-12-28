@@ -39,7 +39,7 @@ test('commandes : .jeux, .br + .join, partie déjà en cours, .brstop (admin seu
   assert.equal(sock.ev.listenerCount('messages.upsert'), 1);
 
   await sock.say(U1, '.jeux');
-  assert.match(sock.sent.at(-1).text, /Bataille royale/);
+  assert.match(sock.sent.at(-1).text, /BATAILLE ROYALE/);
 
   await sock.say(U1, '.br');
   assert.match(sock.sent.at(-1).text, /BATAILLE ROYALE/);
@@ -108,10 +108,10 @@ test('.rank et .top lisent l’XP accumulé', async () => {
   await _runtime.engine.flush();
   await sock.say(U2, '.rank');
   assert.match(sock.sent.at(-1).text, /Niveau \*1\*/);
-  assert.match(sock.sent.at(-1).text, /XP total : \*40\*/);
+  assert.match(sock.sent.at(-1).text, /\*40\* XP/);
   assert.match(sock.sent.at(-1).text, /#1/);
   await sock.say(U2, '.top semaine');
-  assert.match(sock.sent.at(-1).text, /Classement de la semaine/);
+  assert.match(sock.sent.at(-1).text, /CLASSEMENT DE LA SEMAINE/);
   await sock.say(U2, '.top blabla');
   assert.match(sock.sent.at(-1).text, /Utilise/);
 });
@@ -213,7 +213,7 @@ test('passage de niveau annoncé dans le groupe avec mention', async () => {
   const before = sock.sent.length;
   _runtime.engine.award(G, U3, 250); // niveau 2
   await new Promise((r) => setTimeout(r, 2300));
-  const msg = sock.sent.slice(before).find((m) => /niveau 2/.test(m.text || ''));
+  const msg = sock.sent.slice(before).find((m) => /NIVEAU 2/.test(m.text || ''));
   assert.ok(msg, 'annonce attendue');
   assert.deepEqual(msg.mentions, [U3]);
 });

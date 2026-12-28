@@ -5,7 +5,7 @@ import { isNonsense } from '../core/nonsense.js';
 import { AntiSpam } from '../core/antispam.js';
 import { levelFromXp, titleFor, xpForLevel } from '../core/levels.js';
 import { isoWeekKey, dayKey, prevDayKey, periodKeys } from '../core/time.js';
-import { XpEngine } from '../core/xp.js';
+import { XpEngine, XP_CONFIG } from '../core/xp.js';
 import { MemoryStore } from '../core/store-memory.js';
 import { FakeClock, silent } from './helpers.js';
 
@@ -41,11 +41,11 @@ test('nonsense : 5 consonnes, lettres répétées, y voyelle, argot autorisé', 
   assert.equal(isNonsense('ptdr'), false);
   assert.equal(isNonsense('pfffff'), false);
   assert.equal(isNonsense('mwen renmen kreyòl'), false);
-  // Limite connue : un mot rare à 5 consonnes d'affilée est bloqué à tort (le seul effet : 0,5 XP perdu).
+  // Limite connue : un mot rare à 5 consonnes d'affilée est bloqué à tort (le seul effet : l’XP d’un message perdue).
   assert.equal(isNonsense('schtroumpf'), true);
 });
 
-test('antispam : 5 messages en 10 s = avertissement ; 3 avertissements = coupure 30 min', () => {
+test('antispam : 5 messages en 30 s = avertissement ; 3 avertissements = coupure 30 min', () => {
   const a = new AntiSpam();
   let t = 0;
   const burst = () => {
@@ -54,9 +54,9 @@ test('antispam : 5 messages en 10 s = avertissement ; 3 avertissements = coupure
     return last;
   };
   assert.equal(burst().warn, true);
-  t += 11_000;
+  t += 31_000; // la fenêtre de rafale est de 30 s
   assert.equal(burst().warn, true);
-  t += 11_000;
+  t += 31_000;
   const third = burst();
   assert.equal(third.warn, true);
   assert.equal(third.justMuted, true);
@@ -92,17 +92,17 @@ function setup() {
   return { clock, store, engine, msg };
 }
 
-test('XP message : +0,5, intervalle 30 s, pas de doublon', async () => {
+test('XP message : XP_CONFIG.message, intervalle 30 s, pas de doublon', async () => {
   const { clock, store, engine, msg } = setup();
-  assert.equal(msg('salut tout le monde').granted, 0.5);
+  assert.equal(msg('salut tout le monde').granted, XP_CONFIG.message);
   clock.t += 10_000;
   assert.equal(msg('encore un message').granted, 0); // < 30 s
   clock.t += 31_000;
   assert.equal(msg('encore un message').granted, 0); // identique au précédent
   clock.t += 31_000;
-  assert.equal(msg('un autre message').granted, 0.5);
+  assert.equal(msg('un autre message').granted, XP_CONFIG.message);
   await engine.flush();
-  assert.equal((await store.top('g', 'all'))[0].xp, 1);
+  assert.equal((await store.top('g', 'all'))[0].xp, XP_CONFIG.message * 2);
 });
 
 test('XP message : commandes, liens, transferts, trop courts et sans sens ne rapportent rien', () => {
@@ -114,18 +114,18 @@ test('XP message : commandes, liens, transferts, trop courts et sans sens ne rap
   assert.equal(msg('ok').granted, 0); step();
   assert.equal(msg('12345').granted, 0); step();
   assert.equal(msg('qsdfghjk').granted, 0); step();
-  assert.equal(msg('un vrai message').granted, 0.5);
+  assert.equal(msg('un vrai message').granted, XP_CONFIG.message);
   assert.ok(engine);
 });
 
-test('XP message : plafond de 30 XP par jour', () => {
+test('XP message : plafond quotidien (messageDailyCap)', () => {
   const { clock, msg } = setup();
   let total = 0;
   for (let i = 0; i < 80; i++) {
     clock.t += 31_000;
     total += msg(`message numéro ${'abcdefghij'[i % 10]}${i} salut`).granted;
   }
-  assert.equal(total, 30);
+  assert.equal(total, XP_CONFIG.messageDailyCap);
 });
 
 test('XP message : 3 messages sans sens d’affilée = avertissement', () => {

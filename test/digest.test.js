@@ -32,17 +32,17 @@ test('lundi : seulement le classement du jour', async () => {
   const store = new MemoryStore();
   await seed(store, MON, [[A, 40], [B, 10]]);
   const d = await buildDigest(store, G, MON);
-  assert.match(d.text, /Classement du jour/);
-  assert.doesNotMatch(d.text, /semaine|du mois/);
+  assert.match(d.text, /CLASSEMENT DU JOUR/);
+  assert.doesNotMatch(d.text, /SEMAINE|DU MOIS/);
   assert.ok(d.text.indexOf('50911111111') < d.text.indexOf('50922222222'));
 });
 
 test('dimanche : jour + semaine ; dernier jour du mois : jour + mois', async () => {
   const store = new MemoryStore();
   await seed(store, SUN, [[A, 5]]);
-  assert.match((await buildDigest(store, G, SUN)).text, /de la semaine/);
+  assert.match((await buildDigest(store, G, SUN)).text, /DE LA SEMAINE/);
   await seed(store, LAST, [[B, 5]]);
-  assert.match((await buildDigest(store, G, LAST)).text, /du mois/);
+  assert.match((await buildDigest(store, G, LAST)).text, /DU MOIS/);
 });
 
 test('aucune activité : pas de message', async () => {
@@ -84,7 +84,7 @@ test('XP encore en mémoire inclus ; groupe sans XP ignoré ; échec réessayé'
   x.state.ts += 60_000;
   await x.s.tick();
   assert.equal(x.sent.length, 1);
-  assert.match(x.sent[0].t, /10 XP/);
+  assert.match(x.sent[0].t, /\*10\* XP/);
   x.s.engine.enabled.clear();
   x.state.ts = at(2026, 12, 22, 19, 0);
   await x.s.tick();

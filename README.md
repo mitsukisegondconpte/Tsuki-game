@@ -112,3 +112,8 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 - **Personne ne joue :** après 3 manches sans aucune tentative, la partie s'arrête.
 - **Classement final :** cœurs, puis points, puis bonnes réponses, puis nombre de tentatives. Égalité parfaite : tirage au sort annoncé dans le message final.
 - **Pas d'XP en dormant :** un joueur qui n'a jamais tenté de réponse ne reçoit aucun XP, même s'il termine premier.
+
+## Style et XP des messages (v1.6.0)
+
+- `core/style.js` : fiche joueur (`.rank`) avec barre de progression, rang et prochain palier ; classements (`.top`, bilan de 19 h) avec médailles et barres ; annonces de niveau / de rang ; fins de partie encadrées.
+- XP d'un message simple : **2 XP** (avant 0,5), plafond **100 XP/jour** (50 messages), toujours 1 message payant par 30 s. Réglable dans `core/xp.js` (`XP_CONFIG.message`, `messageDailyCap`).

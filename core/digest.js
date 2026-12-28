@@ -1,14 +1,9 @@
 // Classements automatiques : jour chaque soir à 19 h (heure d'Haïti), semaine le dimanche, mois le dernier jour du mois.
 import { dayKey, periodKeys, hourMinute, isoWeekday, isLastDayOfMonth } from './time.js';
 
-const MEDALS = ['🥇', '🥈', '🥉'];
-const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
-const fmtXp = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+import { topBoard, LINE } from './style.js';
 
-function section(title, rows) {
-  if (!rows.length) return null;
-  return `${title}\n${rows.map((r, i) => `${MEDALS[i] || `${i + 1}.`} ${tag(r.user_id)} — ${fmtXp(r.xp)} XP`).join('\n')}`;
-}
+const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
 
 /** Construit le message du soir pour un groupe, ou null s'il n'y a rien à annoncer. */
 export async function buildDigest(store, group, ts = Date.now()) {
@@ -17,17 +12,16 @@ export async function buildDigest(store, group, ts = Date.now()) {
   const mentions = new Set();
   const add = async (title, period, limit) => {
     const rows = await store.top(group, period, limit);
-    const s = section(title, rows);
-    if (s) {
-      blocks.push(s);
+    if (rows.length) {
+      blocks.push(topBoard(title, rows, tag));
       rows.forEach((r) => mentions.add(r.user_id));
     }
   };
-  await add('🌙 *Classement du jour*', keys.day, 5);
-  if (isoWeekday(ts) === 7) await add('📅 *Classement de la semaine*', keys.week, 10);
-  if (isLastDayOfMonth(ts)) await add('🗓️ *Classement du mois*', keys.month, 10);
+  await add('CLASSEMENT DU JOUR', keys.day, 5);
+  if (isoWeekday(ts) === 7) await add('CLASSEMENT DE LA SEMAINE', keys.week, 10);
+  if (isLastDayOfMonth(ts)) await add('CLASSEMENT DU MOIS', keys.month, 10);
   if (!blocks.length) return null;
-  return { text: `${blocks.join('\n\n')}\n\n💬 Tape *.rank* pour ta fiche ou *.top* pour le classement général.`, mentions: [...mentions] };
+  return { text: `🌙 *Bilan du soir*\n\n${blocks.join('\n\n')}\n\n${LINE}\n💬 *.rank* pour ta fiche · *.top* pour le général`, mentions: [...mentions] };
 }
 
 export class DigestScheduler {

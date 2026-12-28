@@ -2,6 +2,7 @@
 // Contrairement à la bataille royale, personne ne s'inscrit et un message qui n'est pas une réponse est simplement ignoré.
 import { judge, norm } from '../core/text.js';
 import { scramble } from '../core/words.js';
+import { banner, LINE } from '../core/style.js';
 
 export const QG_DEFAULTS = { betweenMs: 4_000, lastRoundMs: 1_500, attemptGapMs: 800, xpWin: 10, xpParticipation: 3 };
 
@@ -145,9 +146,9 @@ export class QuickGame {
       }
     }
     if (this.rounds > 1 && this.participants.size) {
-      const lines = ranking.slice(0, 10).map(([jid, n], i) => `${MEDALS[i] || `${i + 1}.`} ${tag(jid)} — ${n} victoire${n > 1 ? 's' : ''}`);
+      const lines = ranking.slice(0, 10).map(([jid, n], i) => `${MEDALS[i] || `*${i + 1}.*`} ${tag(jid)} — *${n}* victoire${n > 1 ? 's' : ''}`);
       this.send(
-        `🏁 *Fin : ${this.kind.title}*\n\n${lines.length ? lines.join('\n') : 'Personne n’a marqué de point.'}${withXp ? '' : '\n\nℹ️ XP désactivé dans ce groupe : un admin peut l’activer avec *.xp on*.'}`,
+        `${banner('🏁', `FIN · ${this.kind.title.toUpperCase()}`)}\n\n${lines.length ? lines.join('\n') : 'Personne n’a marqué de point.'}\n${LINE}${withXp ? '' : '\nℹ️ XP désactivé dans ce groupe : un admin peut l’activer avec *.xp on*.'}`,
         ranking.slice(0, 10).map(([jid]) => jid),
       );
     }

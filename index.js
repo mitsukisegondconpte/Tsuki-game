@@ -14,6 +14,7 @@ import { periodKeys } from './core/time.js';
 import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
 import { DigestScheduler } from './core/digest.js';
+import { rankCard, topBoard, levelUpText, banner, LINE } from './core/style.js';
 
 const PREFIX = '.';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -22,10 +23,7 @@ const PERSO_TTL_MS = 30 * 60_000;
 
 const rt = { allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
-const levelMsg = (e) =>
-  e.titleChanged
-    ? `🎉 ${tag(e.user)} passe au rang *${e.toTitle}* (niveau ${e.to}) ! Tu quittes le rang ${e.fromTitle} 👏`
-    : `⬆️ ${tag(e.user)} passe au *niveau ${e.to}* (${e.toTitle}) !`;
+const levelMsg = (e) => levelUpText(e, tag);
 
 // Annonces groupées : on attend 2 s pour passer après le résultat d'une partie et éviter une rafale de messages.
 function announceLevel(e) {
@@ -46,7 +44,7 @@ function announceLevel(e) {
     }
     if (!items.length) return;
     try {
-      await sendToGroup(e.group, items.map(levelMsg).join('\n'), [...new Set(items.map((i) => i.user))]);
+      await sendToGroup(e.group, items.map(levelMsg).join('\n\n'), [...new Set(items.map((i) => i.user))]);
     } catch (err) {
       rt.log.error?.('[games] annonce de niveau échouée :', err?.message);
       for (const i of items) await Promise.resolve(rt.store.releaseSend(`level:${i.group}:${i.user}:${i.to}`)).catch(() => {});
@@ -168,28 +166,33 @@ async function isGroupAdmin(sock, group, jid) {
   }
 }
 
-const fmtXp = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
 const ownJid = (sock) => (sock.user?.id || '').replace(/:\d+@/, '@');
 const PERIODS = { jour: 'day', semaine: 'week', mois: 'month', general: 'all', général: 'all', '': 'all' };
 const XP_OFF = '📴 L’XP n’est pas activé dans ce groupe. Un admin peut l’activer avec *.xp on*.';
 
-const HELP =
-  `🎮 *Jeux du groupe*\n\n` +
-  `⚔️ *.br* — Bataille royale « Devine le perso »\n` +
-  `   ↳ *.br anime* ou *.br death note* pour choisir un univers\n` +
-  `   ↳ *.join* pour s'inscrire · *.brstart* démarrer · *.brstop* annuler\n\n` +
-  `⚡ *Jeux rapides* (le premier qui trouve gagne)\n` +
-  `   ↳ *.melange* [haiti] [nb] — mot mélangé\n` +
-  `   ↳ *.chiffre* — devine le nombre de 1 à 100\n` +
-  `   ↳ *.calcul* [nb] — calcul rapide\n` +
-  `   ↳ *.pendu* [haiti] — le pendu\n` +
-  `   ↳ *.quiz* [catégorie] [nb] — questions (réponds A/B/C/D ou en écrivant)\n` +
-  `   ↳ *.stopjeu* — arrêter le jeu en cours (admin / lanceur)\n\n` +
-  `🏅 *.rank* — ta fiche (niveau, XP, classement)\n` +
-  `🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*\n` +
-  `📊 *.xp* — état de l'XP · *.xp on* / *.xp off* (admins)\n\n` +
-  `💬 Quand l'XP est activé, chaque message utile rapporte un peu d'XP.`;
+const HELP = [
+  banner('🎮', 'JEUX DU GROUPE'),
+  '',
+  '⚔️ *BATAILLE ROYALE*',
+  '   *.br* · *.br anime* · *.br death note*',
+  '   *.join* s\'inscrire · *.brstart* lancer · *.brstop* annuler',
+  '',
+  '⚡ *JEUX RAPIDES* — le premier qui trouve gagne',
+  '   🔤 *.melange* [haiti] [nb] · mot mélangé',
+  '   🔢 *.chiffre* · devine de 1 à 100',
+  '   🧮 *.calcul* [nb] · calcul rapide',
+  '   🪢 *.pendu* [haiti] · le pendu',
+  '   ❓ *.quiz* [catégorie] [nb] · A/B/C/D ou réponse libre',
+  '   🛑 *.stopjeu* · arrêter (admin / lanceur)',
+  '',
+  LINE,
+  '🏅 *.rank* · ta fiche (niveau, XP, classement)',
+  '🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*',
+  '📊 *.xp* · état de l\'XP · *.xp on* / *.xp off* (admins)',
+  LINE,
+  '💬 XP activé : chaque message utile rapporte de l\'XP, les jeux encore plus !',
+].join('\n');
 
 export function register(sock, ctx = {}) {
   if (sock.__tsukiGames) return;
@@ -368,12 +371,17 @@ export function register(sock, ctx = {}) {
         const pl = await rt.store.getPlayer(group, target);
         return void (await say(
           group,
-          `🏅 *Fiche de ${tag(target)}*\n\n` +
-            `Niveau *${pr.level}* — ${pr.title}\n` +
-            `XP total : *${fmtXp(total)}* (prochain niveau : ${pr.next})\n` +
-            `Aujourd'hui ${fmtXp(xp[keys.day] || 0)} · Semaine ${fmtXp(xp[keys.week] || 0)} · Mois ${fmtXp(xp[keys.month] || 0)}\n` +
-            `Classement du groupe : *#${pos}*\n` +
-            `Victoires : ${pl?.wins || 0} · Parties : ${pl?.games || 0} · Série : ${pl?.streak || 0} j`,
+          rankCard({
+            tag: tag(target),
+            xp: total,
+            day: xp[keys.day] || 0,
+            week: xp[keys.week] || 0,
+            month: xp[keys.month] || 0,
+            position: pos,
+            wins: pl?.wins || 0,
+            games: pl?.games || 0,
+            streak: pl?.streak || 0,
+          }),
           [target],
         ));
       }
@@ -385,10 +393,8 @@ export function register(sock, ctx = {}) {
         const period = periodKeys()[PERIODS[label]];
         const rows = await rt.store.top(group, period, 10);
         if (!rows.length) return void (await say(group, 'Aucun classement pour le moment : lance une partie avec *.br* !'));
-        const medals = ['🥇', '🥈', '🥉'];
-        const title = { day: 'du jour', week: 'de la semaine', month: 'du mois', all: 'général' }[PERIODS[label]];
-        const lines = rows.map((r, i) => `${medals[i] || `${i + 1}.`} ${tag(r.user_id)} — ${fmtXp(r.xp)} XP`);
-        return void (await say(group, `🏆 *Classement ${title}*\n\n${lines.join('\n')}`, rows.map((r) => r.user_id)));
+        const title = { day: 'CLASSEMENT DU JOUR', week: 'CLASSEMENT DE LA SEMAINE', month: 'CLASSEMENT DU MOIS', all: 'CLASSEMENT GÉNÉRAL' }[PERIODS[label]];
+        return void (await say(group, `${topBoard(title, rows, tag)}\n\n${LINE}\n💬 *.rank* pour ta fiche · *.jeux* pour jouer`, rows.map((r) => r.user_id)));
       }
 
       default:

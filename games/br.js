@@ -1,6 +1,7 @@
 // Bataille royale « Devine le perso ».
 // Règle centrale : une fois la partie lancée, TOUT message d'un joueur vivant est une tentative de réponse.
 import { judge } from '../core/text.js';
+import { banner, LINE } from '../core/style.js';
 
 export const BR_DEFAULTS = {
   lobbyMs: 75_000,
@@ -320,8 +321,9 @@ export class BattleRoyale {
         }
       }
       if (i < 10) {
-        const score = `${p.points} pt${p.points > 1 ? 's' : ''}, ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''}`;
-        lines.push(`${MEDALS[i] || `${i + 1}.`} ${tag(p.jid)} — ${score}${withXp ? (active ? ` · +${gained} XP` : ' · inactif, pas d’XP') : ''}`);
+        const score = `${p.points} pt${p.points > 1 ? 's' : ''} · ${p.correct} bonne${p.correct > 1 ? 's' : ''} réponse${p.correct > 1 ? 's' : ''}${p.out ? ' · 💀' : ` · ${hearts(p.lives)}`}`;
+        const xpTxt = withXp ? (active ? ` · *+${gained} XP*` : ' · inactif, pas d’XP') : '';
+        lines.push(`${MEDALS[i] || `*${i + 1}.*`} ${tag(p.jid)}\n      ${score}${xpTxt}`);
       }
     }
     const top = rank[0];
@@ -334,7 +336,7 @@ export class BattleRoyale {
     else headline = `Bravo ${tag(top.jid)}, vainqueur de la partie (${top.lives} ❤️, ${top.points} pt${top.points > 1 ? 's' : ''}) !`;
     if (tie) headline += '\n🎲 Égalité parfaite : le vainqueur a été tiré au sort.';
     const note = withXp ? '' : '\n\nℹ️ XP désactivé dans ce groupe : un admin peut l’activer avec *.xp on*.';
-    this.send(`🏆 *FIN DE LA BATAILLE ROYALE*\n\n${headline}\n\n${lines.join('\n')}${note}`, rank.slice(0, 10).map((p) => p.jid));
+    this.send(`${banner('🏆', 'FIN DE LA BATAILLE ROYALE')}\n\n👑 ${headline}\n\n${LINE}\n${lines.join('\n')}\n${LINE}${note}`, rank.slice(0, 10).map((p) => p.jid));
     this.onEnd();
   }
 }
