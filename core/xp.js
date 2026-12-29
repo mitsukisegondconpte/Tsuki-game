@@ -5,7 +5,7 @@ import { AntiSpam } from './antispam.js';
 import { levelFromXp, titleFor } from './levels.js';
 
 export const XP_CONFIG = {
-  message: 10, // XP par message simple valide
+  message: 1000, // XP par message simple valide
   messageIntervalMs: 30_000, // au plus un message payant toutes les 30 s
   messageDailyCap: Infinity, // aucun plafond quotidien sur les messages simples (mettre un nombre pour en remettre un)
   minChars: 3,
