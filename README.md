@@ -123,3 +123,10 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 - **Lancer un jeu** (`.br`, `.melange`, `.chiffre`, `.calcul`, `.pendu`, `.quiz`) : admins du groupe et propriétaire du bot seulement. Tout le monde peut s'inscrire (`.join`) et jouer.
 - **`.interdit creole`** (admin) : active la règle dans le groupe ; **-100 XP** par message en créole (jamais sous 0), avertissement public (un par 20 s et par joueur). `.interdit creole off` ou `.autorise creole` pour la désactiver ; `.interdit` seul donne l'état.
 - Détection : listes de mots créoles (`core/creole.js`), heuristique : un message très court ou un seul mot ambigu peut passer, un message français n'est pas touché. Colonne Supabase `group_settings.creole_ban` (dans `sql/schema.sql`).
+
+## Fiche `.rank` en image (v1.8.0)
+
+- `.rank` envoie une **image paysage (640×220, JPEG ≈ 13 Ko)** : photo de profil WhatsApp **en rond**, niveau, barre d'XP + pourcentage à côté de la photo, classement du groupe, nombre de messages restants pour le niveau suivant (≈ XP restante ÷ XP par message). **Légende = la mention** du joueur.
+- Photo absente/privée → silhouette par défaut. Si `sharp` ou le rendu échoue → **repli automatique sur la fiche texte**.
+- Le texte est dessiné en **chemins vectoriels** (`data/font.json`, sous-ensemble ASCII de DejaVu Sans Bold, licence libre) : aucune police n'est nécessaire sur le serveur. Les accents sont retirés dans l'image (MAITRE).
+- `sharp` vient du bot (import dynamique) : le module reste sans dépendance. Rendu : `core/card.js`.

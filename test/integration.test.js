@@ -108,10 +108,21 @@ test('.rank et .top lisent l’XP accumulé', async () => {
   assert.equal(_runtime.engine.isEnabled(G), true); // activé par le test précédent
   _runtime.engine.award(G, U2, 40);
   await _runtime.engine.flush();
+  const n0 = sock.sent.length;
   await sock.say(U2, '.rank');
-  assert.match(sock.sent.at(-1).text, /Niveau \*1\*/);
-  assert.match(sock.sent.at(-1).text, /\*40\* XP/);
-  assert.match(sock.sent.at(-1).text, /#1/);
+  for (let i = 0; i < 100 && sock.sent.length === n0; i++) await new Promise((r) => setTimeout(r, 20)); // rendu image asynchrone
+  const last = sock.sent.at(-1);
+  if (last.image) {
+    // fiche image : JPEG, légende = mention seule
+    assert.equal(last.mimetype, 'image/jpeg');
+    assert.equal(last.image[0], 0xff);
+    assert.match(last.caption, /^@\d+$/);
+    assert.deepEqual(last.mentions, [U2]);
+  } else {
+    assert.match(last.text, /Niveau \*1\*/);
+    assert.match(last.text, /\*40\* XP/);
+    assert.match(last.text, /#1/);
+  }
   await sock.say(U2, '.top semaine');
   assert.match(sock.sent.at(-1).text, /CLASSEMENT DE LA SEMAINE/);
   await sock.say(U2, '.top blabla');

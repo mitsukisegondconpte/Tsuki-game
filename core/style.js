@@ -31,7 +31,7 @@ export const banner = (emoji, title) => `╭${LINE}╮\n   ${emoji} *${title}* $
 /** Avancement dans le niveau courant. */
 export function levelProgress(xp) {
   const level = levelFromXp(xp);
-  const from = xpForLevel(level);
+  const from = level === 1 ? 0 : xpForLevel(level);
   const to = xpForLevel(level + 1);
   const title = titleFor(level);
   return { level, title, from, to, fraction: (xp - from) / (to - from), left: Math.max(0, Math.ceil(to - xp)) };

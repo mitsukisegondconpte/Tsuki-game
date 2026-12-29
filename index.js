@@ -15,6 +15,7 @@ import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
 import { DigestScheduler } from './core/digest.js';
 import { detectCreole } from './core/creole.js';
+import { renderRankCard, fetchAvatar } from './core/card.js';
 import { rankCard, topBoard, levelUpText, banner, LINE } from './core/style.js';
 
 const PREFIX = '.';
@@ -423,6 +424,11 @@ export function register(sock, ctx = {}) {
         const total = xp[keys.all] || 0;
         const pr = progress(total);
         const pos = (await rt.store.countAbove(group, keys.all, total)) + 1;
+        // Fiche en image (photo ronde, légende = mention) ; repli sur la fiche texte si le rendu échoue.
+        const img = await renderRankCard({ avatar: await fetchAvatar(sock, target), xp: total, position: pos });
+        if (img) {
+          return void (await sock.sendMessage(group, { image: img, mimetype: 'image/jpeg', caption: tag(target), mentions: [target] }));
+        }
         const pl = await rt.store.getPlayer(group, target);
         return void (await say(
           group,
