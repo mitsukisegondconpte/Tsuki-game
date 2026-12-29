@@ -46,7 +46,9 @@ test('commandes : .jeux, .br + .join, partie déjà en cours, .brstop (admin seu
   assert.match(sock.sent.at(-1).text, /TOUT message/);
   await sock.say(U2, '.join');
   assert.match(sock.sent.at(-1).text, /est inscrit \(2 joueurs\)/);
-  await sock.say(U3, '.br');
+  await sock.say(U3, '.br'); // simple membre : refusé
+  assert.match(sock.sent.at(-1).text, /Seuls les \*admins\*/);
+  await sock.say(U1, '.br'); // admin : mais une partie est déjà en cours
   assert.match(sock.sent.at(-1).text, /déjà en cours/);
 
   const before = sock.sent.length;
@@ -179,7 +181,9 @@ test('jeux rapides : .chiffre, message normal ignoré, .join sans effet, .stopje
   await sock.say(U2, 'salut tout le monde');
   assert.equal(sock.sent.length, n); // message normal : pas de réponse du bot
   await sock.say(U2, '.join'); // pas de crash
-  await sock.say(U3, '.quiz');
+  await sock.say(U3, '.quiz'); // simple membre : refusé
+  assert.match(sock.sent.at(-1).text, /Seuls les \*admins\*/);
+  await sock.say(U1, '.quiz');
   assert.match(sock.sent.at(-1).text, /déjà en cours/);
   await sock.say(U3, '.stopjeu'); // ni hôte ni admin
   assert.ok(_runtime.games.has(G));
@@ -229,4 +233,58 @@ test('SupabaseStore.claimSend : insertion ignorée si la clé existe', async () 
   assert.equal(await store.claimSend('k'), true);
   assert.equal(await store.claimSend('k'), false);
   assert.match(calls[0].opt.headers.Prefer, /ignore-duplicates/);
+});
+
+test('lancer un jeu : réservé aux admins et au propriétaire du bot (tous les jeux)', async () => {
+  const sock = fakeSock('K');
+  register(sock, { log: silent });
+  _runtime.games.delete(G);
+  _runtime.owners.clear();
+  for (const c of ['.br', '.melange', '.chiffre', '.calcul', '.pendu', '.quiz']) {
+    await sock.say(U2, c); // U2 : simple membre
+    assert.match(sock.sent.at(-1).text, /Seuls les \*admins\*/, c);
+    assert.ok(!_runtime.games.has(G), c);
+  }
+  await sock.sayAsOwner('.chiffre'); // propriétaire du bot, sans être admin du groupe
+  assert.ok(_runtime.games.has(G));
+  await sock.say(U2, 'répondre 50'); // tout le monde peut jouer
+  await sock.sayAsOwner('.stopjeu');
+  assert.ok(!_runtime.games.has(G));
+});
+
+test('.interdit creole : admins seulement, pénalité -100 XP, message d’avertissement unique', async () => {
+  const sock = fakeSock('C');
+  register(sock, { log: silent });
+  _runtime.games.delete(G);
+  _runtime.owners.clear();
+  _runtime.creole.clear();
+  _runtime.creoleWarn.clear();
+  _runtime.engine.enabled.add(G);
+  await sock.say(U2, '.interdit creole'); // simple membre
+  assert.match(sock.sent.at(-1).text, /Seuls les admins/);
+  assert.ok(!_runtime.creole.has(G));
+  const n = sock.sent.length;
+  await sock.say(U2, 'mwen pa konnen kisa w ap di'); // règle inactive : rien ne se passe
+  assert.equal(sock.sent.length, n);
+  await sock.say(U1, '.interdit creole'); // admin
+  assert.match(sock.sent.at(-1).text, /CRÉOLE STRICTEMENT INTERDIT/);
+  assert.ok(_runtime.creole.has(G));
+  _runtime.engine.add(G, U2, 250);
+  await _runtime.engine.flush();
+  const base = (await _runtime.store.getUserXp(G, U2, ['all'])).all; // XP déjà gagné par U2 dans les tests précédents
+  await sock.say(U2, 'bonjou tout moun, sak pase');
+  const warn = sock.sent.at(-1);
+  assert.match(warn.text, /-100 XP/);
+  assert.deepEqual(warn.mentions, [U2]);
+  const after = sock.sent.length;
+  await sock.say(U2, 'mwen pa vle jwe jodi a'); // dans les 20 s : pénalisé sans nouveau message
+  assert.equal(sock.sent.length, after);
+  await _runtime.engine.penalize(G, 'attente', 1); // attend la fin des pénalités en cours
+  const xp = await _runtime.store.getUserXp(G, U2, ['all']);
+  assert.equal(xp.all, base - 200); // 2 messages en créole = 2 × -100
+  await sock.say(U2, 'salut tout le monde, on joue ?'); // français : pas de sanction
+  assert.equal((await _runtime.store.getUserXp(G, U2, ['all'])).all, base - 200);
+  await sock.say(U1, '.autorise creole');
+  assert.match(sock.sent.at(-1).text, /désactivée/);
+  assert.ok(!_runtime.creole.has(G));
 });

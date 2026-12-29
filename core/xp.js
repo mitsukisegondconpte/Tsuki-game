@@ -68,6 +68,36 @@ export class XpEngine {
     if (amount > 0) this.track(group, user, amount, ts);
   }
 
+  /**
+   * Retire de l'XP (pénalité). Jamais en dessous de 0 sur chaque période : on ne retire que ce que le joueur a.
+   * Retourne l'XP réellement retiré du total général.
+   */
+  penalize(group, user, amount, ts = this.now()) {
+    // Une pénalité à la fois : deux messages rapides ne doivent pas retirer deux fois le même reste d'XP.
+    const run = () => this._penalize(group, user, amount, ts);
+    const p = (this.penalties = (this.penalties || Promise.resolve()).then(run, run));
+    return p;
+  }
+
+  async _penalize(group, user, amount, ts) {
+    if (!this.isEnabled(group) || !(amount > 0)) return 0;
+    await this.flush(); // l'XP en attente compte
+    const keys = periodKeys(ts);
+    const cur = await this.store.getUserXp(group, user, Object.values(keys));
+    const rows = [];
+    let lost = 0;
+    for (const k of Object.values(keys)) {
+      const take = Math.min(amount, Math.max(0, cur[k] || 0));
+      if (take <= 0) continue;
+      rows.push({ group_id: group, user_id: user, period: k, xp: -take });
+      if (k === keys.all) lost = take;
+    }
+    if (rows.length) await this.store.addXp(rows);
+    const st = this.totals.get(`${group}|${user}`);
+    if (st && st.total != null) st.total -= lost; // le suivi de niveau reste juste
+    return lost;
+  }
+
   /** Détecte un passage de niveau. Le total est chargé de la base une seule fois par joueur, puis suivi en mémoire. */
   track(group, user, amount, ts) {
     if (!this.onLevelUp) return;

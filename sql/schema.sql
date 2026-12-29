@@ -42,6 +42,9 @@ create table if not exists public.group_settings (
   updated_at timestamptz not null default now()
 );
 
+-- Règles par groupe (v1.7) : créole interdit (.interdit creole).
+alter table public.group_settings add column if not exists creole_ban boolean not null default false;
+
 -- Journal des messages automatiques déjà envoyés : une clé ne peut être « réservée » qu'une seule fois,
 -- ce qui évite les doublons (redémarrage du bot, plusieurs sessions ou plusieurs instances).
 create table if not exists public.sent_log (

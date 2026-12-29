@@ -117,3 +117,9 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 
 - `core/style.js` : fiche joueur (`.rank`) avec barre de progression, rang et prochain palier ; classements (`.top`, bilan de 19 h) avec médailles et barres ; annonces de niveau / de rang ; fins de partie encadrées.
 - XP d'un message simple : **10 XP**, **sans plafond quotidien**, toujours 1 message payant par 30 s (et l'anti-spam). Réglable dans `core/xp.js` (`XP_CONFIG.message`, `messageDailyCap`).
+
+## Réservé aux admins + créole interdit (v1.7.0)
+
+- **Lancer un jeu** (`.br`, `.melange`, `.chiffre`, `.calcul`, `.pendu`, `.quiz`) : admins du groupe et propriétaire du bot seulement. Tout le monde peut s'inscrire (`.join`) et jouer.
+- **`.interdit creole`** (admin) : active la règle dans le groupe ; **-100 XP** par message en créole (jamais sous 0), avertissement public (un par 20 s et par joueur). `.interdit creole off` ou `.autorise creole` pour la désactiver ; `.interdit` seul donne l'état.
+- Détection : listes de mots créoles (`core/creole.js`), heuristique : un message très court ou un seul mot ambigu peut passer, un message français n'est pas touché. Colonne Supabase `group_settings.creole_ban` (dans `sql/schema.sql`).

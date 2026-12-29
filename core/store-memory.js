@@ -5,6 +5,7 @@ export class MemoryStore {
     this.players = new Map();
     this.persos = null;
     this.groups = new Set();
+    this.creole = new Set();
     this.persistent = false;
   }
 
@@ -15,6 +16,15 @@ export class MemoryStore {
   async setGroupXp(group, on) {
     if (on) this.groups.add(group);
     else this.groups.delete(group);
+  }
+
+  async getCreoleGroups() {
+    return [...this.creole];
+  }
+
+  async setGroupCreole(group, on) {
+    if (on) this.creole.add(group);
+    else this.creole.delete(group);
   }
 
   /** Réserve une clé d'envoi : true la première fois, false ensuite. */

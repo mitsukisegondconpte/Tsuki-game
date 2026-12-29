@@ -14,6 +14,7 @@ import { periodKeys } from './core/time.js';
 import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
 import { DigestScheduler } from './core/digest.js';
+import { detectCreole } from './core/creole.js';
 import { rankCard, topBoard, levelUpText, banner, LINE } from './core/style.js';
 
 const PREFIX = '.';
@@ -21,7 +22,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { creole: new Set(), creoleWarn: new Map(), allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
 const levelMsg = (e) => levelUpText(e, tag);
 
@@ -84,7 +85,12 @@ function ensureRuntime(ctx) {
   rt.engine.start();
   rt.engine.onLevelUp = announceLevel;
 
-  rt.ready = rt.engine.load().catch((e) => rt.log.error?.('[games] lecture des groupes XP impossible :', e.message));
+  rt.ready = Promise.all([
+    rt.engine.load().catch((e) => rt.log.error?.('[games] lecture des groupes XP impossible :', e.message)),
+    Promise.resolve(rt.store.getCreoleGroups())
+      .then((l) => (rt.creole = new Set(l)))
+      .catch((e) => rt.log.warn?.('[games] règle créole non chargée (colonne creole_ban absente ? relance sql/schema.sql) :', e.message)),
+  ]);
   rt.digest = new DigestScheduler({ engine: rt.engine, store: rt.store, log: rt.log, send: sendToGroup });
   rt.ready.then(() => rt.digest.start());
 }
@@ -169,6 +175,8 @@ async function isGroupAdmin(sock, group, jid) {
 const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
 const ownJid = (sock) => (sock.user?.id || '').replace(/:\d+@/, '@');
 const PERIODS = { jour: 'day', semaine: 'week', mois: 'month', general: 'all', général: 'all', '': 'all' };
+const GAME_LOCK = '🔒 Seuls les *admins* du groupe et le *propriétaire du bot* peuvent lancer un jeu. Tout le monde peut y jouer !';
+const CREOLE_PENALTY = 100;
 const XP_OFF = '📴 L’XP n’est pas activé dans ce groupe. Un admin peut l’activer avec *.xp on*.';
 
 const HELP = [
@@ -190,6 +198,7 @@ const HELP = [
   '🏅 *.rank* · ta fiche (niveau, XP, classement)',
   '🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*',
   '📊 *.xp* · état de l\'XP · *.xp on* / *.xp off* (admins)',
+  '🚫 *.interdit creole* · créole interdit, -100 XP par message (admins)',
   LINE,
   '💬 XP activé : chaque message utile rapporte de l\'XP, les jeux encore plus !',
 ].join('\n');
@@ -226,6 +235,23 @@ export function register(sock, ctx = {}) {
     const game = rt.games.get(group);
     const admin = async () => fromMe || (await isGroupAdmin(sock, group, sender));
 
+    // Règle « créole interdit » (activée par un admin avec .interdit creole) : -100 XP, quel que soit le jeu en cours.
+    if (!isCommand && !fromMe && rt.creole.has(group) && detectCreole(text)) {
+      let lost = 0;
+      try {
+        lost = await rt.engine.penalize(group, sender, CREOLE_PENALTY);
+      } catch (e) {
+        rt.log.error?.('[games] pénalité créole échouée :', e?.message);
+      }
+      const k = `${group}|${sender}`;
+      if (Date.now() - (rt.creoleWarn.get(k) || 0) > 20_000) {
+        rt.creoleWarn.set(k, Date.now());
+        const sanction = !rt.engine.isEnabled(group) ? '' : lost > 0 ? `\n💸 *-${lost} XP* pour ${tag(sender)}` : `\n💸 ${tag(sender)} n'a plus d'XP à perdre… mais la règle reste la règle !`;
+        await say(group, `🚫 *CRÉOLE STRICTEMENT INTERDIT !* 🚫\n${tag(sender)}, ici on parle une autre langue. Chaque message en créole = -${CREOLE_PENALTY} XP.${sanction}`, [sender]);
+      }
+      return;
+    }
+
     // Pendant une bataille royale, un message d'un joueur vivant est une tentative, pas un message simple.
     if (game?.consumesAll && game.handles(sender) && !isCommand) return game.onMessage(sender, text);
     // Jeu rapide : une réponse est consommée ; tout autre message reste un message normal.
@@ -252,6 +278,33 @@ export function register(sock, ctx = {}) {
       case 'jeux':
       case 'games':
         return void (await say(group, HELP));
+
+      case 'interdit':
+      case 'autorise': {
+        const rule = norm(args[0] || '');
+        const off = cmd === 'autorise' || norm(args[1] || '') === 'off';
+        if (!rule) {
+          return void (await say(group, `🚫 Règle *créole* : ${rt.creole.has(group) ? '*activée* (-' + CREOLE_PENALTY + ' XP par message)' : 'désactivée'}.\nAdmins : *.interdit creole* pour activer · *.interdit creole off* ou *.autorise creole* pour désactiver.`));
+        }
+        if (rule !== 'creole') return void (await say(group, 'Règle inconnue. Disponible : *.interdit creole*'));
+        if (!(await admin())) return void (await say(group, '🔒 Seuls les admins du groupe peuvent activer cette règle.'));
+        const on = !off;
+        if (on === rt.creole.has(group)) return void (await say(group, `La règle créole est déjà ${on ? 'activée' : 'désactivée'} dans ce groupe.`));
+        try {
+          await rt.store.setGroupCreole(group, on);
+        } catch (e) {
+          rt.log.error?.('[games] .interdit :', e.message);
+          return void (await say(group, '⚠️ Impossible d’enregistrer cette règle pour le moment (base de données).'));
+        }
+        if (on) rt.creole.add(group);
+        else rt.creole.delete(group);
+        return void (await say(
+          group,
+          on
+            ? `🚫 *CRÉOLE STRICTEMENT INTERDIT* dans ce groupe !\nChaque message en créole = *-${CREOLE_PENALTY} XP*.${rt.engine.isEnabled(group) ? '' : '\n⚠️ L’XP n’est pas activé : active-le avec *.xp on* pour que la sanction s’applique.'}`
+            : '✅ Règle créole *désactivée* : on peut de nouveau parler créole.',
+        ));
+      }
 
       case 'xp': {
         const sub = norm(arg);
@@ -282,6 +335,7 @@ export function register(sock, ctx = {}) {
       }
 
       case 'br': {
+        if (!(await admin())) return void (await say(group, GAME_LOCK));
         if (game) return void (await say(group, '⚔️ Une partie est déjà en cours dans ce groupe.'));
         const all = await loadPersos();
         const f = norm(arg);
@@ -309,6 +363,7 @@ export function register(sock, ctx = {}) {
       case 'calcul':
       case 'pendu':
       case 'quiz': {
+        if (!(await admin())) return void (await say(group, GAME_LOCK));
         if (game) return void (await say(group, '🎮 Un jeu est déjà en cours dans ce groupe. (*.stopjeu* pour l’arrêter)'));
         const words = arg.split(/\s+/).filter(Boolean);
         const numArg = words.find((w) => /^\d{1,2}$/.test(w));
