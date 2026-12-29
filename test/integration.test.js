@@ -299,3 +299,13 @@ test('.interdit creole : admins seulement, pénalité -100 XP, message d’avert
   assert.match(sock.sent.at(-1).text, /désactivée/);
   assert.ok(!_runtime.creole.has(G));
 });
+
+test('relais : un bot secondaire reste muet quand le bot principal est dans le groupe', async () => {
+  const sock = fakeSock('5091111');
+  sock.groupMetadata = async () => ({ participants: [{ id: U1, admin: 'admin' }, { id: '50932596504@s.whatsapp.net' }] });
+  const R = '120363000000000077@g.us';
+  register(sock, { log: silent });
+  sock.ev.emit('messages.upsert', { type: 'notify', messages: [{ key: { remoteJid: R, participant: U1, fromMe: false }, pushName: 'T', message: { conversation: '.jeux' } }] });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(sock.sent.length, 0);
+});

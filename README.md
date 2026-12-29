@@ -130,3 +130,10 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 - Photo absente/privée → silhouette par défaut. Si `sharp` ou le rendu échoue → **repli automatique sur la fiche texte**.
 - Le texte est dessiné en **chemins vectoriels** (`data/font.json`, sous-ensemble ASCII de DejaVu Sans Bold, licence libre) : aucune police n'est nécessaire sur le serveur. Les accents sont retirés dans l'image (MAITRE).
 - `sharp` vient du bot (import dynamique) : le module reste sans dépendance. Rendu : `core/card.js`.
+
+## Relais entre plusieurs bots (v1.8.1)
+
+- Un seul bot gère un groupe : le **bot principal**, par défaut `50932596504` (variable `GAMES_PRIMARY` ou `ctx.primary` pour changer ; vide = désactivé).
+- Tout autre bot **se tait** (pas d'XP, pas de commandes, pas de jeux, pas de classement de 19 h ni d'annonce de niveau) dans les groupes où le principal est membre ; dans les autres groupes il fonctionne normalement.
+- L'XP est de toute façon partagé via Supabase : aucune perte, et plus de doublons. Présence du principal vérifiée via `groupMetadata` (cache 60 s) ; en cas d'erreur, le bot continue à servir.
+- Limite : si le principal est dans le groupe mais **éteint**, le groupe reste muet. Les deux bots doivent charger le même module.

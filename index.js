@@ -15,6 +15,7 @@ import { progress } from './core/levels.js';
 import { norm } from './core/text.js';
 import { DigestScheduler } from './core/digest.js';
 import { detectCreole } from './core/creole.js';
+import { Relay } from './core/relay.js';
 import { renderRankCard, fetchAvatar } from './core/card.js';
 import { rankCard, topBoard, levelUpText, banner, LINE } from './core/style.js';
 
@@ -23,9 +24,14 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OWNER_TTL_MS = 10 * 60_000;
 const PERSO_TTL_MS = 30 * 60_000;
 
-const rt = { creole: new Set(), creoleWarn: new Map(), allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
+const rt = { relay: null, creole: new Set(), creoleWarn: new Map(), allSocks: new Set(), digest: null, socks: new Map(), levelQueue: new Map(), bank: null, quiz: null, engine: null, store: null, ready: null, games: new Map(), owners: new Map(), persos: null, persosAt: 0, log: console };
 
 const levelMsg = (e) => levelUpText(e, tag);
+
+async function canSendHere(g) {
+  for (const s of rt.allSocks) if (!(await rt.relay.yields(s, g))) return true;
+  return false;
+}
 
 // Annonces groupées : on attend 2 s pour passer après le résultat d'une partie et éviter une rafale de messages.
 function announceLevel(e) {
@@ -37,6 +43,7 @@ function announceLevel(e) {
     rt.levelQueue.delete(e.group);
     // Une annonce de niveau n'est faite qu'une fois par joueur et par niveau, même après un redémarrage.
     const items = [];
+    if (!(await canSendHere(e.group))) return; // le bot principal annonce
     for (const i of q.items) {
       try {
         if (await rt.store.claimSend(`level:${i.group}:${i.user}:${i.to}`)) items.push(i);
@@ -59,8 +66,11 @@ function announceLevel(e) {
 async function sendToGroup(group, text, mentions = []) {
   const first = rt.socks.get(group);
   const order = [first, ...[...rt.allSocks].filter((s) => s !== first)].filter(Boolean);
+  const mine = [];
+  for (const s of order) if (!(await rt.relay?.yields(s, group))) mine.push(s);
+  if (!mine.length) throw new Error('relais : le bot principal gère ce groupe');
   let lastErr = new Error('aucune session connectée');
-  for (const s of order) {
+  for (const s of mine) {
     try {
       await s.sendMessage(group, { text, mentions });
       rt.socks.set(group, s);
@@ -75,6 +85,8 @@ async function sendToGroup(group, text, mentions = []) {
 function ensureRuntime(ctx) {
   if (rt.engine) return;
   rt.log = ctx.log || console;
+  // Bot principal (relais) : GAMES_PRIMARY, ex. 50932596504. Les autres bots se taisent dans les groupes où il est présent.
+  rt.relay = new Relay({ primary: ctx.primary ?? process.env.GAMES_PRIMARY ?? '50932596504' });
   const url = ctx.supabase?.url || process.env.SUPABASE_URL;
   const key = ctx.supabase?.key || process.env.SUPABASE_SERVICE_KEY;
   if (url && key) rt.store = new SupabaseStore({ url, key });
@@ -92,7 +104,7 @@ function ensureRuntime(ctx) {
       .then((l) => (rt.creole = new Set(l)))
       .catch((e) => rt.log.warn?.('[games] règle créole non chargée (colonne creole_ban absente ? relance sql/schema.sql) :', e.message)),
   ]);
-  rt.digest = new DigestScheduler({ engine: rt.engine, store: rt.store, log: rt.log, send: sendToGroup });
+  rt.digest = new DigestScheduler({ canSend: canSendHere, engine: rt.engine, store: rt.store, log: rt.log, send: sendToGroup });
   rt.ready.then(() => rt.digest.start());
 }
 
@@ -227,6 +239,7 @@ export function register(sock, ctx = {}) {
     if (fromMe && !text.startsWith(PREFIX)) return;
     const sender = fromMe ? ownJid(sock) : m.key.participant || m.participant;
     if (!sender) return;
+    if (await rt.relay.yields(sock, group)) return; // le bot principal gère ce groupe
     if (!claim(group, sessionId)) return;
     rt.socks.set(group, sock);
     await rt.ready;

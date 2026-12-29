@@ -26,8 +26,8 @@ export async function buildDigest(store, group, ts = Date.now()) {
 
 export class DigestScheduler {
   /** send(group, text, mentions) doit rejeter en cas d'échec : on réessaiera au passage suivant. */
-  constructor({ engine, store, send, hour = 19, windowMin = 10, intervalMs = 60_000, now = () => Date.now(), log = console }) {
-    Object.assign(this, { engine, store, send, hour, windowMin, intervalMs, now, log });
+  constructor({ engine, store, send, canSend = async () => true, hour = 19, windowMin = 10, intervalMs = 60_000, now = () => Date.now(), log = console }) {
+    Object.assign(this, { engine, store, send, canSend, hour, windowMin, intervalMs, now, log });
     this.done = new Set();
     this.timer = null;
     this.running = false;
@@ -57,6 +57,7 @@ export class DigestScheduler {
       for (const group of [...this.engine.enabled]) {
         const key = `${day}|${group}`;
         if (this.done.has(key)) continue;
+        if (!(await this.canSend(group).catch(() => true))) continue; // un autre bot (principal) s'en charge
         const logKey = `digest:${day}:${group}`;
         let claimed = false;
         try {
