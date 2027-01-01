@@ -239,9 +239,11 @@ export function register(sock, ctx = {}) {
     const fromMe = !!m.key.fromMe;
     const x = unwrap(m);
     const text = textOf(x).trim();
-    if (!text) return;
+    // Un vote de sondage n'a pas de texte : il n'est traité que pendant une partie d'imposteur.
+    const pollVote = rt.games.get(group) instanceof ImposteurGame ? x.pollUpdateMessage : null;
+    if (!text && !pollVote) return;
     // Le propriétaire du numéro jumelé peut utiliser les commandes ; ses autres messages (et les réponses du bot) sont ignorés.
-    if (fromMe && !text.startsWith(PREFIX)) return;
+    if (fromMe && !pollVote && !text.startsWith(PREFIX)) return;
     const sender = fromMe ? ownJid(sock) : m.key.participant || m.participant;
     if (!sender) return;
     if (await rt.relay.yields(sock, group)) return; // le bot principal gère ce groupe
@@ -252,6 +254,17 @@ export function register(sock, ctx = {}) {
     const name = m.pushName || '';
     const isCommand = text.startsWith(PREFIX);
     const game = rt.games.get(group);
+    if (pollVote) {
+      if (game instanceof ImposteurGame) {
+        const ids = (list) => [...new Set(list.filter(Boolean).map((j) => j.replace(/:\d+@/, '@')))];
+        const me = [sock.user?.id, sock.user?.lid, sock.user?.phoneNumber];
+        game.pollVote(sender, pollVote, {
+          creators: ids(me),
+          voters: ids(fromMe ? me : [sender, m.key.participantAlt, m.key.participantPn]),
+        });
+      }
+      return;
+    }
     const admin = async () => fromMe || (await isGroupAdmin(sock, group, sender));
     // Adresse des messages privés : le numéro si WhatsApp ne donne qu'un identifiant @lid dans le groupe.
     const dm = fromMe ? sender : [m.key.participantAlt, m.key.participantPn].find((j) => j?.endsWith('@s.whatsapp.net')) || sender;
@@ -276,7 +289,7 @@ export function register(sock, ctx = {}) {
     // Pendant une bataille royale, un message d'un joueur vivant est une tentative, pas un message simple.
     if (game?.consumesAll && game.handles(sender) && !isCommand) return game.onMessage(sender, text);
     // Jeu rapide : une réponse est consommée ; tout autre message reste un message normal.
-    if (game && !game.consumesAll && !isCommand && game.onMessage(sender, text)) return;
+    if (game && !game.consumesAll && !isCommand && game.onMessage(sender, text, m.key)) return;
 
     if (!isCommand) {
       const r = rt.engine.onMessage({
@@ -454,6 +467,8 @@ export function register(sock, ctx = {}) {
           log: rt.log,
           send: (t, mentions) => live().sendMessage(group, { text: t, mentions }),
           sendPrivate: (jid, t) => live().sendMessage(jid, { text: t }),
+          sendPoll: (pollName, values) => live().sendMessage(group, { poll: { name: pollName, values, selectableCount: 1 } }),
+          deleteMessage: (key) => live().sendMessage(group, { delete: key }),
           onEnd: () => {
             if (rt.games.get(group) === g) rt.games.delete(group);
           },
@@ -479,7 +494,7 @@ export function register(sock, ctx = {}) {
 
       // Alternatives aux messages libres (nécessaires au propriétaire du numéro jumelé).
       case 'indice':
-        if (game instanceof ImposteurGame) game.clue(sender, arg);
+        if (game instanceof ImposteurGame) game.clue(sender, arg, m.key);
         return;
 
       case 'devine':

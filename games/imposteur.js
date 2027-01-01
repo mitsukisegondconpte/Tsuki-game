@@ -3,11 +3,12 @@
 // Le mot secret ne doit apparaître ni dans les logs ni dans le groupe avant la fin.
 import { norm } from '../core/text.js';
 import { banner, LINE, MEDALS } from '../core/style.js';
+import { decryptVote, optionHash } from '../core/poll.js';
 
 export const IMP_DEFAULTS = {
   lobbyMs: 90_000,
   minPlayers: 3,
-  maxPlayers: 15,
+  maxPlayers: 12, // un sondage WhatsApp accepte 12 options au plus
   dmTimeoutMs: 20_000, // au-delà, le message privé est considéré comme échoué
   clueMs: 60_000, // temps de parole de chaque joueur
   clueRounds: 1,
@@ -28,6 +29,15 @@ const RANK_IMPOSTOR_WIN = 2;
 const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
 const sec = (ms) => Math.round(ms / 1000);
 
+/** Le texte contient-il le mot secret ? (casse, accents, pluriel et lettres espacées compris) */
+export function containsWord(text, word) {
+  const w = norm(word);
+  const tokens = norm(text).split(' ');
+  if (tokens.some((t) => t === w || t === `${w}s` || t === `${w}x`)) return true;
+  // « m o n t a g n e » : on recolle les suites de lettres isolées.
+  return tokens.map((t) => (t.length === 1 ? t : ' ')).join('').split(' ').includes(w);
+}
+
 /** Réglages facultatifs lus dans les variables d'environnement. */
 export function impostorConfigFromEnv(env = process.env) {
   const cfg = {};
@@ -41,10 +51,14 @@ export function impostorConfigFromEnv(env = process.env) {
 }
 
 export class ImposteurGame {
-  constructor({ groupId, send, sendPrivate, xp, store, words, label = '', cfg = {}, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
+  constructor({ groupId, send, sendPrivate, sendPoll, deleteMessage, xp, store, words, label = '', cfg = {}, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
     this.groupId = groupId;
     this._send = send;
     this._sendPrivate = sendPrivate;
+    this._sendPoll = sendPoll;
+    this._delete = deleteMessage;
+    this.poll = null; // { id, secret, options: empreinte -> jid }
+    this.round = 0; // numéro du vote en cours
     this.xp = xp;
     this.store = store;
     this.words = words;
@@ -233,7 +247,7 @@ export class ImposteurGame {
     });
   }
 
-  clue(jid, text) {
+  clue(jid, text, key) {
     if (jid !== this.current()) return false;
     const t = String(text || '').trim();
     if (!t) return false;
@@ -241,7 +255,17 @@ export class ImposteurGame {
       this.send(`✂️ ${tag(jid)}, indice trop long (${this.cfg.maxClueLen} caractères maximum).`, [jid]);
       return true;
     }
-    // Aucun contrôle « contient le mot secret » : un refus confirmerait le mot à l'imposteur.
+    // Pas de contrôle pour l'imposteur : un refus lui confirmerait qu'il a trouvé le mot.
+    if (jid !== this.impostor && containsWord(t, this.word)) {
+      if (key && this._delete) {
+        // Suppression possible seulement si le bot est admin du groupe.
+        Promise.resolve()
+          .then(() => this._delete(key))
+          .catch(() => this.log.warn?.('[imposteur] suppression d’un indice impossible.'));
+      }
+      this.send(`🚫 ${tag(jid)}, indice refusé : le mot secret est interdit. Donne un autre indice.`, [jid]);
+      return true;
+    }
     this.players.get(jid).active = true;
     this.clues.push({ jid, text: t });
     this.nextTurn();
@@ -249,8 +273,8 @@ export class ImposteurGame {
   }
 
   /** Message de groupe sans préfixe : vrai s'il a été utilisé par le jeu. */
-  onMessage(jid, text) {
-    if (this.phase === 'CLUES') return this.clue(jid, text);
+  onMessage(jid, text, key) {
+    if (this.phase === 'CLUES') return this.clue(jid, text, key);
     if (this.phase === 'GUESSING') return this.guess(jid, text);
     return false;
   }
@@ -272,13 +296,52 @@ export class ImposteurGame {
     this.votes = new Map();
     const list = this.candidates.map((j) => `${this.order.indexOf(j) + 1}. ${tag(j)}`).join('\n');
     this.send(
-      `🗳️ *${this.revote ? 'NOUVEAU VOTE (égalité)' : 'VOTE'}* (${sec(this.cfg.voteMs)} s)\n${list}\n\nTape *.vote numéro* ou *.vote @joueur*`,
+      `🗳️ *${this.revote ? 'NOUVEAU VOTE (égalité)' : 'VOTE'}* (${sec(this.cfg.voteMs)} s)\n${list}\n\nRéponds au sondage (ou *.vote numéro*). *Ton premier choix est définitif.*`,
       this.candidates,
     );
+    this.publishPoll();
     this.after(this.cfg.voteMs, () => this.tally());
   }
 
-  /** `target` : numéro affiché ou jid mentionné. */
+  async publishPoll() {
+    const round = ++this.round;
+    this.poll = null;
+    if (!this._sendPoll) return;
+    const options = new Map();
+    const values = this.candidates.map((jid) => {
+      const n = this.order.indexOf(jid) + 1;
+      const label = `${n}. ${this.players.get(jid).name?.slice(0, 40) || `Joueur ${n}`}`;
+      options.set(optionHash(label), jid);
+      return label;
+    });
+    try {
+      const sent = await this._sendPoll('Qui est l’imposteur ?', values);
+      const secret = sent?.message?.messageContextInfo?.messageSecret;
+      if (!sent?.key?.id || !secret) throw new Error('clé du sondage absente');
+      if (round === this.round && this.phase === 'VOTING') this.poll = { id: sent.key.id, secret, options };
+    } catch (e) {
+      this.log.warn?.('[imposteur] sondage indisponible :', e?.message);
+      if (round === this.round && this.phase === 'VOTING') this.send('⚠️ Sondage indisponible : votez avec *.vote numéro*.');
+    }
+  }
+
+  /** Vote reçu par le sondage. `ids` : toutes les formes (numéro, @lid) du créateur et du votant. */
+  pollVote(voter, update, ids) {
+    const poll = this.poll;
+    if (this.phase !== 'VOTING' || !poll || !this.players.has(voter)) return false;
+    if (update?.pollCreationMessageKey?.id !== poll.id) return false;
+    const hashes = decryptVote({ vote: update.vote, secret: poll.secret, pollId: poll.id, ...ids });
+    if (!hashes) {
+      this.log.warn?.('[imposteur] vote de sondage illisible.');
+      this.send(`⚠️ ${tag(voter)}, je n’arrive pas à lire ton vote : tape *.vote numéro*.`, [voter]);
+      return false;
+    }
+    const target = poll.options.get(hashes[0]);
+    if (!target || this.votes.get(voter) === target) return false; // vote retiré ou répété
+    return this.vote(voter, target);
+  }
+
+  /** `target` : numéro affiché ou jid. */
   vote(voter, target) {
     if (this.phase !== 'VOTING' || !this.players.has(voter)) return false; // non-joueurs ignorés
     if (this.votes.has(voter)) {

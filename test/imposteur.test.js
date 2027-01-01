@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { ImposteurGame, impostorConfigFromEnv, RANK_PERIOD } from '../games/imposteur.js';
+import { ImposteurGame, impostorConfigFromEnv, containsWord, RANK_PERIOD } from '../games/imposteur.js';
 import { register, _runtime } from '../index.js';
 import { XpEngine } from '../core/xp.js';
 import { MemoryStore } from '../core/store-memory.js';
+import { optionHash } from '../core/poll.js';
+import { createCipheriv, hkdfSync, randomBytes } from 'node:crypto';
 import { FakeClock, silent } from './helpers.js';
 
 const G = '120363000000000077@g.us';
@@ -139,7 +141,12 @@ test('indices : ordre imposé, passage automatique, longueur, délai dépassé',
   assert.equal(s.game.current(), b);
   await s.clock.advance(s.game.cfg.clueMs);
   assert.equal(s.game.current(), c);
-  s.game.onMessage(c, WORD); // accepté sans commentaire : un refus confirmerait le mot
+  assert.notEqual(c, s.game.impostor);
+  assert.equal(s.game.onMessage(c, `les ${WORD}s`, { id: 'm1' }), true); // refusé : le tour reste au même joueur
+  assert.equal(s.game.current(), c);
+  assert.match(s.last(), /refusé/);
+  assert.ok(!s.out.join('\n').includes(WORD));
+  s.game.onMessage(c, 'neige');
   assert.equal(s.game.phase, 'DISCUSSION');
   assert.equal(s.game.clues.length, 2);
 });
@@ -267,7 +274,11 @@ test('intégration : commandes, droits, numéro @lid, isolation entre groupes', 
   const H2 = '120363000000000082@g.us';
   const LID = '111222333@lid';
   const sock = { ev: new EventEmitter(), sent: [], user: { id: '50955555555:1@s.whatsapp.net' } };
-  sock.sendMessage = async (jid, content) => sock.sent.push({ jid, ...content });
+  const secret = randomBytes(32);
+  sock.sendMessage = async (jid, content) => {
+    sock.sent.push({ jid, ...content });
+    if (content.poll) return { key: { id: 'PI' }, message: { messageContextInfo: { messageSecret: secret } } };
+  };
   sock.groupMetadata = async () => ({ participants: [{ id: P[0], admin: 'admin' }] });
   register(sock, { log: silent, primary: '', sessionId: 'imp' });
   const say = async (group, from, message, key = {}) => {
@@ -305,12 +316,18 @@ test('intégration : commandes, droits, numéro @lid, isolation entre groupes', 
   await cmd(H1, g1.current(), 'trois');
   assert.equal(g1.phase, 'DISCUSSION');
   g1.openVote(g1.order);
-  const [a, b] = g1.order;
+  await tick();
+  const [a, b, c] = g1.order;
+  const poll = sock.sent.findLast((m) => m.poll).poll;
+  assert.equal(poll.selectableCount, 1);
+  const ballot = encryptVote(secret, 'PI', '50955555555@s.whatsapp.net', c, poll.values[0]);
+  await say(H1, c, { pollUpdateMessage: ballot });
+  assert.equal(g1.votes.get(c), a);
   await say(H1, a, { extendedTextMessage: { text: '.vote @x', contextInfo: { mentionedJid: [b] } } });
   assert.equal(g1.votes.get(a), b);
 
   await cmd(H1, P[1], '.imposteur info');
-  assert.match(last(), /1\/3 votes/);
+  assert.match(last(), /2\/3 votes/);
   await cmd(H1, P[1], '.imposteur stop');
   assert.ok(_runtime.games.has(H1));
   await cmd(H1, P[0], '.imposteur stop');
@@ -325,4 +342,58 @@ test('intégration : commandes, droits, numéro @lid, isolation entre groupes', 
   await _runtime.store.addXp([{ group_id: H1, user_id: P[1], period: RANK_PERIOD, xp: 3 }]);
   await cmd(H1, P[1], '.imposteur classement');
   assert.match(last(), /CLASSEMENT IMPOSTEUR[\s\S]*3\* pts/);
+});
+
+// Chiffre un vote comme le fait un téléphone.
+function encryptVote(secret, pollId, creator, voter, option) {
+  const iv = randomBytes(12);
+  const key = Buffer.from(hkdfSync('sha256', secret, Buffer.alloc(32), Buffer.from(`${pollId}${creator}${voter}Poll Vote`), 32));
+  const c = createCipheriv('aes-256-gcm', key, iv);
+  c.setAAD(Buffer.from(`${pollId}\u0000${voter}`));
+  const plain = Buffer.concat([Buffer.from([0x0a, 32]), Buffer.from(optionHash(option), 'hex')]);
+  return { pollCreationMessageKey: { id: pollId }, vote: { encIv: iv, encPayload: Buffer.concat([c.update(plain), c.final(), c.getAuthTag()]) } };
+}
+
+test('mot secret dans un indice : détection', () => {
+  for (const t of ['Montagne', 'des montagnes !', 'm o n t a g n e', 'la MONTAGNE.']) assert.ok(containsWord(t, WORD), t);
+  for (const t of ['mont', 'montagnard', 'haute']) assert.ok(!containsWord(t, WORD), t);
+});
+
+test('sondage : publié au vote, déchiffré, premier choix définitif', async () => {
+  const s = await setup();
+  const secret = randomBytes(32);
+  const polls = [];
+  s.game._sendPoll = async (name, values) => {
+    polls.push({ name, values });
+    return { key: { id: `POLL${polls.length}` }, message: { messageContextInfo: { messageSecret: secret } } };
+  };
+  await toVote(s);
+  await tick();
+  assert.equal(polls[0].values.length, 3);
+  const g = s.game;
+  const [a, b, c] = g.order;
+  const BOT = '999@lid';
+  const ids = (voter) => ({ creators: ['50955555555@s.whatsapp.net', BOT], voters: [voter] });
+  const ballot = (voter, i) => encryptVote(secret, 'POLL1', BOT, voter, polls[0].values[i]);
+
+  assert.equal(g.pollVote(OUT, ballot(OUT, 0), ids(OUT)), false); // non-joueur
+  assert.equal(g.pollVote(a, ballot(a, 0), ids(a)), false); // soi-même
+  assert.equal(g.pollVote(a, ballot(a, 1), ids(a)), true);
+  assert.equal(g.pollVote(a, ballot(a, 2), ids(a)), false); // changement refusé
+  assert.equal(g.votes.get(a), b);
+  assert.equal(g.pollVote(b, ballot(b, 0), ids(b)), true);
+  assert.equal(g.pollVote(c, ballot(c, 0), ids(c)), true);
+  await tick();
+  assert.notEqual(g.phase, 'VOTING');
+});
+
+test('sondage en échec : repli sur .vote', async () => {
+  const s = await setup();
+  s.game._sendPoll = async () => {
+    throw new Error('refusé');
+  };
+  await toVote(s);
+  await tick();
+  assert.match(s.last(), /Sondage indisponible/);
+  assert.equal(s.game.vote(s.game.order[0], '2'), true);
 });
