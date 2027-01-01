@@ -137,3 +137,25 @@ Table `sent_log` : chaque message automatique (classement du soir, annonce de ni
 - Tout autre bot **se tait** (pas d'XP, pas de commandes, pas de jeux, pas de classement de 19 h ni d'annonce de niveau) dans les groupes où le principal est membre ; dans les autres groupes il fonctionne normalement.
 - L'XP est de toute façon partagé via Supabase : aucune perte, et plus de doublons. Présence du principal vérifiée via `groupMetadata` (cache 60 s) ; en cas d'erreur, le bot continue à servir.
 - Limite : si le principal est dans le groupe mais **éteint**, le groupe reste muet. Les deux bots doivent charger le même module.
+
+## Imposteur (v1.9.0)
+
+Tous les joueurs reçoivent le même mot secret en privé, sauf l'imposteur, qui est seulement prévenu de son rôle.
+
+| Commande | Effet |
+|---|---|
+| `.imposteur` `[haiti]` | ouvre une partie (admins et propriétaire du bot, comme les autres jeux) |
+| `.join` | s'inscrire (3 à 15 joueurs) |
+| `.start` | lancer (créateur ou admin) ; sinon départ automatique après 90 s |
+| `.vote n°` / `.vote @joueur` | voter |
+| `.indice texte` / `.devine mot` | variantes des messages libres (indispensables depuis le compte jumelé) |
+| `.imposteur info` / `stop` / `classement` | état, arrêt (créateur ou admin), classement |
+
+Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s) → discussion (60 s) → vote (60 s) → dernière chance.
+
+- **Égalité :** un seul nouveau vote entre les ex æquo ; nouvelle égalité = victoire de l'imposteur. Aucun vote = victoire de l'imposteur.
+- **Dernière chance :** l'imposteur démasqué a un essai pour deviner le mot et voler la victoire.
+- **Message privé en échec** (erreur ou 20 s sans réponse) : partie annulée. Un envoi accepté ne garantit pas la réception.
+- **XP** (si `.xp on`) : participation 3, joueur gagnant 20, imposteur gagnant 40, plafond quotidien de jeu habituel. Rien pour qui n'a ni parlé ni voté.
+- **Classement** : 1 pt par victoire en joueur, 2 en imposteur, dans `player_xp` (période `imp:all`), seulement avec l'XP activé. Aucun changement de schéma.
+- **Variables facultatives** : `IMPOSTEUR_CLUE_S`, `IMPOSTEUR_DISCUSSION_S`, `IMPOSTEUR_VOTE_S`, `IMPOSTEUR_GUESS_S` (5 à 600 s), `IMPOSTEUR_GUESS=off`.

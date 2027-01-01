@@ -1,0 +1,405 @@
+// Jeu « Imposteur » : tous reçoivent le même mot secret en privé, sauf l'imposteur.
+// États : WAITING → STARTING → CLUES → DISCUSSION → VOTING → (GUESSING) → ENDED
+// Le mot secret ne doit apparaître ni dans les logs ni dans le groupe avant la fin.
+import { norm } from '../core/text.js';
+import { banner, LINE, MEDALS } from '../core/style.js';
+
+export const IMP_DEFAULTS = {
+  lobbyMs: 90_000,
+  minPlayers: 3,
+  maxPlayers: 15,
+  dmTimeoutMs: 20_000, // au-delà, le message privé est considéré comme échoué
+  clueMs: 60_000, // temps de parole de chaque joueur
+  clueRounds: 1,
+  maxClueLen: 60,
+  discussionMs: 60_000,
+  voteMs: 60_000,
+  guessMs: 30_000,
+  guess: true, // l'imposteur démasqué peut voler la victoire en devinant le mot
+  xpWin: 20,
+  xpImpostorWin: 40,
+  xpParticipation: 3,
+};
+
+export const RANK_PERIOD = 'imp:all'; // période à part dans player_xp : aucun changement de schéma
+const RANK_WIN = 1;
+const RANK_IMPOSTOR_WIN = 2;
+
+const tag = (jid) => `@${jid.split('@')[0].split(':')[0]}`;
+const sec = (ms) => Math.round(ms / 1000);
+
+/** Réglages facultatifs lus dans les variables d'environnement. */
+export function impostorConfigFromEnv(env = process.env) {
+  const cfg = {};
+  const durations = { IMPOSTEUR_CLUE_S: 'clueMs', IMPOSTEUR_DISCUSSION_S: 'discussionMs', IMPOSTEUR_VOTE_S: 'voteMs', IMPOSTEUR_GUESS_S: 'guessMs' };
+  for (const [name, key] of Object.entries(durations)) {
+    const n = Number(env[name]);
+    if (Number.isFinite(n) && n >= 5 && n <= 600) cfg[key] = n * 1000;
+  }
+  if (env.IMPOSTEUR_GUESS === 'off') cfg.guess = false;
+  return cfg;
+}
+
+export class ImposteurGame {
+  constructor({ groupId, send, sendPrivate, xp, store, words, label = '', cfg = {}, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
+    this.groupId = groupId;
+    this._send = send;
+    this._sendPrivate = sendPrivate;
+    this.xp = xp;
+    this.store = store;
+    this.words = words;
+    this.label = label;
+    this.cfg = { ...IMP_DEFAULTS, ...cfg };
+    this.timers = timers;
+    this.rand = rand;
+    this.log = log;
+    this.onEnd = onEnd;
+    this.consumesAll = false; // seuls les indices et la devinette sont consommés
+    this.phase = 'WAITING';
+    this.players = new Map(); // jid -> { jid, name, dm, active }
+    this.order = [];
+    this.host = null;
+    this.word = null;
+    this.impostor = null;
+    this.timer = null;
+    this.turn = -1;
+    this.clues = []; // { jid, text }
+    this.votes = new Map(); // votant -> cible
+    this.candidates = [];
+    this.revote = false;
+  }
+
+  // ───────────── Outils ─────────────
+  send(text, mentions = []) {
+    const fail = (e) => this.log.error?.('[imposteur] envoi au groupe échoué :', e?.message);
+    try {
+      const r = this._send(text, mentions);
+      if (r?.catch) r.catch(fail);
+    } catch (e) {
+      fail(e);
+    }
+  }
+
+  /** Une seule minuterie active : chaque nouvelle étape annule la précédente. */
+  after(ms, fn) {
+    this.clearTimer();
+    this.timer = this.timers.setTimeout(() => {
+      this.timer = null;
+      if (this.phase === 'ENDED') return;
+      try {
+        fn();
+      } catch (e) {
+        this.log.error?.('[imposteur] erreur de minuterie :', e?.message);
+      }
+    }, ms);
+    this.timer?.unref?.();
+  }
+
+  clearTimer() {
+    if (this.timer) this.timers.clearTimeout(this.timer);
+    this.timer = null;
+  }
+
+  end() {
+    this.phase = 'ENDED';
+    this.clearTimer();
+    this.onEnd();
+  }
+
+  // ───────────── Inscriptions ─────────────
+  open(jid, name, dm) {
+    this.host = jid;
+    this.addPlayer(jid, name, dm);
+    this.send(
+      `${banner('🕵️', 'IMPOSTEUR')}\n\n` +
+        `Tout le monde reçoit le même mot secret en privé… sauf *un imposteur*.\n\n` +
+        `✋ *.join* pour participer (${this.cfg.minPlayers} à ${this.cfg.maxPlayers} joueurs)\n` +
+        `▶️ *.start* pour lancer (créateur ou admin)\n` +
+        `ℹ️ *.imposteur info* · 🛑 *.imposteur stop*\n\n` +
+        `Inscriptions : ${sec(this.cfg.lobbyMs)} s. Joueur inscrit : ${tag(jid)}`,
+      [jid],
+    );
+    this.after(this.cfg.lobbyMs, () => {
+      if (this.players.size >= this.cfg.minPlayers) return void this.start();
+      this.send(`😕 Pas assez de joueurs (${this.players.size}/${this.cfg.minPlayers}). Partie annulée.`);
+      this.end();
+    });
+  }
+
+  addPlayer(jid, name, dm) {
+    this.players.set(jid, { jid, name: name || null, dm: dm || jid, active: false });
+  }
+
+  join(jid, name, dm) {
+    if (this.phase !== 'WAITING') {
+      if (this.phase !== 'ENDED' && !this.players.has(jid)) this.send('⛔ La partie a déjà commencé : attends la prochaine.');
+      return false;
+    }
+    if (this.players.has(jid)) {
+      this.send(`${tag(jid)}, tu es déjà inscrit.`, [jid]);
+      return false;
+    }
+    if (this.players.size >= this.cfg.maxPlayers) {
+      this.send('🚫 La partie est complète.');
+      return false;
+    }
+    this.addPlayer(jid, name, dm);
+    this.send(`✅ ${tag(jid)} est inscrit (${this.players.size} joueur${this.players.size > 1 ? 's' : ''}).`, [jid]);
+    return true;
+  }
+
+  // ───────────── Démarrage et rôles ─────────────
+  async start() {
+    if (this.phase !== 'WAITING') return false;
+    if (this.players.size < this.cfg.minPlayers) {
+      this.send(`😕 Il faut au moins ${this.cfg.minPlayers} joueurs (${this.players.size} inscrit${this.players.size > 1 ? 's' : ''}).`);
+      return false;
+    }
+    this.phase = 'STARTING';
+    this.clearTimer();
+    this.order = [...this.players.keys()];
+    for (let i = this.order.length - 1; i > 0; i--) {
+      const j = Math.floor(this.rand() * (i + 1));
+      [this.order[i], this.order[j]] = [this.order[j], this.order[i]];
+    }
+    this.impostor = this.order[Math.floor(this.rand() * this.order.length)];
+    this.word = this.words[Math.floor(this.rand() * this.words.length)];
+    this.send('🔀 Les joueurs sont mélangés. J’envoie les rôles *en privé*…');
+
+    const failed = [];
+    for (const jid of this.order) {
+      const text =
+        jid === this.impostor
+          ? '🕵️ *Tu es l’IMPOSTEUR !*\nTu ne connais pas le mot secret. Écoute les indices et fais semblant de le connaître.'
+          : `🔐 Mot secret : *${this.word}*\nDonne un indice sans dire le mot. Un imposteur se cache parmi vous.`;
+      if (!(await this.deliver(this.players.get(jid).dm, text))) failed.push(jid);
+      if (this.phase !== 'STARTING') return false; // arrêt pendant la distribution
+    }
+
+    if (failed.length) {
+      this.send(
+        `⚠️ Impossible d’envoyer le message privé à ${failed.map(tag).join(', ')}.\n` +
+          `Partie annulée : les mots déjà reçus ne comptent plus. Écrivez d’abord un message privé au bot, puis relancez avec *.imposteur*.`,
+        failed,
+      );
+      this.end();
+      return false;
+    }
+
+    this.phase = 'CLUES';
+    this.send(
+      `📨 Rôles envoyés ! Chacun parle à son tour : *un seul message*, ${this.cfg.maxClueLen} caractères maximum.\n` +
+        `Ordre : ${this.order.map((j, i) => `${i + 1}. ${tag(j)}`).join(' · ')}`,
+      this.order,
+    );
+    this.turn = -1;
+    this.nextTurn();
+    return true;
+  }
+
+  /** Envoi privé avec délai maximal. Le texte n'est jamais journalisé. */
+  async deliver(dm, text) {
+    let timer;
+    try {
+      await Promise.race([
+        Promise.resolve(this._sendPrivate(dm, text)),
+        new Promise((_, reject) => {
+          timer = this.timers.setTimeout(() => reject(new Error('délai dépassé')), this.cfg.dmTimeoutMs);
+          timer?.unref?.();
+        }),
+      ]);
+      return true;
+    } catch {
+      this.log.warn?.('[imposteur] un message privé n’a pas pu être envoyé.');
+      return false;
+    } finally {
+      this.timers.clearTimeout(timer);
+    }
+  }
+
+  // ───────────── Indices ─────────────
+  current() {
+    return this.phase === 'CLUES' ? this.order[this.turn % this.order.length] : null;
+  }
+
+  nextTurn() {
+    this.turn++;
+    if (this.turn >= this.order.length * this.cfg.clueRounds) return void this.discuss();
+    const jid = this.current();
+    this.send(`🎤 À toi, ${tag(jid)} ! Ton indice (${sec(this.cfg.clueMs)} s)`, [jid]);
+    this.after(this.cfg.clueMs, () => {
+      this.send(`⏰ ${tag(jid)} n’a pas donné d’indice.`, [jid]);
+      this.nextTurn();
+    });
+  }
+
+  clue(jid, text) {
+    if (jid !== this.current()) return false;
+    const t = String(text || '').trim();
+    if (!t) return false;
+    if (t.length > this.cfg.maxClueLen) {
+      this.send(`✂️ ${tag(jid)}, indice trop long (${this.cfg.maxClueLen} caractères maximum).`, [jid]);
+      return true;
+    }
+    // Aucun contrôle « contient le mot secret » : un refus confirmerait le mot à l'imposteur.
+    this.players.get(jid).active = true;
+    this.clues.push({ jid, text: t });
+    this.nextTurn();
+    return true;
+  }
+
+  /** Message de groupe sans préfixe : vrai s'il a été utilisé par le jeu. */
+  onMessage(jid, text) {
+    if (this.phase === 'CLUES') return this.clue(jid, text);
+    if (this.phase === 'GUESSING') return this.guess(jid, text);
+    return false;
+  }
+
+  // ───────────── Discussion et vote ─────────────
+  recap() {
+    return this.clues.map((c) => `• ${tag(c.jid)} : ${c.text}`).join('\n') || '_Aucun indice._';
+  }
+
+  discuss() {
+    this.phase = 'DISCUSSION';
+    this.send(`💬 *DISCUSSION* (${sec(this.cfg.discussionMs)} s)\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.order);
+    this.after(this.cfg.discussionMs, () => this.openVote(this.order));
+  }
+
+  openVote(candidates) {
+    this.phase = 'VOTING';
+    this.candidates = [...candidates];
+    this.votes = new Map();
+    const list = this.candidates.map((j) => `${this.order.indexOf(j) + 1}. ${tag(j)}`).join('\n');
+    this.send(
+      `🗳️ *${this.revote ? 'NOUVEAU VOTE (égalité)' : 'VOTE'}* (${sec(this.cfg.voteMs)} s)\n${list}\n\nTape *.vote numéro* ou *.vote @joueur*`,
+      this.candidates,
+    );
+    this.after(this.cfg.voteMs, () => this.tally());
+  }
+
+  /** `target` : numéro affiché ou jid mentionné. */
+  vote(voter, target) {
+    if (this.phase !== 'VOTING' || !this.players.has(voter)) return false; // non-joueurs ignorés
+    if (this.votes.has(voter)) {
+      this.send(`${tag(voter)}, tu as déjà voté.`, [voter]);
+      return false;
+    }
+    const t = String(target || '').trim();
+    const jid = /^\d{1,2}$/.test(t) ? this.order[Number(t) - 1] : t;
+    if (jid === voter) {
+      this.send(`${tag(voter)}, tu ne peux pas voter pour toi-même.`, [voter]);
+      return false;
+    }
+    if (!this.candidates.includes(jid)) {
+      this.send(`${tag(voter)}, choix invalide : *.vote numéro* parmi la liste.`, [voter]);
+      return false;
+    }
+    this.votes.set(voter, jid);
+    this.players.get(voter).active = true;
+    this.send(`🗳️ Vote de ${tag(voter)} enregistré (${this.votes.size}/${this.players.size}).`, [voter]);
+    if (this.votes.size === this.players.size) this.tally();
+    return true;
+  }
+
+  tally() {
+    if (this.phase !== 'VOTING') return;
+    this.clearTimer();
+    const count = new Map();
+    for (const t of this.votes.values()) count.set(t, (count.get(t) || 0) + 1);
+    const max = Math.max(0, ...count.values());
+    const top = [...count].filter(([, n]) => n === max).map(([j]) => j);
+    if (!max) return void this.finish('impostor', 'Personne n’a voté.');
+    if (top.length > 1) {
+      if (this.revote) return void this.finish('impostor', 'Nouvelle égalité.');
+      this.revote = true;
+      this.send(`⚖️ Égalité entre ${top.map(tag).join(', ')} : on revote entre eux.`, top);
+      return void this.openVote(top);
+    }
+    if (top[0] !== this.impostor) return void this.finish('impostor', `${tag(top[0])} a été accusé à tort.`);
+    if (!this.cfg.guess) return void this.finish('players', 'L’imposteur a été démasqué.');
+    this.phase = 'GUESSING';
+    this.send(
+      `🎯 ${tag(this.impostor)} est démasqué ! Dernière chance : devine le mot secret (*un seul essai*, ${sec(this.cfg.guessMs)} s).`,
+      [this.impostor],
+    );
+    this.after(this.cfg.guessMs, () => void this.finish('players', 'L’imposteur n’a pas répondu.'));
+  }
+
+  guess(jid, text) {
+    if (this.phase !== 'GUESSING' || jid !== this.impostor) return false;
+    const g = norm(text).replace(/^(le|la|les|l|un|une) /, '');
+    if (!g) return false;
+    this.players.get(jid).active = true;
+    if (g === norm(this.word)) void this.finish('impostor', 'Démasqué, mais il a trouvé le mot !');
+    else void this.finish('players', 'Mauvaise réponse de l’imposteur.');
+    return true;
+  }
+
+  // ───────────── Fin ─────────────
+  async finish(winner, reason) {
+    if (this.phase === 'ENDED') return;
+    const { impostor, word, order } = this;
+    this.end();
+    const winners = winner === 'impostor' ? [impostor] : order.filter((j) => j !== impostor);
+    const withXp = this.xp.isEnabled(this.groupId);
+    const gains = [];
+    const rankRows = [];
+    if (withXp) {
+      for (const jid of order) {
+        const p = this.players.get(jid);
+        if (!p.active) continue; // aucun XP pour qui n'a ni parlé ni voté
+        const won = winners.includes(jid);
+        try {
+          let n = this.xp.award(this.groupId, jid, this.cfg.xpParticipation);
+          if (won) n += this.xp.award(this.groupId, jid, winner === 'impostor' ? this.cfg.xpImpostorWin : this.cfg.xpWin);
+          n += (await this.xp.recordParticipation(this.groupId, jid, p.name, { won })).bonus;
+          gains.push(`${tag(jid)} +${n} XP`);
+        } catch (e) {
+          this.log.error?.('[imposteur] enregistrement XP échoué :', e?.message);
+        }
+        if (won) rankRows.push({ group_id: this.groupId, user_id: jid, period: RANK_PERIOD, xp: winner === 'impostor' ? RANK_IMPOSTOR_WIN : RANK_WIN });
+      }
+      if (rankRows.length) {
+        try {
+          await this.store.addXp(rankRows);
+        } catch (e) {
+          this.log.error?.('[imposteur] classement non enregistré :', e?.message);
+        }
+      }
+    }
+    this.send(
+      `${banner('🕵️', 'FIN DE LA PARTIE')}\n\n` +
+        `${reason}\n` +
+        `🎭 L’imposteur était ${tag(impostor)}\n` +
+        `🔐 Le mot secret : *${word}*\n\n` +
+        `🏆 ${winner === 'impostor' ? 'Victoire de l’imposteur !' : 'Victoire des joueurs !'}\n` +
+        (withXp ? `${LINE}\n${gains.join('\n') || 'Aucun joueur actif.'}` : '\nℹ️ XP désactivé dans ce groupe (*.xp on*).'),
+      order,
+    );
+  }
+
+  /** Arrêt manuel (.imposteur stop ou .stopjeu). */
+  stop() {
+    if (this.phase === 'ENDED') return;
+    this.end();
+    this.send('🛑 Partie d’imposteur arrêtée. Aucun XP n’est accordé.');
+  }
+
+  info() {
+    const names = { WAITING: 'inscriptions', STARTING: 'distribution des rôles', CLUES: 'indices', DISCUSSION: 'discussion', VOTING: 'vote', GUESSING: 'dernière chance', ENDED: 'terminée' };
+    const list = this.order.length ? this.order : [...this.players.keys()];
+    let extra = '';
+    if (this.phase === 'CLUES') extra = `\n🎤 Tour de ${tag(this.current())}\n\n${this.recap()}`;
+    else if (this.phase === 'VOTING') extra = `\n🗳️ ${this.votes.size}/${this.players.size} votes`;
+    this.send(
+      `🕵️ *IMPOSTEUR*${this.label ? ` · ${this.label}` : ''} — ${names[this.phase]}\n👥 ${list.map(tag).join(', ')}\n👑 Créateur : ${tag(this.host)}${extra}`,
+      list,
+    );
+  }
+}
+
+export function formatImposteurRanking(rows) {
+  const lines = rows.map((r, i) => `${MEDALS[i] || `*${i + 1}.*`} ${tag(r.user_id)} — *${r.xp}* pt${r.xp > 1 ? 's' : ''}`);
+  return `${banner('🕵️', 'CLASSEMENT IMPOSTEUR')}\n\n${lines.join('\n')}\n\n_Victoire en joueur : ${RANK_WIN} pt · en imposteur : ${RANK_IMPOSTOR_WIN} pts_`;
+}
