@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { BattleRoyale } from './games/br.js';
 import { QuickGame, scrambleKind, numberKind, calcKind, hangmanKind, quizKind } from './games/quick.js';
+import { ImposteurGame, impostorConfigFromEnv, formatImposteurRanking, RANK_PERIOD } from './games/imposteur.js';
 import { buildWordBank } from './core/words.js';
 import { validateQuiz } from './core/quiz.js';
 import { XpEngine } from './core/xp.js';
@@ -207,6 +208,10 @@ const HELP = [
   '   ❓ *.quiz* [catégorie] [nb] · A/B/C/D ou réponse libre',
   '   🛑 *.stopjeu* · arrêter (admin / lanceur)',
   '',
+  '🕵️ *IMPOSTEUR*',
+  '   *.imposteur* [haiti] · *.join* · *.start*',
+  '   *.vote* n° · *.imposteur info* / *stop* / *classement*',
+  '',
   LINE,
   '🏅 *.rank* · ta fiche (niveau, XP, classement)',
   '🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*',
@@ -234,9 +239,11 @@ export function register(sock, ctx = {}) {
     const fromMe = !!m.key.fromMe;
     const x = unwrap(m);
     const text = textOf(x).trim();
-    if (!text) return;
+    // Un vote de sondage n'a pas de texte : il n'est traité que pendant une partie d'imposteur.
+    const pollVote = rt.games.get(group) instanceof ImposteurGame ? x.pollUpdateMessage : null;
+    if (!text && !pollVote) return;
     // Le propriétaire du numéro jumelé peut utiliser les commandes ; ses autres messages (et les réponses du bot) sont ignorés.
-    if (fromMe && !text.startsWith(PREFIX)) return;
+    if (fromMe && !pollVote && !text.startsWith(PREFIX)) return;
     const sender = fromMe ? ownJid(sock) : m.key.participant || m.participant;
     if (!sender) return;
     if (await rt.relay.yields(sock, group)) return; // le bot principal gère ce groupe
@@ -247,7 +254,20 @@ export function register(sock, ctx = {}) {
     const name = m.pushName || '';
     const isCommand = text.startsWith(PREFIX);
     const game = rt.games.get(group);
+    if (pollVote) {
+      if (game instanceof ImposteurGame) {
+        const ids = (list) => [...new Set(list.filter(Boolean).map((j) => j.replace(/:\d+@/, '@')))];
+        const me = [sock.user?.id, sock.user?.lid, sock.user?.phoneNumber];
+        game.pollVote(sender, pollVote, {
+          creators: ids(me),
+          voters: ids(fromMe ? me : [sender, m.key.participantAlt, m.key.participantPn]),
+        });
+      }
+      return;
+    }
     const admin = async () => fromMe || (await isGroupAdmin(sock, group, sender));
+    // Adresse des messages privés : le numéro si WhatsApp ne donne qu'un identifiant @lid dans le groupe.
+    const dm = fromMe ? sender : [m.key.participantAlt, m.key.participantPn].find((j) => j?.endsWith('@s.whatsapp.net')) || sender;
 
     // Règle « créole interdit » (activée par un admin avec .interdit creole) : -100 XP, quel que soit le jeu en cours.
     if (!isCommand && !fromMe && rt.creole.has(group) && detectCreole(text)) {
@@ -410,13 +430,83 @@ export function register(sock, ctx = {}) {
         return;
       }
 
+      case 'imposteur': {
+        const action = norm(arg);
+        const current = game instanceof ImposteurGame ? game : null;
+        if (action === 'info') {
+          if (current) current.info();
+          else await say(group, 'Aucune partie d’imposteur en cours. Lance-la avec *.imposteur*.');
+          return;
+        }
+        if (action === 'stop') {
+          if (current && (sender === current.host || (await admin()))) current.stop();
+          return;
+        }
+        if (action === 'classement') {
+          if (!rt.engine.isEnabled(group)) return void (await say(group, XP_OFF));
+          const rows = await rt.store.top(group, RANK_PERIOD, 10);
+          if (!rows.length) return void (await say(group, 'Aucun classement imposteur pour le moment.'));
+          return void (await say(group, formatImposteurRanking(rows), rows.map((r) => r.user_id)));
+        }
+        if (!(await admin())) return void (await say(group, GAME_LOCK));
+        if (rt.games.has(group)) return void (await say(group, '🎮 Un jeu est déjà en cours dans ce groupe.'));
+        const bank = loadBank();
+        const category = action || 'general';
+        if (!Object.hasOwn(bank.lists, category) || !bank.lists[category].length) {
+          return void (await say(group, `😕 Catégorie inconnue. Disponibles : ${Object.keys(bank.lists).join(', ')}`));
+        }
+        // La session la plus récente du groupe : la partie survit à une reconnexion.
+        const live = () => rt.socks.get(group) || sock;
+        const g = new ImposteurGame({
+          groupId: group,
+          xp: rt.engine,
+          store: rt.store,
+          words: bank.lists[category],
+          label: arg,
+          cfg: { ...impostorConfigFromEnv(), ...ctx.imposteur },
+          log: rt.log,
+          send: (t, mentions) => live().sendMessage(group, { text: t, mentions }),
+          sendPrivate: (jid, t) => live().sendMessage(jid, { text: t }),
+          sendPoll: (pollName, values) => live().sendMessage(group, { poll: { name: pollName, values, selectableCount: 1 } }),
+          onEnd: () => {
+            if (rt.games.get(group) === g) rt.games.delete(group);
+          },
+        });
+        rt.games.set(group, g);
+        g.open(sender, name, dm);
+        return;
+      }
+
+      case 'start':
+        if (game instanceof ImposteurGame && (sender === game.host || (await admin()))) {
+          // Sans attendre : la distribution privée ne doit pas bloquer le traitement des messages suivants.
+          game.start().catch((e) => rt.log.error?.('[imposteur] démarrage échoué :', e?.message));
+        }
+        return;
+
+      case 'vote': {
+        if (!(game instanceof ImposteurGame)) return;
+        const ci = x.extendedTextMessage?.contextInfo;
+        game.vote(sender, ci?.mentionedJid?.[0] || arg);
+        return;
+      }
+
+      // Alternatives aux messages libres (nécessaires au propriétaire du numéro jumelé).
+      case 'indice':
+        if (game instanceof ImposteurGame) game.clue(sender, arg);
+        return;
+
+      case 'devine':
+        if (game instanceof ImposteurGame) game.guess(sender, arg);
+        return;
+
       case 'stopjeu':
         if (game && (sender === game.host || (await admin()))) game.stop();
         return;
 
       case 'join':
       case 'rejoindre':
-        if (game?.join) game.join(sender, name);
+        if (game?.join) game.join(sender, name, dm);
         return;
 
       case 'brstart':
