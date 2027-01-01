@@ -289,7 +289,7 @@ export function register(sock, ctx = {}) {
     // Pendant une bataille royale, un message d'un joueur vivant est une tentative, pas un message simple.
     if (game?.consumesAll && game.handles(sender) && !isCommand) return game.onMessage(sender, text);
     // Jeu rapide : une réponse est consommée ; tout autre message reste un message normal.
-    if (game && !game.consumesAll && !isCommand && game.onMessage(sender, text, m.key)) return;
+    if (game && !game.consumesAll && !isCommand && game.onMessage(sender, text)) return;
 
     if (!isCommand) {
       const r = rt.engine.onMessage({
@@ -468,7 +468,6 @@ export function register(sock, ctx = {}) {
           send: (t, mentions) => live().sendMessage(group, { text: t, mentions }),
           sendPrivate: (jid, t) => live().sendMessage(jid, { text: t }),
           sendPoll: (pollName, values) => live().sendMessage(group, { poll: { name: pollName, values, selectableCount: 1 } }),
-          deleteMessage: (key) => live().sendMessage(group, { delete: key }),
           onEnd: () => {
             if (rt.games.get(group) === g) rt.games.delete(group);
           },
@@ -494,7 +493,7 @@ export function register(sock, ctx = {}) {
 
       // Alternatives aux messages libres (nécessaires au propriétaire du numéro jumelé).
       case 'indice':
-        if (game instanceof ImposteurGame) game.clue(sender, arg, m.key);
+        if (game instanceof ImposteurGame) game.clue(sender, arg);
         return;
 
       case 'devine':

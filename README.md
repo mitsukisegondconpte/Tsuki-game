@@ -154,7 +154,9 @@ Tous les joueurs reçoivent le même mot secret en privé, sauf l'imposteur, qui
 Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s) → discussion (60 s) → vote (60 s) → dernière chance.
 
 - **Sondage :** envoyé à chaque vote ; s’il échoue, `.vote` reste disponible.
-- **Mot secret interdit dans les indices :** l’indice est refusé et supprimé si le bot est admin. L’imposteur n’est pas filtré (un refus lui révélerait le mot).
+- **Mot secret dans un indice :** la partie s'arrête, l'imposteur gagne (peu importe qui l'a écrit).
+- **Indice déjà donné :** refusé, le joueur en donne un autre.
+- **Tours d'indices :** 2 à 3 ou 4 joueurs, 1 à partir de 5.
 - **Égalité :** un seul nouveau vote entre les ex æquo ; nouvelle égalité = victoire de l'imposteur. Aucun vote = victoire de l'imposteur.
 - **Dernière chance :** l'imposteur démasqué a un essai pour deviner le mot et voler la victoire.
 - **Message privé en échec** (erreur ou 20 s sans réponse) : partie annulée. Un envoi accepté ne garantit pas la réception.

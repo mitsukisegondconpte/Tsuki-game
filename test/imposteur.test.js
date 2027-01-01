@@ -48,7 +48,7 @@ async function setup({ n = 3, cfg = {}, dmFail = [], dmHang = false, xpOn = true
 
 async function toVote(s) {
   await s.game.start();
-  while (s.game.phase === 'CLUES') s.game.onMessage(s.game.current(), 'un indice');
+  for (let i = 0; s.game.phase === 'CLUES'; i++) s.game.onMessage(s.game.current(), `indice ${i}`);
   await s.clock.advance(s.game.cfg.discussionMs);
   assert.equal(s.game.phase, 'VOTING');
 }
@@ -141,14 +141,14 @@ test('indices : ordre imposé, passage automatique, longueur, délai dépassé',
   assert.equal(s.game.current(), b);
   await s.clock.advance(s.game.cfg.clueMs);
   assert.equal(s.game.current(), c);
-  assert.notEqual(c, s.game.impostor);
-  assert.equal(s.game.onMessage(c, `les ${WORD}s`, { id: 'm1' }), true); // refusé : le tour reste au même joueur
+  s.game.onMessage(c, 'Haute !'); // copie : refusée, le tour ne change pas
   assert.equal(s.game.current(), c);
-  assert.match(s.last(), /refusé/);
-  assert.ok(!s.out.join('\n').includes(WORD));
+  assert.match(s.last(), /déjà été donné/);
   s.game.onMessage(c, 'neige');
+  assert.equal(s.game.phase, 'CLUES'); // 3 joueurs : second tour
+  for (const t of ['froid', 'sommet', 'ski']) s.game.onMessage(s.game.current(), t);
   assert.equal(s.game.phase, 'DISCUSSION');
-  assert.equal(s.game.clues.length, 2);
+  assert.equal(s.game.clues.length, 5);
 });
 
 test('votes : non-joueur ignoré, auto-vote et doublon refusés, numéro accepté', async () => {
@@ -313,7 +313,7 @@ test('intégration : commandes, droits, numéro @lid, isolation entre groupes', 
 
   await cmd(H1, g1.current(), 'un indice');
   await cmd(H1, g1.current(), '.indice deux');
-  await cmd(H1, g1.current(), 'trois');
+  for (const t of ['trois', 'quatre', 'cinq', 'six']) await cmd(H1, g1.current(), t);
   assert.equal(g1.phase, 'DISCUSSION');
   g1.openVote(g1.order);
   await tick();
@@ -396,4 +396,20 @@ test('sondage en échec : repli sur .vote', async () => {
   await tick();
   assert.match(s.last(), /Sondage indisponible/);
   assert.equal(s.game.vote(s.game.order[0], '2'), true);
+});
+
+test('mot secret dans un indice : l’imposteur gagne aussitôt, qui que soit l’auteur', async () => {
+  for (const who of [0, 1]) {
+    const s = await setup();
+    await s.game.start();
+    if (who) s.game.onMessage(s.game.current(), 'haute');
+    const author = s.game.current();
+    assert.equal(s.game.onMessage(author, `les ${WORD}s`), true);
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(s.game.phase, 'ENDED');
+    assert.match(s.last(), /Victoire de l’imposteur/);
+    assert.equal(s.clock.jobs.length, 0);
+    await s.xp.flush();
+    assert.equal((await s.store.getUserXp(G, s.game.impostor, ['all'])).all, 43 + s.xp.cfg.dailyBonus);
+  }
 });

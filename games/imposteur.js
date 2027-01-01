@@ -11,7 +11,7 @@ export const IMP_DEFAULTS = {
   maxPlayers: 12, // un sondage WhatsApp accepte 12 options au plus
   dmTimeoutMs: 20_000, // au-delà, le message privé est considéré comme échoué
   clueMs: 60_000, // temps de parole de chaque joueur
-  clueRounds: 1,
+  clueRounds: null, // automatique : 2 tours à 3 ou 4 joueurs, 1 au-delà
   maxClueLen: 60,
   discussionMs: 60_000,
   voteMs: 60_000,
@@ -51,12 +51,11 @@ export function impostorConfigFromEnv(env = process.env) {
 }
 
 export class ImposteurGame {
-  constructor({ groupId, send, sendPrivate, sendPoll, deleteMessage, xp, store, words, label = '', cfg = {}, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
+  constructor({ groupId, send, sendPrivate, sendPoll, xp, store, words, label = '', cfg = {}, timers = globalThis, rand = Math.random, log = console, onEnd = () => {} }) {
     this.groupId = groupId;
     this._send = send;
     this._sendPrivate = sendPrivate;
     this._sendPoll = sendPoll;
-    this._delete = deleteMessage;
     this.poll = null; // { id, secret, options: empreinte -> jid }
     this.round = 0; // numéro du vote en cours
     this.xp = xp;
@@ -202,7 +201,7 @@ export class ImposteurGame {
 
     this.phase = 'CLUES';
     this.send(
-      `📨 Rôles envoyés ! Chacun parle à son tour : *un seul message*, ${this.cfg.maxClueLen} caractères maximum.\n` +
+      `📨 Rôles envoyés ! *${this.clueRounds} tour${this.clueRounds > 1 ? 's' : ''} d’indices*, un seul message par tour (${this.cfg.maxClueLen} caractères maximum).\n⚠️ Écrire le mot secret dans un indice = *victoire de l’imposteur*. Pas de copie d’un indice déjà donné.\n` +
         `Ordre : ${this.order.map((j, i) => `${i + 1}. ${tag(j)}`).join(' · ')}`,
       this.order,
     );
@@ -232,13 +231,17 @@ export class ImposteurGame {
   }
 
   // ───────────── Indices ─────────────
+  get clueRounds() {
+    return this.cfg.clueRounds ?? (this.order.length <= 4 ? 2 : 1);
+  }
+
   current() {
     return this.phase === 'CLUES' ? this.order[this.turn % this.order.length] : null;
   }
 
   nextTurn() {
     this.turn++;
-    if (this.turn >= this.order.length * this.cfg.clueRounds) return void this.discuss();
+    if (this.turn >= this.order.length * this.clueRounds) return void this.discuss();
     const jid = this.current();
     this.send(`🎤 À toi, ${tag(jid)} ! Ton indice (${sec(this.cfg.clueMs)} s)`, [jid]);
     this.after(this.cfg.clueMs, () => {
@@ -247,7 +250,7 @@ export class ImposteurGame {
     });
   }
 
-  clue(jid, text, key) {
+  clue(jid, text) {
     if (jid !== this.current()) return false;
     const t = String(text || '').trim();
     if (!t) return false;
@@ -255,15 +258,16 @@ export class ImposteurGame {
       this.send(`✂️ ${tag(jid)}, indice trop long (${this.cfg.maxClueLen} caractères maximum).`, [jid]);
       return true;
     }
-    // Pas de contrôle pour l'imposteur : un refus lui confirmerait qu'il a trouvé le mot.
-    if (jid !== this.impostor && containsWord(t, this.word)) {
-      if (key && this._delete) {
-        // Suppression possible seulement si le bot est admin du groupe.
-        Promise.resolve()
-          .then(() => this._delete(key))
-          .catch(() => this.log.warn?.('[imposteur] suppression d’un indice impossible.'));
-      }
-      this.send(`🚫 ${tag(jid)}, indice refusé : le mot secret est interdit. Donne un autre indice.`, [jid]);
+    // Le mot secret dans un indice termine la partie : l'imposteur gagne, quel que soit l'auteur.
+    if (containsWord(t, this.word)) {
+      this.players.get(jid).active = true;
+      this.players.get(this.impostor).active = true; // il gagne même s'il n'a pas encore parlé
+      void this.finish('impostor', `${tag(jid)} a écrit le mot secret dans son indice.`);
+      return true;
+    }
+    const said = norm(t);
+    if (said && this.clues.some((c) => norm(c.text) === said)) {
+      this.send(`🔁 ${tag(jid)}, cet indice a déjà été donné. Trouve-en un autre.`, [jid]);
       return true;
     }
     this.players.get(jid).active = true;
@@ -273,8 +277,8 @@ export class ImposteurGame {
   }
 
   /** Message de groupe sans préfixe : vrai s'il a été utilisé par le jeu. */
-  onMessage(jid, text, key) {
-    if (this.phase === 'CLUES') return this.clue(jid, text, key);
+  onMessage(jid, text) {
+    if (this.phase === 'CLUES') return this.clue(jid, text);
     if (this.phase === 'GUESSING') return this.guess(jid, text);
     return false;
   }
