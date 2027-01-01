@@ -4,7 +4,6 @@
     "nom": "Itachi Uchiha",
     "alias": [
       "itachi",
-      "uchiha",
       "itachi uchiha"
     ],
     "categorie": "anime",
@@ -871,7 +870,6 @@
     "id": 45,
     "nom": "Shoyo Hinata",
     "alias": [
-      "hinata",
       "shoyo",
       "shouyou",
       "hinata shoyo",
@@ -2897,6 +2895,702 @@
       "Il porte une casquette plate et un long manteau.",
       "Il fume constamment des cigarettes.",
       "Chef des Peaky Blinders, joué par Cillian Murphy."
+    ]
+  },
+  {
+    "id": 149,
+    "nom": "Naruto Uzumaki",
+    "alias": [
+      "naruto",
+      "uzumaki",
+      "naruto uzumaki"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il porte en lui une créature légendaire à neuf queues.",
+      "Son rêve est de devenir le chef de son village.",
+      "Il a grandi sans parents présents.",
+      "Il maîtrise le Rasengan appris auprès d'un ermite.",
+      "C'est le héros blond de Konoha qui veut devenir Hokage."
+    ]
+  },
+  {
+    "id": 150,
+    "nom": "Sasuke Uchiha",
+    "alias": [
+      "sasuke",
+      "sasuke uchiha"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Son histoire est marquée par la destruction de son clan.",
+      "Il cherche longtemps à obtenir davantage de puissance.",
+      "Son œil évolue vers une technique visuelle redoutable.",
+      "Il maîtrise le Chidori enseigné par son maître.",
+      "C'est le rival aux cheveux noirs de Naruto."
+    ]
+  },
+  {
+    "id": 151,
+    "nom": "Sakura Haruno",
+    "alias": [
+      "sakura",
+      "haruno",
+      "sakura haruno"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Elle commence avec peu de confiance en ses capacités physiques.",
+      "Elle devient une ninja médicale exceptionnelle.",
+      "Elle apprend auprès de la Cinquième Hokage.",
+      "Sa force physique devient impressionnante.",
+      "C'est la coéquipière de Naruto et Sasuke aux cheveux roses."
+    ]
+  },
+  {
+    "id": 152,
+    "nom": "Hinata Hyuga",
+    "alias": [
+      "hyuga",
+      "hinata hyuga"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Elle manque longtemps d'assurance devant ceux qu'elle admire.",
+      "Elle appartient à une famille noble de son village.",
+      "Son regard permet de voir le réseau de chakra.",
+      "Elle aime profondément le héros blond.",
+      "Elle devient l'épouse de Naruto."
+    ]
+  },
+  {
+    "id": 153,
+    "nom": "Rock Lee",
+    "alias": [
+      "rock lee",
+      "lee",
+      "rock"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il compense une faiblesse par un entraînement physique extrême.",
+      "Son maître partage sa coupe au bol caractéristique.",
+      "Il porte des poids très lourds aux jambes.",
+      "Il excelle dans le taijutsu.",
+      "C'est le jeune ninja aux sourcils épais vêtu de vert."
+    ]
+  },
+  {
+    "id": 154,
+    "nom": "Madara Uchiha",
+    "alias": [
+      "madara",
+      "uchiha madara"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Il a participé à la fondation d'un village ninja.",
+      "Son rival historique venait du clan Senju.",
+      "Il a manipulé les événements depuis l'ombre.",
+      "Il maîtrise le Susanoo parfait.",
+      "C'est le légendaire adversaire de Hashirama."
+    ]
+  },
+  {
+    "id": 155,
+    "nom": "Obito Uchiha",
+    "alias": [
+      "obito",
+      "uchiha obito"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a longtemps agi derrière un masque.",
+      "Son pouvoir lui permet de traverser les attaques.",
+      "Il était autrefois un camarade de Kakashi.",
+      "Il a joué un rôle central dans la Quatrième Grande Guerre.",
+      "Il se présente un temps sous le nom de Tobi."
+    ]
+  },
+  {
+    "id": 156,
+    "nom": "Shisui Uchiha",
+    "alias": [
+      "shisui",
+      "uchiha shisui"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Il était réputé pour sa vitesse exceptionnelle.",
+      "Il voulait éviter un conflit au sein de son clan.",
+      "Son genjutsu pouvait influencer une personne sans qu'elle le remarque.",
+      "Il était proche d'Itachi.",
+      "Son œil était convoité par Danzo."
+    ]
+  },
+  {
+    "id": 157,
+    "nom": "Pain",
+    "alias": [
+      "pain",
+      "nagato",
+      "les six chemins de pain"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il agit à travers plusieurs corps contrôlés à distance.",
+      "Il veut imposer la paix par la souffrance.",
+      "Il possède le Rinnegan.",
+      "Il dirige l'Akatsuki pendant une période.",
+      "Il détruit une grande partie de Konoha avec une technique gravitationnelle."
+    ]
+  },
+  {
+    "id": 158,
+    "nom": "Konan",
+    "alias": [
+      "konan"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle transforme un matériau léger en armes redoutables.",
+      "Elle a grandi avec deux futurs compagnons de combat.",
+      "Elle est une proche alliée de Nagato.",
+      "Elle est surnommée l'Ange de Dieu.",
+      "Elle combat avec des feuilles de papier."
+    ]
+  },
+  {
+    "id": 159,
+    "nom": "Kisame Hoshigaki",
+    "alias": [
+      "kisame",
+      "hoshigaki",
+      "kisame hoshigaki"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Son apparence rappelle un prédateur marin.",
+      "Il possède une réserve de chakra gigantesque.",
+      "Son épée peut absorber le chakra.",
+      "Il fait équipe avec Itachi.",
+      "Il est surnommé le Monstre du brouillard."
+    ]
+  },
+  {
+    "id": 160,
+    "nom": "Deidara",
+    "alias": [
+      "deidara",
+      "deidara senpai"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il considère son art comme une explosion éphémère.",
+      "Il utilise des bouches dans ses paumes.",
+      "Il crée des sculptures explosives.",
+      "Il combat souvent avec un partenaire marionnettiste.",
+      "Il appartient à l'Akatsuki et répète que l'art est une explosion."
+    ]
+  },
+  {
+    "id": 161,
+    "nom": "Sasori",
+    "alias": [
+      "sasori",
+      "sasori des sables rouges"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a créé une marionnette à partir de son propre corps.",
+      "Ses parents ont été tués par Sakumo Hatake.",
+      "Il utilise les marionnettes du Troisième Kazekage.",
+      "Il combat avec sa grand-mère Chiyo.",
+      "Il est un membre roux de l'Akatsuki."
+    ]
+  },
+  {
+    "id": 162,
+    "nom": "Hidan",
+    "alias": [
+      "hidan"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il suit une croyance particulièrement violente.",
+      "Il survit grâce à un rituel lié à son adversaire.",
+      "Il travaille avec un partenaire obsédé par l'argent.",
+      "Il utilise une faux à trois lames.",
+      "Il est le membre immortel de l'Akatsuki."
+    ]
+  },
+  {
+    "id": 163,
+    "nom": "Kakuzu",
+    "alias": [
+      "kakuzu"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il collectionne les cœurs pour prolonger son existence.",
+      "Il a affronté autrefois le Premier Hokage.",
+      "Son corps est maintenu par des fils noirs.",
+      "Il fait équipe avec Hidan.",
+      "Il est le partenaire de l'immortel de l'Akatsuki."
+    ]
+  },
+  {
+    "id": 164,
+    "nom": "Zetsu",
+    "alias": [
+      "zetsu",
+      "blanc zetsu",
+      "noir zetsu"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Il peut se fondre dans l'environnement.",
+      "Il sert longtemps d'observateur et d'espion.",
+      "Il existe sous deux aspects complémentaires.",
+      "Il joue un rôle dans le plan de Madara.",
+      "Il est composé d'une moitié blanche et d'une moitié noire."
+    ]
+  },
+  {
+    "id": 165,
+    "nom": "Gaara",
+    "alias": [
+      "gaara"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il a connu une enfance très solitaire.",
+      "Il a d'abord été un adversaire du héros.",
+      "Le sable le protège automatiquement.",
+      "Il devient le Cinquième Kazekage.",
+      "C'est le ninja roux du village du Sable."
+    ]
+  },
+  {
+    "id": 166,
+    "nom": "Neji Hyuga",
+    "alias": [
+      "neji",
+      "hyuga neji"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a longtemps cru que le destin ne pouvait être changé.",
+      "Il appartient à une branche secondaire d'une famille noble.",
+      "Il maîtrise parfaitement le Poing souple.",
+      "Il est le cousin de Hinata.",
+      "Il possède le Byakugan et meurt durant la guerre."
+    ]
+  },
+  {
+    "id": 167,
+    "nom": "Ino Yamanaka",
+    "alias": [
+      "ino",
+      "yamanaka",
+      "ino yamanaka"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle travaille avec des techniques mentales.",
+      "Elle a été la rivale amicale d'une coéquipière aux cheveux roses.",
+      "Elle appartient à une équipe de trois ninjas.",
+      "Elle utilise la Transposition de l'esprit.",
+      "Elle est la blonde de l'équipe 10, experte des techniques mentales."
+    ]
+  },
+  {
+    "id": 168,
+    "nom": "Shikamaru Nara",
+    "alias": [
+      "shikamaru",
+      "nara",
+      "shikamaru nara"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il préfère éviter les efforts inutiles.",
+      "Il est réputé pour son intelligence stratégique.",
+      "Il utilise les ombres pour immobiliser ses ennemis.",
+      "Il est le fils de Shikaku.",
+      "Il devient conseiller du Septième Hokage."
+    ]
+  },
+  {
+    "id": 169,
+    "nom": "Choji Akimichi",
+    "alias": [
+      "choji",
+      "akimichi",
+      "choji akimichi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est très attaché à ses amis et à la nourriture.",
+      "Il peut augmenter considérablement sa taille.",
+      "Il appartient à une équipe dirigée par Asuma.",
+      "Il utilise les techniques héréditaires de son clan.",
+      "Il est le meilleur ami de Shikamaru."
+    ]
+  },
+  {
+    "id": 170,
+    "nom": "Kiba Inuzuka",
+    "alias": [
+      "kiba",
+      "inuzuka",
+      "kiba inuzuka"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il utilise la technique des Crocs lacérants.",
+      "Sa sœur s'appelle Hana.",
+      "Il participe à l'examen Chunin avec Naruto.",
+      "Il se bat souvent aux côtés d'Akamaru.",
+      "Il a des marques rouges sur les joues."
+    ]
+  },
+  {
+    "id": 171,
+    "nom": "Shino Aburame",
+    "alias": [
+      "shino",
+      "aburame",
+      "shino aburame"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a enseigné à l'Académie après la guerre.",
+      "Ses insectes se nourrissent de chakra.",
+      "Il est un coéquipier de Kiba et Hinata.",
+      "Il utilise le kikaichu.",
+      "Il est le ninja discret entouré d'insectes."
+    ]
+  },
+  {
+    "id": 172,
+    "nom": "Jiraiya",
+    "alias": [
+      "jiraiya",
+      "ermite pervers"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il voyage souvent pour écrire des romans.",
+      "Il a formé plusieurs ninjas devenus célèbres.",
+      "Il maîtrise le mode ermite des crapauds.",
+      "Il est l'un des trois sannin légendaires.",
+      "C'est le maître aux cheveux blancs de Naruto."
+    ]
+  },
+  {
+    "id": 173,
+    "nom": "Orochimaru",
+    "alias": [
+      "orochimaru",
+      "oro"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il cherche à maîtriser toutes les connaissances possibles.",
+      "Il change régulièrement de corps.",
+      "Il a quitté son village d'origine.",
+      "Il est l'un des trois sannin légendaires.",
+      "C'est le ninja aux serpents qui entraîne Sasuke."
+    ]
+  },
+  {
+    "id": 174,
+    "nom": "Kabuto Yakushi",
+    "alias": [
+      "kabuto",
+      "yakushi",
+      "kabuto yakushi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a longtemps porté des lunettes et joué plusieurs rôles.",
+      "Il a travaillé comme espion pour différentes factions.",
+      "Il maîtrise les techniques médicales.",
+      "Il devient un allié d'Orochimaru.",
+      "Il utilise le mode ermite des serpents."
+    ]
+  },
+  {
+    "id": 175,
+    "nom": "Killer Bee",
+    "alias": [
+      "killer bee",
+      "bee",
+      "hachibi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il compose des rimes même en pleine conversation.",
+      "Il entretient une relation amicale avec son démon.",
+      "Il manie plusieurs épées simultanément.",
+      "Il est le jinchuriki de Gyuki.",
+      "Il est le frère adoptif du Raikage A."
+    ]
+  },
+  {
+    "id": 176,
+    "nom": "Hashirama Senju",
+    "alias": [
+      "hashirama",
+      "senju hashirama"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Il rêvait d'un monde où les enfants ne seraient plus sacrifiés.",
+      "Il a fondé un village avec un rival devenu adversaire.",
+      "Il possède une affinité rare liée aux arbres.",
+      "Il est le Premier Hokage.",
+      "Il est surnommé le Dieu des Shinobi."
+    ]
+  },
+  {
+    "id": 177,
+    "nom": "Tobirama Senju",
+    "alias": [
+      "tobirama",
+      "senju tobirama"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Il a créé plusieurs techniques devenues célèbres.",
+      "Il se méfiait particulièrement du clan Uchiha.",
+      "Il a développé la technique de téléportation de son village.",
+      "Il est le frère cadet du Premier Hokage.",
+      "Il est le Deuxième Hokage aux cheveux blancs."
+    ]
+  },
+  {
+    "id": 178,
+    "nom": "Hiruzen Sarutobi",
+    "alias": [
+      "hiruzen",
+      "sarutobi",
+      "hiruzen sarutobi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a enseigné à trois ninjas devenus légendaires.",
+      "Il était surnommé le Professeur.",
+      "Il a dirigé son village pendant plusieurs périodes.",
+      "Il est le Troisième Hokage.",
+      "Il utilise un bâton invoqué nommé Enma."
+    ]
+  },
+  {
+    "id": 179,
+    "nom": "Minato Namikaze",
+    "alias": [
+      "minato",
+      "namikaze",
+      "minato namikaze",
+      "éclair jaune"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Il était connu pour sa rapidité exceptionnelle.",
+      "Il a marqué son époque par une technique de déplacement.",
+      "Il a scellé une créature dans son nouveau-né.",
+      "Il est le Quatrième Hokage.",
+      "Il est le père de Naruto."
+    ]
+  },
+  {
+    "id": 180,
+    "nom": "Tsunade",
+    "alias": [
+      "tsunade",
+      "princesse limace"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "facile",
+    "indices": [
+      "Elle a longtemps refusé de reprendre une fonction importante.",
+      "Elle est connue pour sa force et ses talents médicaux.",
+      "Elle invoque une limace géante.",
+      "Elle est la petite-fille du Premier Hokage.",
+      "Elle devient la Cinquième Hokage."
+    ]
+  },
+  {
+    "id": 181,
+    "nom": "Asuma Sarutobi",
+    "alias": [
+      "asuma",
+      "sarutobi asuma"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est souvent vu avec une cigarette.",
+      "Il enseigne à une équipe de trois jeunes ninjas.",
+      "Il utilise des lames renforcées au chakra du vent.",
+      "Il est le fils du Troisième Hokage.",
+      "Il est le maître de Shikamaru."
+    ]
+  },
+  {
+    "id": 182,
+    "nom": "Kurenai Yuhi",
+    "alias": [
+      "kurenai",
+      "yuhi",
+      "kurenai yuhi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Elle est spécialisée dans les illusions.",
+      "Elle dirige une équipe comprenant une héritière Hyuga.",
+      "Elle est la compagne d'un autre jōnin de Konoha.",
+      "Elle est la mère de Mirai.",
+      "Elle a les yeux rouges et enseigne à Hinata."
+    ]
+  },
+  {
+    "id": 183,
+    "nom": "Zabuza Momochi",
+    "alias": [
+      "zabuza",
+      "momochi"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il est connu pour une réputation terrifiante dans son village.",
+      "Il a tenté de renverser le pouvoir de son pays.",
+      "Il utilise une immense épée.",
+      "Il est accompagné de Haku.",
+      "Il est surnommé le Démon du Brouillard."
+    ]
+  },
+  {
+    "id": 184,
+    "nom": "Haku",
+    "alias": [
+      "haku"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "moyen",
+    "indices": [
+      "Il a grandi dans des circonstances difficiles.",
+      "Il considère son protecteur comme la personne la plus importante.",
+      "Il utilise une capacité héréditaire liée à la glace.",
+      "Il accompagne Zabuza.",
+      "Il crée des miroirs de glace pour combattre."
+    ]
+  },
+  {
+    "id": 185,
+    "nom": "Kimimaro",
+    "alias": [
+      "kimimaro",
+      "kaguya kimimaro"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Son pouvoir héréditaire concerne directement son squelette.",
+      "Il a été recueilli par un ninja serpent.",
+      "Il est le dernier survivant connu de son clan.",
+      "Il combat Lee et Gaara.",
+      "Il peut faire pousser des os comme des armes."
+    ]
+  },
+  {
+    "id": 186,
+    "nom": "Kaguya Otsutsuki",
+    "alias": [
+      "kaguya",
+      "otsutsuki kaguya"
+    ],
+    "categorie": "anime",
+    "univers": "Naruto",
+    "difficulte": "difficile",
+    "indices": [
+      "Elle est liée à l'origine du chakra sur Terre.",
+      "Elle a deux fils qui changent l'histoire du monde ninja.",
+      "Elle peut ouvrir des passages entre plusieurs dimensions.",
+      "Elle est réveillée à la fin de la grande guerre.",
+      "Elle est considérée comme la mère du chakra."
     ]
   }
 ]
