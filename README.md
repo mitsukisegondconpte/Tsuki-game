@@ -155,6 +155,7 @@ Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s
 
 - **Sondage :** envoyé à chaque vote ; s’il échoue, `.vote` reste disponible.
 - **Mot secret dans un indice :** la partie s'arrête, l'imposteur gagne (peu importe qui l'a écrit).
+- **Joueur muet :** aucun indice sur tous ses tours = exclu (ni vote ni XP). Si c'est l'imposteur, les joueurs gagnent ; s'il reste moins de 3 joueurs, la partie est annulée.
 - **Indice déjà donné :** refusé, le joueur en donne un autre.
 - **Tours d'indices :** 2 à 3 ou 4 joueurs, 1 à partir de 5.
 - **Égalité :** un seul nouveau vote entre les ex æquo ; nouvelle égalité = victoire de l'imposteur. Aucun vote = victoire de l'imposteur.

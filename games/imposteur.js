@@ -77,6 +77,7 @@ export class ImposteurGame {
     this.timer = null;
     this.turn = -1;
     this.clues = []; // { jid, text }
+    this.out = new Set(); // joueurs muets, exclus après les indices
     this.votes = new Map(); // votant -> cible
     this.candidates = [];
     this.revote = false;
@@ -201,7 +202,7 @@ export class ImposteurGame {
 
     this.phase = 'CLUES';
     this.send(
-      `📨 Rôles envoyés ! *${this.clueRounds} tour${this.clueRounds > 1 ? 's' : ''} d’indices*, un seul message par tour (${this.cfg.maxClueLen} caractères maximum).\n⚠️ Écrire le mot secret dans un indice = *victoire de l’imposteur*. Pas de copie d’un indice déjà donné.\n` +
+      `📨 Rôles envoyés ! *${this.clueRounds} tour${this.clueRounds > 1 ? 's' : ''} d’indices*, un seul message par tour (${this.cfg.maxClueLen} caractères maximum).\n⚠️ Écrire le mot secret dans un indice = *victoire de l’imposteur*. Pas de copie d’un indice déjà donné. Aucun indice = exclu.\n` +
         `Ordre : ${this.order.map((j, i) => `${i + 1}. ${tag(j)}`).join(' · ')}`,
       this.order,
     );
@@ -288,10 +289,37 @@ export class ImposteurGame {
     return this.clues.map((c) => `• ${tag(c.jid)} : ${c.text}`).join('\n') || '_Aucun indice._';
   }
 
+  /** Joueurs encore en jeu, dans l'ordre de parole. */
+  inGame() {
+    return this.order.filter((j) => !this.out.has(j));
+  }
+
+  /** Aucun indice sur tous ses tours = exclu. Faux si cela met fin à la partie. */
+  excludeSilent() {
+    const spoke = new Set(this.clues.map((c) => c.jid));
+    const silent = this.order.filter((j) => !spoke.has(j));
+    if (!silent.length) return true;
+    const cancel = () => {
+      this.end();
+      this.send(`😶 Aucun indice de ${silent.map(tag).join(', ')} : il reste moins de ${this.cfg.minPlayers} joueurs. Partie annulée, aucun XP.`, silent);
+    };
+    if (!spoke.size) cancel();
+    else if (silent.includes(this.impostor)) void this.finish('players', 'L’imposteur n’a donné aucun indice : il est exclu.');
+    else if (this.order.length - silent.length < this.cfg.minPlayers) cancel();
+    else {
+      for (const j of silent) this.out.add(j);
+      this.send(`🚷 Exclu${silent.length > 1 ? 's' : ''} pour silence : ${silent.map(tag).join(', ')}.`, silent);
+      return true;
+    }
+    return false;
+  }
+
   discuss() {
+    this.clearTimer();
+    if (!this.excludeSilent()) return;
     this.phase = 'DISCUSSION';
-    this.send(`💬 *DISCUSSION* (${sec(this.cfg.discussionMs)} s)\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.order);
-    this.after(this.cfg.discussionMs, () => this.openVote(this.order));
+    this.send(`💬 *DISCUSSION* (${sec(this.cfg.discussionMs)} s)\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.inGame());
+    this.after(this.cfg.discussionMs, () => this.openVote(this.inGame()));
   }
 
   openVote(candidates) {
@@ -347,7 +375,7 @@ export class ImposteurGame {
 
   /** `target` : numéro affiché ou jid. */
   vote(voter, target) {
-    if (this.phase !== 'VOTING' || !this.players.has(voter)) return false; // non-joueurs ignorés
+    if (this.phase !== 'VOTING' || !this.players.has(voter) || this.out.has(voter)) return false; // non-joueurs et exclus ignorés
     if (this.votes.has(voter)) {
       this.send(`${tag(voter)}, tu as déjà voté.`, [voter]);
       return false;
@@ -364,8 +392,8 @@ export class ImposteurGame {
     }
     this.votes.set(voter, jid);
     this.players.get(voter).active = true;
-    this.send(`🗳️ Vote de ${tag(voter)} enregistré (${this.votes.size}/${this.players.size}).`, [voter]);
-    if (this.votes.size === this.players.size) this.tally();
+    this.send(`🗳️ Vote de ${tag(voter)} enregistré (${this.votes.size}/${this.inGame().length}).`, [voter]);
+    if (this.votes.size === this.inGame().length) this.tally();
     return true;
   }
 
@@ -458,7 +486,7 @@ export class ImposteurGame {
     const list = this.order.length ? this.order : [...this.players.keys()];
     let extra = '';
     if (this.phase === 'CLUES') extra = `\n🎤 Tour de ${tag(this.current())}\n\n${this.recap()}`;
-    else if (this.phase === 'VOTING') extra = `\n🗳️ ${this.votes.size}/${this.players.size} votes`;
+    else if (this.phase === 'VOTING') extra = `\n🗳️ ${this.votes.size}/${this.inGame().length} votes`;
     this.send(
       `🕵️ *IMPOSTEUR*${this.label ? ` · ${this.label}` : ''} — ${names[this.phase]}\n👥 ${list.map(tag).join(', ')}\n👑 Créateur : ${tag(this.host)}${extra}`,
       list,

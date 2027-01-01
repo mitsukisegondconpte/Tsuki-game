@@ -413,3 +413,48 @@ test('mot secret dans un indice : l’imposteur gagne aussitôt, qui que soit l�
     assert.equal((await s.store.getUserXp(G, s.game.impostor, ['all'])).all, 43 + s.xp.cfg.dailyBonus);
   }
 });
+
+// Fait parler tout le monde sauf `mute`, jusqu'à la fin des indices.
+async function playClues(s, mute) {
+  for (let i = 0; s.game.phase === 'CLUES'; i++) {
+    const j = s.game.current();
+    if (mute.includes(j)) await s.clock.advance(s.game.cfg.clueMs);
+    else s.game.onMessage(j, `indice ${i}`);
+  }
+}
+
+test('joueur muet : exclu du vote, qui se termine sans lui', async () => {
+  const s = await setup({ n: 4 });
+  await s.game.start();
+  const mute = others(s.game)[0];
+  await playClues(s, [mute]);
+  assert.equal(s.game.phase, 'DISCUSSION');
+  assert.ok(s.out.some((t) => t.includes('Exclu pour silence')));
+  await s.clock.advance(s.game.cfg.discussionMs);
+  assert.ok(!s.game.candidates.includes(mute));
+  assert.equal(s.game.vote(mute, s.game.impostor), false);
+  const voters = s.game.inGame();
+  for (const v of voters) s.game.vote(v, v === s.game.impostor ? voters.find((j) => j !== v) : s.game.impostor);
+  assert.equal(s.game.phase, 'GUESSING');
+});
+
+test('muet : imposteur = victoire des joueurs ; moins de 3 restants = annulation', async () => {
+  const a = await setup();
+  await a.game.start();
+  await playClues(a, [a.game.impostor]);
+  await tick();
+  assert.equal(a.game.phase, 'ENDED');
+  assert.match(a.last(), /Victoire des joueurs/);
+
+  for (const muteAll of [false, true]) {
+    const b = await setup();
+    await b.game.start();
+    await playClues(b, muteAll ? b.game.order : [others(b.game)[0]]);
+    assert.equal(b.game.phase, 'ENDED');
+    assert.match(b.last(), /annulée/);
+    assert.equal(b.ended(), 1);
+    assert.equal(b.clock.jobs.length, 0);
+    await b.xp.flush();
+    assert.equal(b.store.xp.size, 0);
+  }
+});
