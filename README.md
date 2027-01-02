@@ -164,3 +164,18 @@ Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s
 - **XP** (si `.xp on`) : participation 3, joueur gagnant 20, imposteur gagnant 40, plafond quotidien de jeu habituel. Rien pour qui n'a ni parlé ni voté.
 - **Classement** : 1 pt par victoire en joueur, 2 en imposteur, dans `player_xp` (période `imp:all`), seulement avec l'XP activé. Aucun changement de schéma.
 - **Variables facultatives** : `IMPOSTEUR_CLUE_S`, `IMPOSTEUR_DISCUSSION_S`, `IMPOSTEUR_VOTE_S`, `IMPOSTEUR_GUESS_S` (5 à 600 s), `IMPOSTEUR_GUESS=off`.
+
+## Mafia (v1.10.0)
+
+| Commande | Effet |
+|---|---|
+| `.mafia` / `.mafia simple` | ouvre une partie complète (5 à 12 joueurs) ou simple, sans détective ni médecin (4 à 12) |
+| `.join`, `.start` | s'inscrire, lancer (créateur ou admin) |
+| `.mafia info` / `stop` / `classement` | état, arrêt (créateur ou admin), classement |
+
+- **Rôles** (en privé) : 1 mafieux jusqu'à 6 joueurs, 2 de 7 à 9, 3 de 10 à 12 ; un détective et un médecin en version complète.
+- **Nuit (60 s)** : chaque rôle secret répond en privé au sondage ou par un numéro. Premier choix définitif. Mafieux en désaccord : tirage au sort entre les cibles à égalité. Le médecin ne protège pas la même personne deux nuits de suite.
+- **Jour (150 s)** : sondage immédiat dans le groupe, discussion pendant le vote. Égalité : personne n'est éliminé. `.vote n°` seulement si le sondage échoue.
+- **Rôle révélé** à chaque élimination. Deux votes manqués de suite : exclu, sans XP.
+- **Victoire** : citoyens quand il n'y a plus de mafieux ; Mafia quand elle est aussi nombreuse que les autres. Après 12 jours : match nul.
+- **XP** : participation 3, citoyen gagnant 25, mafieux gagnant 35. Classement dans `player_xp` (période `maf:all`), sans changement de schéma.

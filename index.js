@@ -5,6 +5,7 @@ import path from 'node:path';
 import { BattleRoyale } from './games/br.js';
 import { QuickGame, scrambleKind, numberKind, calcKind, hangmanKind, quizKind } from './games/quick.js';
 import { ImposteurGame, impostorConfigFromEnv, formatImposteurRanking, RANK_PERIOD } from './games/imposteur.js';
+import { MafiaGame, formatMafiaRanking, MAFIA_RANK_PERIOD } from './games/mafia.js';
 import { buildWordBank } from './core/words.js';
 import { validateQuiz } from './core/quiz.js';
 import { XpEngine } from './core/xp.js';
@@ -212,6 +213,10 @@ const HELP = [
   '   *.imposteur* [haiti] · *.join* · *.start*',
   '   🗳️ vote par sondage · *.imposteur info* / *stop* / *classement*',
   '',
+  '🔪 *MAFIA*',
+  '   *.mafia* [simple] · *.join* · *.start*',
+  '   *.mafia info* / *stop* / *classement*',
+  '',
   LINE,
   '🏅 *.rank* · ta fiche (niveau, XP, classement)',
   '🏆 *.top* · *.top jour* · *.top semaine* · *.top mois*',
@@ -233,14 +238,38 @@ export function register(sock, ctx = {}) {
 
   const say = (group, text, mentions = []) => sock.sendMessage(group, { text, mentions });
 
+  const cleanJid = (j) => String(j || '').replace(/:\d+@/, '@');
+  const ownIds = () => [...new Set([sock.user?.id, sock.user?.lid, sock.user?.phoneNumber].filter(Boolean).map(cleanJid))];
+
+  // Messages privés : seulement les actions de nuit d'une partie de Mafia gérée par cette session.
+  function handlePrivate(m) {
+    const chat = m.key?.remoteJid;
+    if (!/@(s\.whatsapp\.net|lid)$/.test(chat || '')) return;
+    const chatIds = [chat, m.key.remoteJidAlt, m.key.senderPn].filter(Boolean).map(cleanJid);
+    const me = ownIds();
+    // Message du numéro jumelé : accepté seulement dans sa propre discussion, jamais dans celle d'un autre.
+    if (m.key.fromMe && !chatIds.some((j) => me.includes(j))) return;
+    const ids = m.key.fromMe ? me : chatIds;
+    const x = unwrap(m);
+    for (const game of rt.games.values()) {
+      if (!(game instanceof MafiaGame) || game.sessionId !== sessionId) continue;
+      const player = game.findPlayer(ids);
+      if (!player) continue;
+      if (x.pollUpdateMessage) game.pollVote(player, x.pollUpdateMessage, { creators: me, voters: ids });
+      else game.dmMessage(player, textOf(x));
+      return;
+    }
+  }
+
   async function handle(m) {
     const group = m.key?.remoteJid;
-    if (!group?.endsWith('@g.us')) return;
+    if (!group?.endsWith('@g.us')) return handlePrivate(m);
     const fromMe = !!m.key.fromMe;
     const x = unwrap(m);
     const text = textOf(x).trim();
     // Un vote de sondage n'a pas de texte : il n'est traité que pendant une partie d'imposteur.
-    const pollVote = rt.games.get(group) instanceof ImposteurGame ? x.pollUpdateMessage : null;
+    const current = rt.games.get(group);
+    const pollVote = current instanceof ImposteurGame || current instanceof MafiaGame ? x.pollUpdateMessage : null;
     if (!text && !pollVote) return;
     // Le propriétaire du numéro jumelé peut utiliser les commandes ; ses autres messages (et les réponses du bot) sont ignorés.
     if (fromMe && !pollVote && !text.startsWith(PREFIX)) return;
@@ -255,7 +284,7 @@ export function register(sock, ctx = {}) {
     const isCommand = text.startsWith(PREFIX);
     const game = rt.games.get(group);
     if (pollVote) {
-      if (game instanceof ImposteurGame) {
+      if (game instanceof ImposteurGame || game instanceof MafiaGame) {
         const ids = (list) => [...new Set(list.filter(Boolean).map((j) => j.replace(/:\d+@/, '@')))];
         const me = [sock.user?.id, sock.user?.lid, sock.user?.phoneNumber];
         game.pollVote(sender, pollVote, {
@@ -477,15 +506,60 @@ export function register(sock, ctx = {}) {
         return;
       }
 
+      case 'mafia': {
+        const action = norm(arg);
+        const current = game instanceof MafiaGame ? game : null;
+        if (action === 'info') {
+          if (current) current.info();
+          else await say(group, 'Aucune partie de Mafia en cours. Lance-la avec *.mafia*.');
+          return;
+        }
+        if (action === 'stop') {
+          if (current && (sender === current.host || (await admin()))) current.stop();
+          return;
+        }
+        if (action === 'classement') {
+          if (!rt.engine.isEnabled(group)) return void (await say(group, XP_OFF));
+          const rows = await rt.store.top(group, MAFIA_RANK_PERIOD, 10);
+          if (!rows.length) return void (await say(group, 'Aucun classement Mafia pour le moment.'));
+          return void (await say(group, formatMafiaRanking(rows), rows.map((r) => r.user_id)));
+        }
+        if (action && action !== 'simple') return void (await say(group, 'Utilise : *.mafia* ou *.mafia simple*'));
+        if (!(await admin())) return void (await say(group, GAME_LOCK));
+        if (rt.games.has(group)) return void (await say(group, '🎮 Un jeu est déjà en cours dans ce groupe.'));
+        const busy = (jid) => [...rt.games.values()].some((o) => o !== g && o instanceof MafiaGame && o.players.has(jid));
+        const live = () => rt.socks.get(group) || sock;
+        const g = new MafiaGame({
+          groupId: group,
+          xp: rt.engine,
+          store: rt.store,
+          simple: action === 'simple',
+          cfg: ctx.mafia,
+          busy,
+          log: rt.log,
+          send: (t, mentions) => live().sendMessage(group, { text: t, mentions }),
+          sendPrivate: (jid, t) => live().sendMessage(jid, { text: t }),
+          sendPoll: (to, pollName, values) => live().sendMessage(to, { poll: { name: pollName, values, selectableCount: 1 } }),
+          onEnd: () => {
+            if (rt.games.get(group) === g) rt.games.delete(group);
+          },
+        });
+        if (busy(sender)) return void (await say(group, '🎮 Tu joues déjà une partie de Mafia dans un autre groupe.'));
+        g.sessionId = sessionId;
+        rt.games.set(group, g);
+        g.open(sender, name, dm);
+        return;
+      }
+
       case 'start':
-        if (game instanceof ImposteurGame && (sender === game.host || (await admin()))) {
+        if ((game instanceof ImposteurGame || game instanceof MafiaGame) && (sender === game.host || (await admin()))) {
           // Sans attendre : la distribution privée ne doit pas bloquer le traitement des messages suivants.
-          game.start().catch((e) => rt.log.error?.('[imposteur] démarrage échoué :', e?.message));
+          game.start().catch((e) => rt.log.error?.('[games] démarrage échoué :', e?.message));
         }
         return;
 
       case 'vote': {
-        if (!(game instanceof ImposteurGame)) return;
+        if (!(game instanceof ImposteurGame || game instanceof MafiaGame)) return;
         const ci = x.extendedTextMessage?.contextInfo;
         game.vote(sender, ci?.mentionedJid?.[0] || arg);
         return;
