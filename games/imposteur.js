@@ -286,7 +286,12 @@ export class ImposteurGame {
 
   // ───────────── Discussion et vote ─────────────
   recap() {
-    return this.clues.map((c) => `• ${tag(c.jid)} : ${c.text}`).join('\n') || '_Aucun indice._';
+    // Une ligne par joueur, ses indices dans l'ordre des tours.
+    return this.inGame()
+      .map((j) => [j, this.clues.filter((c) => c.jid === j).map((c) => c.text)])
+      .filter(([, list]) => list.length)
+      .map(([j, list]) => `• ${tag(j)} : ${list.join(' → ')}`)
+      .join('\n') || '_Aucun indice._';
   }
 
   /** Joueurs encore en jeu, dans l'ordre de parole. */
@@ -318,11 +323,11 @@ export class ImposteurGame {
     this.clearTimer();
     if (!this.excludeSilent()) return;
     if (!this.cfg.discussionMs) {
-      this.send(`💬 *Les indices*\n\n${this.recap()}\n\nDiscutez et votez !`, this.inGame());
+      this.send(`🧠 *Réfléchissez bien !* Voici les indices précédents :\n\n${this.recap()}\n\nDiscutez, puis votez.`, this.inGame());
       return void this.openVote(this.inGame());
     }
     this.phase = 'DISCUSSION';
-    this.send(`💬 *DISCUSSION* (${sec(this.cfg.discussionMs)} s)\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.inGame());
+    this.send(`🧠 *Réfléchissez bien !* Voici les indices précédents (${sec(this.cfg.discussionMs)} s de discussion) :\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.inGame());
     this.after(this.cfg.discussionMs, () => this.openVote(this.inGame()));
   }
 
@@ -412,7 +417,7 @@ export class ImposteurGame {
     if (top.length > 1) {
       if (this.revote) return void this.finish('impostor', 'Nouvelle égalité.');
       this.revote = true;
-      this.send(`⚖️ Égalité entre ${top.map(tag).join(', ')} : on revote entre eux.`, top);
+      this.send(`⚖️ Égalité entre ${top.map(tag).join(', ')} : on revote entre eux.\n\n🧠 *Réfléchissez bien !* Voici les indices précédents :\n${this.recap()}`, this.inGame());
       return void this.openVote(top);
     }
     if (top[0] !== this.impostor) return void this.finish('impostor', `${tag(top[0])} a été accusé à tort.`);

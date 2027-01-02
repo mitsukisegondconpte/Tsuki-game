@@ -473,3 +473,17 @@ test('sondage envoyé dès le dernier indice ; discussion possible si configuré
     s.game.stop();
   }
 });
+
+test('récapitulatif des indices avant le sondage et avant un second vote', async () => {
+  const s = await setup({ n: 4 });
+  await toVote(s);
+  const recap = s.out.find((t) => t.includes('Réfléchissez bien'));
+  assert.ok(s.out.indexOf(recap) < s.out.findIndex((t) => t.includes('*VOTE*')));
+  assert.match(recap, /@\d+ : indice 0 → indice 4/);
+  const [a, b, c, d] = s.game.order;
+  s.game.vote(a, b);
+  s.game.vote(b, a);
+  s.game.vote(c, a);
+  s.game.vote(d, b);
+  assert.equal(s.out.filter((t) => t.includes('Réfléchissez bien')).length, 2);
+});
