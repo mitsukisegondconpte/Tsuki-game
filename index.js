@@ -210,7 +210,7 @@ const HELP = [
   '',
   '🕵️ *IMPOSTEUR*',
   '   *.imposteur* [haiti] · *.join* · *.start*',
-  '   *.vote* n° · *.imposteur info* / *stop* / *classement*',
+  '   🗳️ vote par sondage · *.imposteur info* / *stop* / *classement*',
   '',
   LINE,
   '🏅 *.rank* · ta fiche (niveau, XP, classement)',

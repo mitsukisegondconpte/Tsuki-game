@@ -13,8 +13,8 @@ export const IMP_DEFAULTS = {
   clueMs: 60_000, // temps de parole de chaque joueur
   clueRounds: null, // automatique : 2 tours à 3 ou 4 joueurs, 1 au-delà
   maxClueLen: 60,
-  discussionMs: 60_000,
-  voteMs: 60_000,
+  discussionMs: 0, // 0 : le sondage part dès le dernier indice (on discute pendant le vote)
+  voteMs: 120_000,
   guessMs: 30_000,
   guess: true, // l'imposteur démasqué peut voler la victoire en devinant le mot
   xpWin: 20,
@@ -317,6 +317,10 @@ export class ImposteurGame {
   discuss() {
     this.clearTimer();
     if (!this.excludeSilent()) return;
+    if (!this.cfg.discussionMs) {
+      this.send(`💬 *Les indices*\n\n${this.recap()}\n\nDiscutez et votez !`, this.inGame());
+      return void this.openVote(this.inGame());
+    }
     this.phase = 'DISCUSSION';
     this.send(`💬 *DISCUSSION* (${sec(this.cfg.discussionMs)} s)\n\n${this.recap()}\n\nQui est l’imposteur ?`, this.inGame());
     this.after(this.cfg.discussionMs, () => this.openVote(this.inGame()));
@@ -328,7 +332,7 @@ export class ImposteurGame {
     this.votes = new Map();
     const list = this.candidates.map((j) => `${this.order.indexOf(j) + 1}. ${tag(j)}`).join('\n');
     this.send(
-      `🗳️ *${this.revote ? 'NOUVEAU VOTE (égalité)' : 'VOTE'}* (${sec(this.cfg.voteMs)} s)\n${list}\n\nRéponds au sondage (ou *.vote numéro*). *Ton premier choix est définitif.*`,
+      `🗳️ *${this.revote ? 'NOUVEAU VOTE (égalité)' : 'VOTE'}* (${sec(this.cfg.voteMs)} s)\n${list}\n\nRépondez au sondage ci-dessous. *Le premier choix est définitif.*`,
       this.candidates,
     );
     this.publishPoll();

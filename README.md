@@ -147,11 +147,11 @@ Tous les joueurs reçoivent le même mot secret en privé, sauf l'imposteur, qui
 | `.imposteur` `[haiti]` | ouvre une partie (admins et propriétaire du bot, comme les autres jeux) |
 | `.join` | s'inscrire (3 à 12 joueurs) |
 | `.start` | lancer (créateur ou admin) ; sinon départ automatique après 90 s |
-| sondage, ou `.vote n°` / `.vote @joueur` | voter (le premier choix compte) |
+| sondage automatique | voter (le premier choix compte ; `.vote n°` seulement si le sondage échoue) |
 | `.indice texte` / `.devine mot` | variantes des messages libres (indispensables depuis le compte jumelé) |
 | `.imposteur info` / `stop` / `classement` | état, arrêt (créateur ou admin), classement |
 
-Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s) → discussion (60 s) → vote (60 s) → dernière chance.
+Déroulement : inscriptions → rôles en privé → indices tour par tour (60 s) → sondage de vote immédiat (120 s, on discute pendant le vote) → dernière chance.
 
 - **Sondage :** envoyé à chaque vote ; s’il échoue, `.vote` reste disponible.
 - **Mot secret dans un indice :** la partie s'arrête, l'imposteur gagne (peu importe qui l'a écrit).

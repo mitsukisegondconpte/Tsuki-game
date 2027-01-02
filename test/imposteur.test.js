@@ -147,7 +147,7 @@ test('indices : ordre imposé, passage automatique, longueur, délai dépassé',
   s.game.onMessage(c, 'neige');
   assert.equal(s.game.phase, 'CLUES'); // 3 joueurs : second tour
   for (const t of ['froid', 'sommet', 'ski']) s.game.onMessage(s.game.current(), t);
-  assert.equal(s.game.phase, 'DISCUSSION');
+  assert.equal(s.game.phase, 'VOTING');
   assert.equal(s.game.clues.length, 5);
 });
 
@@ -314,9 +314,7 @@ test('intégration : commandes, droits, numéro @lid, isolation entre groupes', 
   await cmd(H1, g1.current(), 'un indice');
   await cmd(H1, g1.current(), '.indice deux');
   for (const t of ['trois', 'quatre', 'cinq', 'six']) await cmd(H1, g1.current(), t);
-  assert.equal(g1.phase, 'DISCUSSION');
-  g1.openVote(g1.order);
-  await tick();
+  assert.equal(g1.phase, 'VOTING'); // sans commande : le sondage part seul
   const [a, b, c] = g1.order;
   const poll = sock.sent.findLast((m) => m.poll).poll;
   assert.equal(poll.selectableCount, 1);
@@ -428,7 +426,7 @@ test('joueur muet : exclu du vote, qui se termine sans lui', async () => {
   await s.game.start();
   const mute = others(s.game)[0];
   await playClues(s, [mute]);
-  assert.equal(s.game.phase, 'DISCUSSION');
+  assert.equal(s.game.phase, 'VOTING');
   assert.ok(s.out.some((t) => t.includes('Exclu pour silence')));
   await s.clock.advance(s.game.cfg.discussionMs);
   assert.ok(!s.game.candidates.includes(mute));
@@ -456,5 +454,22 @@ test('muet : imposteur = victoire des joueurs ; moins de 3 restants = annulation
     assert.equal(b.clock.jobs.length, 0);
     await b.xp.flush();
     assert.equal(b.store.xp.size, 0);
+  }
+});
+
+test('sondage envoyé dès le dernier indice ; discussion possible si configurée', async () => {
+  for (const discussionMs of [0, 30_000]) {
+    const s = await setup({ cfg: discussionMs ? { discussionMs } : {} });
+    let polls = 0;
+    s.game._sendPoll = async () => ({ key: { id: `P${++polls}` }, message: { messageContextInfo: { messageSecret: randomBytes(32) } } });
+    await s.game.start();
+    for (let i = 0; s.game.phase === 'CLUES'; i++) s.game.onMessage(s.game.current(), `indice ${i}`);
+    await tick();
+    assert.equal(polls, discussionMs ? 0 : 1);
+    await s.clock.advance(discussionMs);
+    await tick();
+    assert.equal(polls, 1);
+    assert.equal(s.game.phase, 'VOTING');
+    s.game.stop();
   }
 });
